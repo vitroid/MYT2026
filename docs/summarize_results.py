@@ -649,8 +649,8 @@ def _draw_threshold_lines(ax: Any, key: str, *, annotate: bool = False) -> None:
 
 def _threshold_legend_handles() -> list[Line2D]:
     return [
-        Line2D([0], [0], color="#2a9d8f", ls="--", lw=1.4, label="pass"),
-        Line2D([0], [0], color="#b85c38", ls=":", lw=1.4, label="borderline"),
+        Line2D([0], [0], color="#2a9d8f", ls="--", lw=1.4, label="acceptance"),
+        Line2D([0], [0], color="#b85c38", ls=":", lw=1.4, label="cautionary"),
     ]
 
 
@@ -684,7 +684,7 @@ def plot_metric_bars(table: dict[str, dict[str, dict[str, Any]]], fig_dir: Path,
     fig_dir.mkdir(parents=True, exist_ok=True)
     # key None → synthetic max(z_p, z_Q, z_O)
     metrics = [
-        ("bernalstat", "dkl_bits", r"local HB $D_{\mathrm{KL}}$ (bit)", True),
+        ("bernalstat", "dkl_bits", r"local-pattern $D_{\mathrm{KL}}$ (bit)", True),
         ("multipole", None, r"multipole $\max(z_{p},z_{Q},z_{O})$", True),
         ("dipole_Sq", "R", r"dipole $S(\mathbf{q})$ $R$", True),
     ]
@@ -957,7 +957,7 @@ def plot_rahman_trends(
 ) -> Path | None:
     # z_Q (not z_O) drops from the antiferroelectric start; matches the narrative.
     panels = [
-        ("bernalstat", "dkl_bits", r"local HB $D_{\mathrm{KL}}$ (bit)", True),
+        ("bernalstat", "dkl_bits", r"local-pattern $D_{\mathrm{KL}}$ (bit)", True),
         ("multipole", "z_Q", r"multipole $z_{Q}$", False),
         ("dipole_Sq", "R", r"dipole $S(\mathbf{q})$ $R$", True),
     ]
@@ -1017,7 +1017,7 @@ def write_size_scaling_table(
         caption=(
             f"**Table.** Finite-size scaling on disordered Ih (`{suite}`). "
             "Replication r=2,4,8,16 (S16≡H); wurtzitane D_KL and "
-            "its N_match-scaled soft threshold D_th; "
+            "its N_match-scaled acceptance cutoff D_th; "
             "multipole max(z_p,z_Q,z_O) and cascade verdict; dipole R."
         ),
         headers=[
@@ -1044,7 +1044,7 @@ def plot_size_trends(
         return None
 
     panels = [
-        ("bernalstat", "dkl_bits", r"local HB $D_{\mathrm{KL}}$ (bit)", True),
+        ("bernalstat", "dkl_bits", r"local-pattern $D_{\mathrm{KL}}$ (bit)", True),
         ("multipole", None, r"multipole $\max(z_{p},z_{Q},z_{O})$", True),
         ("dipole_Sq", "R", r"dipole $S(\mathbf{q})$ $R$", True),
     ]
@@ -1159,7 +1159,7 @@ def plot_polar_trends(
 ) -> Path | None:
     # z_p leads the multipole cascade under forced polarization.
     panels = [
-        ("bernalstat", "dkl_bits", r"local HB $D_{\mathrm{KL}}$ (bit)", True),
+        ("bernalstat", "dkl_bits", r"local-pattern $D_{\mathrm{KL}}$ (bit)", True),
         ("multipole", "z_p", r"multipole $z_{p}$", False),
         ("dipole_Sq", "R", r"dipole $S(\mathbf{q})$ $R$", True),
     ]

@@ -1,4 +1,4 @@
-**Table.** Finite-size scaling on disordered Ih (`paper`). Replication r=2,4,8,16 (S16≡H); wurtzitane D_KL and its N_match-scaled soft threshold D_th; multipole max(z_p,z_Q,z_O) and cascade verdict; dipole R.
+**Table.** Finite-size scaling on disordered Ih (`paper`). Replication r=2,4,8,16 (S16≡H); wurtzitane D_KL and its N_match-scaled acceptance cutoff D_th; multipole max(z_p,z_Q,z_O) and cascade verdict; dipole R.
 
 | id | n_mol | dKL_bits | dth_bits | z_max | multipole | R |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -1,8 +1,8 @@
 id,phase,role,n_mol,R,max_hkl,verdict
 H,Ih,disordered,"65,536",11.12,"(7,5,0)",pass
 C,Ic,disordered,"32,768",10.87,"(6,6,5)",pass
-F,XI_f,ordered,"65,536",4.68e+32,"(0,0,16)",fail
-R0,XI_a,Rahman 0 (=A),"65,536",5.02e+32,"(0,0,16)",fail
+F,XI_f,ordered,"65,536",3.92e+32,"(0,0,16)",fail
+R0,XI_a,Rahman 0 (=A),"65,536",3.43e+32,"(0,0,16)",fail
 R5k,XI_a,Rahman 5k,"65,536",1.12e+04,"(0,0,16)",fail
 R10k,XI_a,Rahman 10k,"65,536",2.13e+03,"(0,0,16)",fail
 R15k,XI_a,Rahman 15k,"65,536",493,"(0,0,16)",fail

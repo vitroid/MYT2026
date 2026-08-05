@@ -66,6 +66,10 @@ make tables-paper    # → tables/Table_<exporter>_paper.md
                      #    figures/Figure_metrics_paper.*
 ```
 
+生の `*/results/` が無い場合は、追跡済みの `tables/*_paper.csv` からスタブを
+自動生成してから集計する（`make materialize-results` 相当）。図だけなら
+`make figures-paper`。
+
 論文 Results のケース横断は `Table_validation_paper.md` を主表にし、手法詳細は `Table_{bernalstat,multipole,dipole_Sq}_paper.md` を参照する。執筆正本は [`../manuscript/paper.tex`](../manuscript/paper.tex)。
 
 小さいセルの確認だけなら `make -j8 smoke-all` → `make tables-smoke`。

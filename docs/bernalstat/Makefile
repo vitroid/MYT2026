@@ -40,53 +40,65 @@ scaling: check-atlas dirs $(addprefix $(OUT)/,$(addsuffix .csv,$(SCALING_BERNAL)
 polars: check-atlas dirs $(addprefix $(OUT)/,$(addsuffix .csv,$(POLARS)))
 
 $(OUT)/A1.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_A1) -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \
 		:atlas "$(ATLAS)/data/wurtzitane.json" :mc 0 > "$@"
 $(OUT)/A2.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_A2) -e bernalstat \
 		:graph "$(ATLAS)/graphs/adamantane.yaml" \
 		:atlas "$(ATLAS)/data/adamantane.json" :mc 0 > "$@"
 $(OUT)/A3.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_A1) -e bernalstat \
 		:graph "$(ATLAS)/graphs/hexagon.yaml" \
 		:atlas "$(ATLAS)/data/hexagon.json" :mc 0 > "$@"
 $(OUT)/A5.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_A1) -e bernalstat \
 		:graph "$(ATLAS)/graphs/small_barrelan.yaml" \
 		:atlas "$(ATLAS)/data/small_barrelan.json" :mc 0 > "$@"
 $(OUT)/B1.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_B1) -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \
 		:atlas "$(ATLAS)/data/wurtzitane.json" :mc 0 > "$@"
 $(OUT)/S2.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_S2) -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \
 		:atlas "$(ATLAS)/data/wurtzitane.json" :mc 0 > "$@"
 $(OUT)/S4.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_S4) -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \
 		:atlas "$(ATLAS)/data/wurtzitane.json" :mc 0 > "$@"
 $(OUT)/S8.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_S8) -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \
 		:atlas "$(ATLAS)/data/wurtzitane.json" :mc 0 > "$@"
 
 $(OUT)/smoke/A1.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_A1_smoke) -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \
 		:atlas "$(ATLAS)/data/wurtzitane.json" :mc 0 > "$@"
 $(OUT)/smoke/A2.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_A2_smoke) -e bernalstat \
 		:graph "$(ATLAS)/graphs/adamantane.yaml" \
 		:atlas "$(ATLAS)/data/adamantane.json" :mc 0 > "$@"
 $(OUT)/smoke/B1.csv:
+	@mkdir -p "$(dir $@)"
 	$(run_B1_smoke) -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \
 		:atlas "$(ATLAS)/data/wurtzitane.json" :mc 0 > "$@"
 
 define BS_POLAR
 $(OUT)/$(1).csv:
+	@mkdir -p "$$(dir $$@)"
 	$(GENICE) 1h_unit -r 16 16 16 -s $(POLAR_SEED) \
 		--target_polarization 0 0 $($(1)_PZ) --pol_loop_2 2000 -e bernalstat \
 		:graph "$(ATLAS)/graphs/wurtzitane.yaml" \

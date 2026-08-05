@@ -31,7 +31,8 @@ SMOKE_RUNS := $(addprefix run-smoke-,$(EXPORTERS))
 SCALING_RUNS := $(addprefix run-scaling-,$(EXPORTERS))
 POLAR_RUNS := $(addprefix run-polars-,$(POLAR_EXPORTERS))
 
-.PHONY: help smoke-all core-all scaling-all polars-all tables-smoke tables-paper clean-summary \
+.PHONY: help smoke-all core-all scaling-all polars-all tables-smoke tables-paper \
+	figures-paper materialize-results clean-summary clean-materialized \
 	rahman-all rahmans-all rahman-digraphs rahman-bernalstat-import \
 	rahman-multipole rahman-bernalstat rahman-dipole_Sq \
 	$(CORE_RUNS) $(SMOKE_RUNS) $(SCALING_RUNS) $(POLAR_RUNS)
@@ -47,11 +48,16 @@ help:
 	@echo "  make rahman-multipole / rahman-bernalstat / rahman-dipole_Sq"
 	@echo "  make -j8 smoke-all   — small-cell smoke"
 	@echo "  make tables-paper    — Table_<exporter>_paper.md + Table_validation_paper.md + figures/"
+	@echo "  make figures-paper   — rebuild figures from tracked CSVs only"
+	@echo "  make materialize-results — CSV → docs/*/results stubs (no GenIce runs)"
 	@echo "  make tables-smoke    — same for smoke/"
+	@echo "  make clean-materialized — remove result TSV/CSV (keep smoke/)"
 	@echo "Jobserver: use -jN here; recursive makes share the pool (do not nest -j)."
 	@echo "Outputs: <exporter>/results/  then  tables/  figures/"
 	@echo "Manuscript draft: ../manuscript/draft.md"
 	@echo "RAHMAN_EXPORTERS=$(RAHMAN_EXPORTERS)"
+	@echo "Note: live exporter TSV/CSV under results/ are gitignored; paper numbers"
+	@echo "      are tracked in tables/*_paper.csv and can be rematerialized."
 
 # Dump only when any paper checkpoint edge list is missing (shuffle ~30s).
 rahman-digraphs:
@@ -123,9 +129,27 @@ tables-smoke:
 	$(PY) "$(HERE)/summarize_results.py" --suite smoke \
 		-o "$(HERE)/tables" -f "$(HERE)/figures"
 
+# Prefer live exporter results; if missing, materialize stubs from tracked CSVs.
 tables-paper:
+	@if ! ls "$(HERE)"/multipole/results/*.tsv >/dev/null 2>&1; then \
+	  echo "no live results; materializing from docs/tables/*_paper.csv"; \
+	  $(PY) "$(HERE)/materialize_results_from_tables.py"; \
+	fi
 	$(PY) "$(HERE)/summarize_results.py" --suite paper \
 		-o "$(HERE)/tables" -f "$(HERE)/figures"
 
+# Rebuild figures only from tracked CSVs (no result stubs required).
+figures-paper:
+	$(PY) "$(HERE)/replot_paper_figures.py" \
+		-t "$(HERE)/tables" -f "$(HERE)/figures"
+
+materialize-results:
+	$(PY) "$(HERE)/materialize_results_from_tables.py"
+
 clean-summary:
 	rm -rf "$(HERE)/tables" "$(HERE)/figures"
+
+clean-materialized:
+	rm -f "$(HERE)"/multipole/results/*.tsv \
+		"$(HERE)"/bernalstat/results/*.csv \
+		"$(HERE)"/dipole_Sq/results/*.tsv
