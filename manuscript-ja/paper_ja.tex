@@ -1,0 +1,73 @@
+% Japanese reading copy of manuscript/paper.tex (nuance check; not for submission).
+% Layout mirrors AIP/JCP REVTeX \texttt{preprint}: letter, 12pt, single column,
+% textwidth 468pt / textheight 665.5pt (compare manuscript/paper-preprint.pdf).
+% Build: make pdf  (LuaLaTeX + luatexja). Figures via ../docs; bib via ../refs.bib.
+% Japanese fonts: HaranoAji OTFs in ./fonts (see scripts/fetch_fonts.sh).
+\documentclass[letterpaper,12pt]{article}
+
+\usepackage{luatexja}
+\usepackage{geometry}
+% Match revtex4-1 [aip,jcp,preprint] page metrics (measured under TeX Live 2026).
+\geometry{
+  letterpaper,
+  textwidth=468pt,
+  textheight=665.5pt,
+  hmarginratio=1:1,
+  vmarginratio=1:1,
+  heightrounded,
+}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% REVTeX-like helpers used by section/table fragments
+\providecommand{\email}[1]{\texttt{#1}}
+\newcommand{\affiliation}[1]{\textit{#1}\\}
+\newenvironment{ruledtabular}{}{}
+\newenvironment{acknowledgments}{\section*{謝辞}}{}
+
+% Number subsubsection (three diagnostics as 2.2.1--3)
+\setcounter{secnumdepth}{3}
+
+\title{水素無秩序氷の均一性診断}
+\author{松本正和\\
+\email{vitroid@gmail.com}\\
+\affiliation{岡山大学 異分野基礎科学研究所，岡山 700-8530}\\[0.6em]
+矢ケ崎琢磨\\
+\affiliation{大阪大学大学院基礎工学研究科 化学工学領域，大阪 560-8531}\\[0.6em]
+田中秀樹\\
+\affiliation{岡山大学 異分野基礎科学研究所，岡山 700-8530}\\
+\affiliation{一般社団法人エンジニアリング協会，東京都港区麻布台 1-11-9，105-0001}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+水素無秩序氷の信頼できる分子シミュレーションには，Bernal--Fowler のアイスルール適合だけでなく，複数の長さスケールにわたるプロトン配置の統計的均一性も必要である。
+既存の指標はしばしば正味分極，あるいは理想的アイスルール地図に対する六員環スケールの配向統計に頼り，中距離の配向偏り・残余の空間ドメイン形成・逆空間でのコヒーレントな Bragg 散乱が十分に制約されないまま残りうる。
+本稿では，異なる物理的長さスケールを探る三つの相補的診断を導入する：連結モチーフ上の局所水素結合パターンと理想的アイスルール地図との比較（既報の六員環（6-サイクル）比較をより大きなフラグメントへ拡張）；正味分極を超える分子双極子のマルチポール指紋；および実空間平均では希釈される周期的残余秩序を可視化する双極子構造因子。
+GenIce が生成した共通の構造集合---水素無秩序 Ih/Ic，秩序相氷 XI 参照，強制分極，および Rahman--Stillinger の中間配置---において，これらの指標は十分にランダム化された構造では一貫した基準値を与える一方，部分秩序の種類に対しては異なる感度を示す：局所パターンは長距離秩序の下で崩壊し，マルチポールはモチーフ指標が理想近傍に留まる強制分極を検出し，構造因子は実空間の統計分布がすでに完全無秩序状態と区別がつかなくなった後も単位胞 Bragg 残差を分解し続ける。
+これら三基準は異なる物理的長さスケールを探るものであり，相互に置き換えられない；三つすべてを満たす構造は，構造生成アルゴリズムの順位付けではなく，秩序・分極・不完全ランダム化配置と対比するための，厳密に検証された無秩序参照状態を与える。
+\end{abstract}
+
+\noindent\textit{キーワード：} 氷；水素無秩序；均一性；構造因子；GenIce
+
+\input{sections/introduction.tex}
+\input{sections/methods.tex}
+\input{sections/results.tex}
+\input{sections/conclusions.tex}
+\input{sections/acknowledgments.tex}
+\input{sections/data_availability.tex}
+
+\appendix
+\input{sections/appendix_bernalstat.tex}
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs,../refs-extra}
+
+\end{document}

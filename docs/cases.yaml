@@ -1,0 +1,221 @@
+# Shared ice cases for all validation exporters (docs/<exporter>/).
+#
+# Internal keys (A1, B1, …) match result filenames and genice3-bernalstat
+# ladders. Paper-facing IDs are in `paper_id` (structure names):
+#   A1→H, A2→C, B1→F; S2/S4/S8 size ladder (S16≡H); R* and P* unchanged.
+#   XIa ≡ R0 is structure A in the manuscript (R0 ≡ A).
+# Bernalstat rows A3/A5 share crystal A1 (paper H); distinguished by fragment.
+#
+# Atlas data path is relative to the genice3-validate repository root.
+
+atlas_root: ../BernalAtlas   # relative to repository root
+
+# ---------------------------------------------------------------------------
+# Structure cases (multipole / dipole_Sq; bernalstat uses fragment rows too)
+# ---------------------------------------------------------------------------
+structures:
+  A1:
+    paper_id: H
+    label: ice Ih, hydrogen-disordered
+    water: 65536
+    genice: [1h, -r, "16", "16", "16"]
+    seed: 1
+
+  A2:
+    paper_id: C
+    label: ice Ic, hydrogen-disordered
+    water: 32768
+    genice: [1c, -r, "16", "16", "16"]
+    seed: 1
+
+  B1:
+    paper_id: F
+    label: ice XI_f / F (ordered ferroelectric control)
+    water: 65536
+    genice: [11i, --type, "1", -r, "16", "16", "16", --pol_loop_1, "0", --pol_loop_2, "0"]
+    seed: 1
+
+  # Finite-size ladder (disordered Ih); S16 ≡ A1/H (do not duplicate runs).
+  S2:
+    paper_id: S2
+    label: ice Ih size ladder r=2 (N=128)
+    water: 128
+    genice: [1h, -r, "2", "2", "2"]
+    seed: 1
+    size_rep: 2
+
+  S4:
+    paper_id: S4
+    label: ice Ih size ladder r=4 (N=1024)
+    water: 1024
+    genice: [1h, -r, "4", "4", "4"]
+    seed: 1
+    size_rep: 4
+
+  S8:
+    paper_id: S8
+    label: ice Ih size ladder r=8 (N=8192)
+    water: 8192
+    genice: [1h, -r, "8", "8", "8"]
+    seed: 1
+    size_rep: 8
+
+  R0:
+    paper_id: R0
+    label: ice XI_a / A Rahman checkpoint (0 cycles; R0 ≡ A)
+    water: 65536
+    genice: [ice11, -r, "16", "16", "16", --pol_loop_1, "0", --pol_loop_2, "0"]
+    seed: 1
+    rahman_step: 0
+
+  R5k:
+    paper_id: R5k
+    label: ice XI_a Rahman checkpoint (5,000 cycles)
+    water: 65536
+    seed: 1
+    rahman_step: 5000
+
+  R10k:
+    paper_id: R10k
+    label: ice XI_a Rahman checkpoint (10,000 cycles)
+    water: 65536
+    seed: 1
+    rahman_step: 10000
+
+  R15k:
+    paper_id: R15k
+    label: ice XI_a Rahman checkpoint (15,000 cycles)
+    water: 65536
+    seed: 1
+    rahman_step: 15000
+
+  R20k:
+    paper_id: R20k
+    label: ice XI_a Rahman checkpoint (20,000 cycles)
+    water: 65536
+    seed: 1
+    rahman_step: 20000
+
+  R159k:
+    paper_id: R159k
+    label: ice XI_a Rahman checkpoint (159,000 cycles; near footprint empty)
+    water: 65536
+    seed: 1
+    rahman_step: 159000
+    note: >
+      Intermediate digraphs are not GenIce CLI cases. Rebuild with
+      docs/rahman_ladder.py (seed=1, ice11 16³) or import bernalstat
+      CSVs from genice3-bernalstat rahman_ice11_size16_work/.
+
+  P16:
+    paper_id: P16
+    label: Ih forced polarization index 16 (Pz=32)
+    water: 65536
+    genice: [1h_unit, -r, "16", "16", "16", --target_polarization, "0", "0", "32", --pol_loop_2, "2000"]
+    seed: 1235
+
+  P32:
+    paper_id: P32
+    label: Ih forced polarization index 32 (Pz=64)
+    water: 65536
+    genice: [1h_unit, -r, "16", "16", "16", --target_polarization, "0", "0", "64", --pol_loop_2, "2000"]
+    seed: 1235
+
+  P48:
+    paper_id: P48
+    label: Ih forced polarization index 48 (Pz=96)
+    water: 65536
+    genice: [1h_unit, -r, "16", "16", "16", --target_polarization, "0", "0", "96", --pol_loop_2, "2000"]
+    seed: 1235
+
+  P64:
+    paper_id: P64
+    label: Ih forced polarization index 64 (Pz=128)
+    water: 65536
+    genice: [1h_unit, -r, "16", "16", "16", --target_polarization, "0", "0", "128", --pol_loop_2, "2000"]
+    seed: 1235
+
+  P80:
+    paper_id: P80
+    label: Ih forced polarization index 80 (Pz=160)
+    water: 65536
+    genice: [1h_unit, -r, "16", "16", "16", --target_polarization, "0", "0", "160", --pol_loop_2, "2000"]
+    seed: 1235
+
+# Smoke overrides (same IDs, smaller cells)
+smoke_rep: 4
+
+# ---------------------------------------------------------------------------
+# Bernalstat fragment rows (same crystals; paper_id is the structure name)
+# ---------------------------------------------------------------------------
+bernalstat_rows:
+  A1:
+    structure: A1
+    paper_id: H
+    fragment: wurtzitane
+  A2:
+    structure: A2
+    paper_id: C
+    fragment: adamantane
+  A3:
+    structure: A1
+    paper_id: H
+    fragment: hexagon
+  A5:
+    structure: A1
+    paper_id: H
+    fragment: small_barrelan
+  B1:
+    structure: B1
+    paper_id: F
+    fragment: wurtzitane
+  S2:
+    structure: S2
+    paper_id: S2
+    fragment: wurtzitane
+  S4:
+    structure: S4
+    paper_id: S4
+    fragment: wurtzitane
+  S8:
+    structure: S8
+    paper_id: S8
+    fragment: wurtzitane
+  R0:
+    structure: R0
+    paper_id: R0
+    fragment: wurtzitane
+  R5k:
+    structure: R5k
+    paper_id: R5k
+    fragment: wurtzitane
+  R10k:
+    structure: R10k
+    paper_id: R10k
+    fragment: wurtzitane
+  R15k:
+    structure: R15k
+    paper_id: R15k
+    fragment: wurtzitane
+  R20k:
+    structure: R20k
+    paper_id: R20k
+    fragment: wurtzitane
+  R159k:
+    structure: R159k
+    paper_id: R159k
+    fragment: wurtzitane
+
+fragments:
+  wurtzitane:
+    graph: graphs/wurtzitane.yaml
+    atlas: data/wurtzitane.json
+  adamantane:
+    graph: graphs/adamantane.yaml
+    atlas: data/adamantane.json
+  hexagon:
+    graph: graphs/hexagon.yaml
+    atlas: data/hexagon.json
+  small_barrelan:
+    graph: graphs/small_barrelan.yaml
+    atlas: data/small_barrelan.json

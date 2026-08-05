@@ -1,0 +1,96 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+*.egg-info/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging / build
+dist/
+build/
+*.whl
+
+# Poetry (local config only; keep poetry.lock tracked)
+poetry.toml
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.code-workspace
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Accidental scratch files
+@
+@@
+
+# Generated validation outputs at repo root (legacy / ad-hoc)
+z*.multipole.tsv
+*.png
+!docs/**/*.png
+
+# Per-exporter runs under docs/<name>/results/
+docs/*/results/**
+!docs/*/results/.gitignore
+!docs/*/results/.gitkeep
+
+# Rahman digraph edge lists (large; rebuild with docs/rahman_ladder.py)
+docs/rahman/checkpoints/
+
+# Regenerable paper figures (keep Markdown/CSV tables tracked)
+docs/figures/
+cloud4.html
+cloud8.html
+
+# Local Quarto CLI unpack (optional; unused after LaTeX migration)
+.tools/
+
+# Quarto render products / cache (legacy)
+manuscript/_output/
+manuscript/.quarto/
+
+# LaTeX build products
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/paper.pdf
+manuscript/paper-preprint.pdf
+manuscript/paperNotes.bib
+manuscript/paper-preprintNotes.bib
+reflect.md
+Evaluation of Homogeneity of Hydrogen-Disordered Ice via Exhaustive Counting of Patterns of Molecular Orientation in Local Structural Motifs - Google ドキュメント.pdf

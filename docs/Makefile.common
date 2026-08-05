@@ -1,0 +1,69 @@
+# Shared paths and GenIce3 wrappers for docs/<module>/Makefile
+# Include after setting HERE:
+#   HERE := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+#   include $(HERE)/../Makefile.common
+
+DOCS := $(abspath $(HERE)/..)
+REPO := $(abspath $(DOCS)/..)
+CASES := $(DOCS)/cases.yaml
+ATLAS := $(abspath $(REPO)/../BernalAtlas)
+BERNALSTAT_SRC := $(abspath $(REPO)/../genice3-bernalstat)
+POETRY := poetry -C "$(REPO)"
+GENICE := $(POETRY) run genice3
+
+SEED ?= 1
+POLAR_SEED ?= 1235
+OUT ?= $(HERE)/results
+
+# Paper core structure IDs (see docs/cases.yaml); size ladder separate
+CORE ?= A1 A2 B1 R0
+SMOKE_CORE ?= A1 A2 B1
+SCALING ?= S2 S4 S8
+POLARS ?= P16 P32 P48 P64 P80
+# Rahman--Stillinger ladder (digraphs via docs/rahman_ladder.py)
+RAHMAN ?= R0 R5k R10k R15k R20k R159k
+P16_PZ := 32
+P32_PZ := 64
+P48_PZ := 96
+P64_PZ := 128
+P80_PZ := 160
+
+# GenIce3 argv for paper-size structures (no exporter)
+define run_A1
+$(GENICE) 1h -r 16 16 16 -s $(SEED)
+endef
+define run_A2
+$(GENICE) 1c -r 16 16 16 -s $(SEED)
+endef
+define run_B1
+$(GENICE) 11i --type 1 -r 16 16 16 --pol_loop_1 0 --pol_loop_2 0 -s $(SEED)
+endef
+define run_R0
+$(GENICE) ice11 -r 16 16 16 --pol_loop_1 0 --pol_loop_2 0 -s $(SEED)
+endef
+define run_S2
+$(GENICE) 1h -r 2 2 2 -s $(SEED)
+endef
+define run_S4
+$(GENICE) 1h -r 4 4 4 -s $(SEED)
+endef
+define run_S8
+$(GENICE) 1h -r 8 8 8 -s $(SEED)
+endef
+
+define run_A1_smoke
+$(GENICE) 1h -r 4 4 4 -s $(SEED)
+endef
+define run_A2_smoke
+$(GENICE) 1c -r 4 4 4 -s $(SEED)
+endef
+define run_B1_smoke
+$(GENICE) 11i --type 1 -r 4 4 4 --pol_loop_1 0 --pol_loop_2 0 -s $(SEED)
+endef
+
+dirs:
+	@mkdir -p "$(OUT)" "$(OUT)/smoke"
+
+clean-results:
+	rm -rf "$(OUT)"
+	@$(MAKE) dirs

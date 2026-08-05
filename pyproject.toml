@@ -1,0 +1,15 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+"genice3" = { path = "../GenIce3", develop = true }
+"genice3-validate" = { path = "../genice3-validate", develop = true }
+networkx = "^3.6.1"
+numpy = "^2.0"
+scipy = "^1.16"
+matplotlib = ">=3.10,<4.0"

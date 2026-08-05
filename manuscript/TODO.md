@@ -1,0 +1,1 @@
+exporter類をvitroid個人のリポジトリから、genice-dev organizationのリポジトリに移すべきかどうか。
