@@ -39,23 +39,28 @@ Results are discussed in Sec.~\ref{sec:rahman} (Fig.~\ref{fig:metrics}; Tables~\
 \subsection{Homogeneity diagnostics at complementary length scales}
 \label{sec:diagnostics}
 
-Ice-rule compliance and a vanishing net dipole do not by themselves establish statistical homogeneity.
+Compliance with the ice rules and a vanishing net dipole do not by themselves establish statistical homogeneity.
 We therefore apply three complementary diagnostics to the common sample set of Sec.~\ref{sec:samples}: local hydrogen-bond patterns on connected motifs, multipole scores of molecular-dipole placement, and a reciprocal-space Bragg prominence.
-Each is sensitive to a different form of residual order, as shown in Sec.~\ref{sec:results}.
 Each diagnostic compares a single configuration with a well-defined ideal or reference distribution.
-The numerical thresholds quoted below are empirical acceptance cutoffs against that reference---set so that fully disordered large cells fall inside them, with a wider cautionary range noted where useful---rather than parameters fitted to a particular structure-generation method.
+Numerical acceptance cutoffs against that reference are stated in Sec.~\ref{sec:results}, where they are set from the disordered large-cell baselines.
 
 \subsubsection{Local hydrogen-bond patterns}
 \label{sec:bernalstat}
 
-Earlier work compared orientation histograms on six-membered rings with an ideal ice-rule atlas~\cite{Matsumoto2024-rd}.
-Proximity to the atlas indicates that ring orientation patterns are consistent with unbiased ice-rule statistics.
+Earlier work compared orientation histograms on six-membered rings with an ideal ice-rule distribution~\cite{Matsumoto2024-rd}.
+Proximity to that distribution indicates that ring orientation patterns are consistent with unbiased ice-rule statistics.
 Net polarization alone, and ring-scale comparisons alone, can still leave unresolved medium-range bias in how ice-rule orientations are arranged on larger connected motifs.
-This diagnostic therefore extends the same ideal-atlas comparison from the hexagon to larger fragments---wurtzitane, adamantane, and small-barrelan~\cite{Stillinger1980-uq,Sadoc1999-qr,Matsumoto2015-qh}---retaining the hexagon as a cycle-scale reference~\cite{Matsumoto2024-rd}.
+This diagnostic therefore extends the same comparison from the hexagon to larger fragments---wurtzitane, adamantane, and small-barrelan~\cite{Stillinger1980-uq,Sadoc1999-qr,Matsumoto2015-qh}---retaining the hexagon as a cycle-scale reference~\cite{Matsumoto2024-rd}.
 The oxygen-network shapes of these reference fragments are shown in Fig.~\ref{fig:motifs}.
+
+The larger fragments are not intended primarily as detectors of long-range crystalline order; hexagons already concentrate onto few orientation classes under ice~XI-like order.
+Instead, they probe whether orientational statistics remain homogeneous at medium range---including algorithmic inhomogeneity or incomplete reshuffling that may leave six-membered rings near ideal while larger connected motifs still deviate.
+We report the hexagon as a cycle-scale check and use crystal-native cages (wurtzitane on ice Ih; adamantane on ice Ic) for the main comparisons.
+
 Hexagon and small-barrelan probes reuse the same ice Ih crystal as structure~H; the finite-size series uses wurtzitane at every cell size.
 For the large cells used in the main comparisons, the number of unique motif embeddings per molecule, $N_{\mathrm{match}}/N$, is fixed by the oxygen framework and fragment topology: $2$ for hexagon on ice Ih, $1/2$ for wurtzitane and small-barrelan on ice Ih, and $1$ for adamantane on ice Ic.
-The ideal class distribution is an absolute reference, precomputed once on the isolated motif under the ice rules (and boundary weights), independent of any particular crystal sample: deviations of the observed histogram from that atlas then signal motif-scale ordering or residual orientational bias, even when the net dipole vanishes.
+Here an \emph{embedding} is one occurrence of the reference motif in the host hydrogen-bond network (a concrete mapping of motif oxygens onto crystal oxygens).
+The ideal class distribution is an absolute reference, precomputed once on the isolated motif under the ice rules (and boundary weights), independent of any particular crystal sample: deviations of the observed histogram from that distribution then signal motif-scale ordering or residual orientational bias, even when the net dipole vanishes.
 
 \begin{figure}
 \includegraphics[width=\linewidth]{../docs/figures/Figure_motifs_paper.pdf}
@@ -67,7 +72,11 @@ The ideal class distribution is an absolute reference, precomputed once on the i
 \label{fig:motifs}
 \end{figure}
 
-The procedure is: (i)~locate every embedding of a reference motif in the host hydrogen-bond network; (ii)~read the ice-rule bond directions on the motif edges to obtain an orientation pattern; (iii)~map symmetry-equivalent patterns to a single \emph{orientation class} (an equivalence class under the motif's spatial symmetry group); and (iv)~compare the histogram of observed classes with the ideal class distribution.
+The procedure is as follows.
+(i)~Locate every embedding of a reference motif in the host hydrogen-bond network.
+(ii)~Read the ice-rule bond directions on the motif edges to obtain an orientation pattern.
+(iii)~Map symmetry-equivalent patterns to a single \emph{orientation class}---an equivalence class under the motif's spatial symmetry group.
+(iv)~Compare the histogram of observed classes with the ideal class distribution.
 Ideal weights account for ice-rule-compatible choices of bonds cut by the fragment boundary (Appendix~\ref{app:bernalstat}).
 
 We report the Kullback--Leibler divergence~\cite{Kullback1951-ui,Cover1999-dl}
@@ -75,14 +84,14 @@ We report the Kullback--Leibler divergence~\cite{Kullback1951-ui,Cover1999-dl}
 D_{\mathrm{KL}}(q\|p)=\sum_{c} q_{c}\log_{2}(q_{c}/p_{c})
 \end{equation}
 (in bits; base-2 logarithm, the usual information-theoretic unit) between the observed class histogram $q$ and the ideal $p$.
-It vanishes when $q=p$ and grows as the observed pattern frequencies depart from the atlas: values near zero mean the motif orientations are consistent with the ideal, whereas several bits signal that the distribution concentrates onto few classes (as in ordered ice~XI)---a compact scalar measure of departure from the ideal without inspecting every class.
+$D_{\mathrm{KL}}$ measures how far the observed pattern frequencies depart from the ideal distribution: it vanishes when $q=p$, stays near zero when the motif orientations are consistent with the ideal, and rises to several bits when the distribution concentrates onto few classes (as in ordered ice~XI).
 If embeddings are drawn independently from the ideal $p$, $q$ is a multinomial sample whose match count $N_{\mathrm{match}}$ fixes the expected size of $D_{\mathrm{KL}}(q\|p)$; the divergence vanishes as $N_{\mathrm{match}}\to\infty$ and remains $O(1/N_{\mathrm{match}})$ for unbiased sampling~\cite{Cover1999-dl,Agrawal2020-vf}.
-For the wurtzitane large-cell reference used in the main comparison ($N=65{,}536$ molecules, $N_{\mathrm{match}}/N=1/2$), we adopt $D_{\mathrm{KL}}\le 0.05$\,bit as an acceptance cutoff against that sampling fluctuation, with a cautionary range up to $0.5$\,bit.
-Along the finite-size ladder for the same fragment, we scale that cutoff with match count as
+Along the finite-size ladder for the same fragment, we therefore scale the large-cell acceptance cutoff $D_{\mathrm{th}}^{(16)}$ with match count as
 \begin{equation}
-D_{\mathrm{th}}(N_{\mathrm{match}})=0.05\,\frac{N_{\mathrm{match}}^{(16)}}{N_{\mathrm{match}}},
+D_{\mathrm{th}}(N_{\mathrm{match}})=D_{\mathrm{th}}^{(16)}\,\frac{N_{\mathrm{match}}^{(16)}}{N_{\mathrm{match}}},
 \end{equation}
-where $N_{\mathrm{match}}^{(16)}$ is the wurtzitane match count for the $16\times16\times16$ ice Ih cell (structure H, S16$\equiv$H); equivalently, because $N_{\mathrm{match}}/N=1/2$ is fixed for this ladder, $D_{\mathrm{th}}(N)=0.05\times 65536/N$.
+where $N_{\mathrm{match}}^{(16)}$ is the wurtzitane match count for the $16\times16\times16$ ice Ih cell (structure H, S16$\equiv$H); equivalently, because $N_{\mathrm{match}}/N=1/2$ is fixed for this ladder, $D_{\mathrm{th}}(N)=D_{\mathrm{th}}^{(16)}\times 65536/N$.
+The numerical value of $D_{\mathrm{th}}^{(16)}$ is set in Sec.~\ref{sec:results} from the disordered large-cell baselines.
 Bit-string encoding, class weights, and VF2 matching~\cite{Cordella2004-ci} with deduplication are given in Appendix~\ref{app:bernalstat}.
 
 
@@ -107,7 +116,8 @@ z_{Q}&=\lvert Q\rvert_{F}/Q_{\mathrm{rms}},\\
 z_{O}&=\lvert O\rvert_{F}/O_{\mathrm{rms}}.
 \end{align}
 Raw $\lvert p\rvert$, $\lvert Q\rvert_{F}$, and $\lvert O\rvert_{F}$ carry different physical dimensions; the $z$-scores are commensurate because each is scaled by its own reference RMS.
-Classification follows the same hierarchy as the origin-shift identities, with a shared acceptance cutoff against that reference (here $4$, corresponding to roughly a $4\sigma$ fluctuation for the independent-orientation baseline):
+Classification follows the same hierarchy as the origin-shift identities.
+With a shared acceptance cutoff against the independent-orientation reference (stated numerically in Sec.~\ref{sec:results}):
 \begin{enumerate}
 \item $z_{p}$ above threshold $\to$ \emph{polar};
 \item else $z_{Q}$ above threshold $\to$ \emph{quadrupolar};
@@ -120,7 +130,7 @@ Physically, a residual net polarization appears as \emph{polar} (structure~F in 
 Even when $p\approx 0$, opposing hemispheres or layered domains of molecular dipoles elevate $Q$ and appear as \emph{quadrupolar} (structure~A).
 Finer spatial imbalance that largely cancels both $p$ and $Q$---for example checkerboard-like or corner-concentrated residuals---can still elevate $O$ and appear as \emph{octupolar}.
 These labels describe dipole placement against an independent-orientation reference, not molecular multipole moments of individual water molecules.
-The diagnostic is complementary to Sec.~\ref{sec:bernalstat}: local hydrogen-bond pattern histograms average over motif embeddings and can remain near ideal under spanning-cycle polarization, whereas multipoles respond to the spatial arrangement of $\boldsymbol{\mu}_{i}$.
+The diagnostic is complementary to Sec.~\ref{sec:bernalstat}: histograms of local hydrogen-bond patterns average over motif embeddings and can remain near ideal under spanning-cycle polarization, whereas multipoles respond to the spatial arrangement of $\boldsymbol{\mu}_{i}$.
 
 \subsubsection{Dipole structure factor}
 \label{sec:dipole-sq}
@@ -131,16 +141,17 @@ Concretely, supercell Miller indices $\mathbf{n}=(h,k,l)$ label plane-wave probe
 Parent-lattice order inherited from ice~XI therefore appears as intense Bragg peaks at unit-cell-commensurate $\mathbf{n}$, while a statistically disordered cell yields only a diffuse background.
 For molecular dipoles $\boldsymbol{\mu}_{j}$ and fractional coordinates $\mathbf{s}_{j}$ we evaluate, on those indices,
 \begin{equation}
+\label{eq:dipole-S}
 S(\mathbf{q})=\frac{1}{N}\sum_{\alpha}\Bigl|\sum_{j}\mu_{j}^{\alpha}\,e^{-2\pi i\,\mathbf{n}\cdot\mathbf{s}_{j}}\Bigr|^{2}.
 \end{equation}
 As a reference-free order metric we take the prominence
 \begin{equation}
+\label{eq:dipole-R}
 R=\frac{\max_{\mathbf{q}}S(\mathbf{q})}{\mathrm{median}_{\mathbf{q}}\,S(\mathbf{q})}.
 \end{equation}
 This ratio quantifies the height of the strongest peak in $S(\mathbf{q})$ relative to the median background intensity.
-Under full hydrogen disorder, $S(\mathbf{q})$ lacks coherent Bragg peaks, so $R$ remains finite and is set by extreme-value statistics over the scanned $\mathbf{q}$ set rather than by unit-cell periodicity.
-We adopt $R\le 20$ as an acceptance cutoff against that disordered extremal fluctuation (the disordered-Ih finite-size series in Sec.~\ref{sec:size-scaling} gives $R\sim 7$--$11$), with a cautionary range up to $40$ and values above that indicating ordered residual.
-Along the disordered-Ih finite-size series (Sec.~\ref{sec:size-scaling}), $R$ stays in a narrow range ($\sim7$--$11$) that we refer to as the disordered window, consistent with that reference and not adjusted to a particular structure-generation method.
+Under full hydrogen disorder, $S(\mathbf{q})$ lacks coherent Bragg peaks, so $R$ remains finite and is set by extreme-value statistics over the scanned $\mathbf{q}$ set rather than by periodic order at unit-cell reciprocal-lattice points.
+Acceptance cutoffs for $R$ are stated in Sec.~\ref{sec:results} from the disordered baselines.
 Unless noted otherwise, tables and figures use a uniform $hkl_{\max}$ derived from the replication factor so that extremal statistics of $R$ remain comparable across the sample set.
 
 This reciprocal-space diagnostic targets residual order that local hydrogen-bond pattern and multipole measures may already find consistent with disorder, while the Rahman--Stillinger trajectory still retains Bragg intensity inherited from the ordered starting lattice A ($\mathrm{R0}\equiv\mathrm{A}$ along the trajectory).

@@ -46,21 +46,26 @@ Table~\ref{tab:validation} はこの軌道上の選択段階を行 R0, R5k, R10k
 
 アイスルール適合と正味双極子の消滅だけでは，統計的均一性は成立しない。
 そこで Sec.~\ref{sec:samples} の共通サンプル集合に三つの相補的診断を適用する：連結モチーフ上の局所水素結合パターン，分子双極子配置のマルチポール・スコア，および逆空間の Bragg 突出度。
-それぞれ異なる形態の残余秩序に感度を持ち，Sec.~\ref{sec:results} で示す。
 各診断は，単一配置を明確に定義された理想または参照分布と比較する。
-以下に示す数値閾値はその参照に対する経験的な採択カットオフであり---十分に無秩序な大セルがその内側に入るよう設定し，必要に応じてより広い注意範囲を記す---特定の構造生成手法に合わせたパラメータではない。
+その参照に対する数値の採択カットオフは Sec.~\ref{sec:results} に述べ，無秩序な大セル基準から設定する。
 
 \subsubsection{局所水素結合パターン}
 \label{sec:bernalstat}
 
-既報では六員環上の配向ヒストグラムを理想的アイスルール地図と比較した~\cite{Matsumoto2024-rd}。
-地図への近さは，環の配向パターンが偏りのないアイスルール統計と整合することを示す。
+既報では六員環上の配向ヒストグラムを理想的アイスルール分布と比較した~\cite{Matsumoto2024-rd}。
+その分布への近さは，環の配向パターンが偏りのないアイスルール統計と整合することを示す。
 正味分極だけ，あるいは環スケール比較だけでは，より大きな連結モチーフ上のアイスルール配向の並びにおける中距離偏りがなお未分解のまま残りうる。
-そこで本診断は，同じ理想地図比較を hexagon からより大きなフラグメント---wurtzitane，adamantane，small-barrelan~\cite{Stillinger1980-uq,Sadoc1999-qr,Matsumoto2015-qh}---へ拡張し，hexagon を環スケール参照として残す~\cite{Matsumoto2024-rd}。
+そこで本診断は，同じ比較を hexagon からより大きなフラグメント---wurtzitane，adamantane，small-barrelan~\cite{Stillinger1980-uq,Sadoc1999-qr,Matsumoto2015-qh}---へ拡張し，hexagon を環スケール参照として残す~\cite{Matsumoto2024-rd}。
 これらの参照フラグメントの酸素ネットワーク形状を Fig.~\ref{fig:motifs} に示す。
+
+より大きなフラグメントは，長距離の結晶秩序の検出器として主に意図したものではない；hexagon はすでに氷~XI 様秩序の下で少数の配向クラスに集中する。
+代わりに，配向統計が中距離で均一に保たれるかを探る---六員環は理想近傍にありながら，より大きな連結モチーフがなおずれるような，アルゴリズム的不均一性や不完全な組み替えを含む。
+hexagon は環スケールの確認として報告し，主比較には結晶固有ケージ（氷 Ih 上の wurtzitane；氷 Ic 上の adamantane）を用いる。
+
 hexagon および small-barrelan プローブは構造 H と同じ氷 Ih 結晶を再利用する；有限サイズ系列は各セルサイズで wurtzitane を用いる。
 主比較に用いる大セルでは，分子あたりの一意モチーフ埋め込み数 $N_{\mathrm{match}}/N$ は酸素骨格とフラグメント・トポロジーで定まり，氷 Ih 上の hexagon で $2$，氷 Ih 上の wurtzitane と small-barrelan で $1/2$，氷 Ic 上の adamantane で $1$ である。
-理想クラス分布は絶対参照であり，アイスルール（と境界重み）の下で孤立モチーフ上に一度だけ事前計算され，特定の結晶サンプルに依存しない：観測ヒストグラムのその地図からのずれは，正味双極子が消えていても，モチーフスケールの秩序化または残余の配向偏りを示す。
+ここで \emph{埋め込み}（embedding）とは，宿主水素結合ネットワーク中の参照モチーフの一出現である（モチーフ酸素を結晶酸素へ写す具体的な写像）。
+理想クラス分布は絶対参照であり，アイスルール（と境界重み）の下で孤立モチーフ上に一度だけ事前計算され，特定の結晶サンプルに依存しない：観測ヒストグラムのその分布からのずれは，正味双極子が消えていても，モチーフスケールの秩序化または残余の配向偏りを示す。
 
 \begin{figure}
 \includegraphics[width=\linewidth]{../docs/figures/Figure_motifs_paper.pdf}
@@ -72,7 +77,11 @@ hexagon および small-barrelan プローブは構造 H と同じ氷 Ih 結晶�
 \label{fig:motifs}
 \end{figure}
 
-手順は次のとおりである：(i)~宿主水素結合ネットワーク中の参照モチーフの埋め込みをすべて探す；(ii)~モチーフ辺上のアイスルール結合方向を読んで配向パターンを得る；(iii)~対称等価なパターンを単一の \emph{配向クラス}（モチーフの空間対称群の下での同値類）に写す；(iv)~観測クラスのヒストグラムを理想クラス分布と比較する。
+手順は次のとおりである。
+(i)~宿主水素結合ネットワーク中の参照モチーフの埋め込みをすべて探す。
+(ii)~モチーフ辺上のアイスルール結合方向を読んで配向パターンを得る。
+(iii)~対称等価なパターンを単一の \emph{配向クラス}（orientation class）---モチーフの空間対称群の下での同値類---に写す。
+(iv)~観測クラスのヒストグラムを理想クラス分布と比較する。
 理想重みは，フラグメント境界が切る結合のアイスルール適合な選び方を勘定する（Appendix~\ref{app:bernalstat}）。
 
 観測クラスヒストグラム $q$ と理想 $p$ の間の Kullback--Leibler ダイバージェンス~\cite{Kullback1951-ui,Cover1999-dl}
@@ -80,15 +89,16 @@ hexagon および small-barrelan プローブは構造 H と同じ氷 Ih 結晶�
 D_{\mathrm{KL}}(q\|p)=\sum_{c} q_{c}\log_{2}(q_{c}/p_{c})
 \end{equation}
 を報告する（ビット；底 2 の対数，情報理論の通常の単位）。
-$q=p$ のとき消え，観測パターン頻度が地図から離れるにつれ増大する：ゼロ近傍はモチーフ配向が理想と整合することを意味し，数ビットは分布が少数クラスに集中すること（秩序氷~XI のように）を示す---すべてのクラスを検査せずに理想からの隔たりを表すコンパクトなスカラー測度である。
+$D_{\mathrm{KL}}$ は観測パターン頻度が理想分布からどれだけ隔たるかを測る：$q=p$ のとき消え，モチーフ配向が理想と整合するときはゼロ近傍に留まり，分布が少数クラスに集中するとき（秩序氷~XI のように）数ビットまで上がる。
 埋め込みが理想 $p$ から独立に引かれるなら，$q$ は多項標本であり，そのマッチ数 $N_{\mathrm{match}}$ が $D_{\mathrm{KL}}(q\|p)$ の期待される大きさを決める；ダイバージェンスは $N_{\mathrm{match}}\to\infty$ で消え，偏りのない標本化では $O(1/N_{\mathrm{match}})$ に留まる~\cite{Cover1999-dl,Agrawal2020-vf}。
-主比較に用いる wurtzitane の大セル参照（$N=65{,}536$ 分子，$N_{\mathrm{match}}/N=1/2$）に対しては，$D_{\mathrm{KL}}\le 0.05$\,bit をそのサンプリング揺らぎに対する採択カットオフとし，注意範囲は最大 $0.5$\,bit とする。
-同じフラグメントの有限サイズ系列では，このカットオフをマッチ数に応じて
+同じフラグメントの有限サイズ系列では，したがって大セル採択カットオフ $D_{\mathrm{th}}^{(16)}$ をマッチ数に応じて
 \begin{equation}
-D_{\mathrm{th}}(N_{\mathrm{match}})=0.05\,\frac{N_{\mathrm{match}}^{(16)}}{N_{\mathrm{match}}},
+D_{\mathrm{th}}(N_{\mathrm{match}})=D_{\mathrm{th}}^{(16)}\,\frac{N_{\mathrm{match}}^{(16)}}{N_{\mathrm{match}}},
 \end{equation}
-とスケールする。ここで $N_{\mathrm{match}}^{(16)}$ は $16\times16\times16$ の氷 Ih セル（構造 H，S16$\equiv$H）での wurtzitane マッチ数である；この系列では $N_{\mathrm{match}}/N=1/2$ が一定なので，同値な表式は $D_{\mathrm{th}}(N)=0.05\times 65536/N$ である。
+とスケールする。ここで $N_{\mathrm{match}}^{(16)}$ は $16\times16\times16$ の氷 Ih セル（構造 H，S16$\equiv$H）での wurtzitane マッチ数である；同値に，この系列では $N_{\mathrm{match}}/N=1/2$ が一定なので，$D_{\mathrm{th}}(N)=D_{\mathrm{th}}^{(16)}\times 65536/N$ である。
+$D_{\mathrm{th}}^{(16)}$ の数値は，無秩序な大セル基準から Sec.~\ref{sec:results} で設定する。
 ビット列符号化，クラス重み，および重複除去付き VF2 マッチング~\cite{Cordella2004-ci} は Appendix~\ref{app:bernalstat} に記す。
+
 
 \subsubsection{マルチポール・スコア}
 \label{sec:multipole}
@@ -108,11 +118,12 @@ O_{\alpha\beta\gamma}&=\sum_{i} r_{i\alpha}r_{i\beta}\mu_{i\gamma}.
 \begin{align}
 z_{p}&=\lvert p\rvert/p_{\mathrm{rms}},\\
 z_{Q}&=\lvert Q\rvert_{F}/Q_{\mathrm{rms}},\\
-z_{O}&=\lvert O\rvert_{F}/O_{\mathrm{rms}}
+z_{O}&=\lvert O\rvert_{F}/O_{\mathrm{rms}}.
 \end{align}
 を報告する。
 生の $\lvert p\rvert$，$\lvert Q\rvert_{F}$，$\lvert O\rvert_{F}$ は物理次元が異なる；$z$-スコアは各々が自身の参照 RMS で規格化されるため通約可能である。
-分類は原点シフト恒等式と同じ階層に従い，その参照に対する共有採択カットオフ（ここでは $4$；独立配向基準に対するおよそ $4\sigma$ の揺らぎに相当）を用いる：
+分類は原点シフト恒等式と同じ階層に従う。
+独立配向参照に対する共有採択カットオフ（数値は Sec.~\ref{sec:results} に述べる）を用いて：
 \begin{enumerate}
 \item $z_{p}$ が閾値超え $\to$ \emph{polar}（極性）；
 \item さもなくば $z_{Q}$ が閾値超え $\to$ \emph{quadrupolar}（四極性）；
@@ -136,17 +147,18 @@ $p$ と $Q$ の双方を大きく打ち消すより細かい空間不均衡---�
 したがって氷~XI から継承された親格子秩序は，単位胞に整合する $\mathbf{n}$ での強い Bragg ピークとして現れ，統計的に無秩序なセルは散漫背景のみを与える。
 分子双極子 $\boldsymbol{\mu}_{j}$ と分数座標 $\mathbf{s}_{j}$ について，それらの指数上で
 \begin{equation}
-S(\mathbf{q})=\frac{1}{N}\sum_{\alpha}\Bigl|\sum_{j}\mu_{j}^{\alpha}\,e^{-2\pi i\,\mathbf{n}\cdot\mathbf{s}_{j}}\Bigr|^{2}
+\label{eq:dipole-S}
+S(\mathbf{q})=\frac{1}{N}\sum_{\alpha}\Bigl|\sum_{j}\mu_{j}^{\alpha}\,e^{-2\pi i\,\mathbf{n}\cdot\mathbf{s}_{j}}\Bigr|^{2}.
 \end{equation}
 を評価する。
 参照なしの秩序指標として突出度
 \begin{equation}
-R=\frac{\max_{\mathbf{q}}S(\mathbf{q})}{\mathrm{median}_{\mathbf{q}}\,S(\mathbf{q})}
+\label{eq:dipole-R}
+R=\frac{\max_{\mathbf{q}}S(\mathbf{q})}{\mathrm{median}_{\mathbf{q}}\,S(\mathbf{q})}.
 \end{equation}
 を採る。この比は $S(\mathbf{q})$ の最強ピークの高さを中央値背景強度に対して定量する。
-完全水素無秩序の下では $S(\mathbf{q})$ にコヒーレント Bragg ピークがなく，$R$ は有限に留まり，単位胞周期性ではなく走査した $\mathbf{q}$ 集合上の極値統計で決まる。
-その無秩序極値揺らぎに対する採択カットオフとして $R\le 20$ を採る（Sec.~\ref{sec:size-scaling} の無秩序 Ih 有限サイズ系列では $R\sim 7$--$11$）；注意範囲は最大 $40$ とし，それを超える値は秩序残差を示す。
-無秩序 Ih 有限サイズ系列（Sec.~\ref{sec:size-scaling}）に沿い，$R$ は狭い範囲（$\sim7$--$11$）に留まり，これを無秩序窓と呼ぶ；その参照と整合し，特定の構造生成手法に合わせて調整したものではない。
+完全水素無秩序の下では $S(\mathbf{q})$ にコヒーレント Bragg ピークがなく，$R$ は有限に留まり，単位胞逆格子点での周期秩序ではなく走査した $\mathbf{q}$ 集合上の極値統計で決まる。
+$R$ の採択カットオフは，無秩序基準から Sec.~\ref{sec:results} に述べる。
 特記なき限り，表・図は複製因子から導いた一様な $hkl_{\max}$ を用い，$R$ の極値統計がサンプル集合全体で比較可能になるようにする。
 
 この逆空間診断は，局所水素結合パターン・マルチポール測度がすでに無秩序と整合すると見なしうる一方で，Rahman--Stillinger 軌道がなお秩序出発格子 A（軌道に沿い $\mathrm{R0}\equiv\mathrm{A}$）から継承した Bragg 強度を保持する残余秩序を対象とする。

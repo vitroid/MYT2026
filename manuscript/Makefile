@@ -39,7 +39,12 @@ endif
 LATEXMK_CMD = PATH="$(TEXBIN):$$PATH" "$(LATEXMK)" -pdf -interaction=nonstopmode -halt-on-error \
 	-pdflatex="$(PDFLATEX) -interaction=nonstopmode -halt-on-error %O %S"
 
-.PHONY: all pdf reprint preprint tables figures clean check-tex
+# Word-like (token-level) diff vs Git revision DIFF_OLD (default: HEAD).
+# Deletes: red strikeout; inserts: blue underline. Output: paper-diff.pdf
+DIFF_OLD ?= HEAD
+DIFF_PDF := paper-diff.pdf
+
+.PHONY: all pdf reprint preprint tables figures clean check-tex diff
 
 all: pdf
 
@@ -70,8 +75,14 @@ reprint: check-tex tables figures
 preprint: check-tex tables figures
 	$(LATEXMK_CMD) $(TEX_PREPRINT)
 
+# Token-level (Word-like) diff PDF vs DIFF_OLD (default HEAD / working tree).
+diff: check-tex
+	PATH="$(TEXBIN):$$PATH" ./latex-word-diff.sh $(DIFF_OLD)
+
 clean:
 	-PATH="$(TEXBIN):$$PATH" "$(LATEXMK)" -C $(TEX_REPRINT)
 	-PATH="$(TEXBIN):$$PATH" "$(LATEXMK)" -C $(TEX_PREPRINT)
 	rm -f paper.bbl paper.blg paper.synctex.gz paperNotes.bib
 	rm -f paper-preprint.bbl paper-preprint.blg paper-preprint.synctex.gz paper-preprintNotes.bib
+	rm -f $(DIFF_PDF) paper-diff.tex paper-diff.aux paper-diff.log paper-diff.out
+	rm -f paper-diff.fls paper-diff.fdb_latexmk paper-diff.bbl paper-diff.blg paper-diffNotes.bib

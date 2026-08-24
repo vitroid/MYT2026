@@ -1,0 +1,31 @@
+Dear Editor,
+
+Please find enclosed our manuscript entitled
+
+**Homogeneity Diagnostics for Hydrogen-Disordered Ice**
+
+by Masakazu Matsumoto, Takuma Yagasaki, and Hideki Tanaka, which we submit as an Article to *The Journal of Chemical Physics*.
+
+Hydrogen-disordered ice is a classical chemical-physics system in which local ice-rule constraints coexist with long-range statistical disorder. Reliable molecular simulation therefore requires not only compliance with the Bernal–Fowler ice rules but also verification that proton arrangements are statistically homogeneous across multiple length scales. Existing checks—typically the net polarization, or orientation statistics on six-membered rings compared with an ideal ice-rule distribution—leave medium-range orientational bias and residual order in reciprocal space insufficiently diagnosed.
+
+We introduce three complementary diagnostics that probe these scales: (i) histograms of local hydrogen-bond patterns on connected motifs, compared with an ideal ice-rule distribution and extended from hexagons to larger fragments; (ii) scores that quantify how molecular dipoles are arranged in space, beyond the net polarization; and (iii) a dipole structure factor that reveals residual periodic order hidden by real-space averages. We apply the three metrics to a common set of GenIce-generated structures, including hydrogen-disordered ice Ih and Ic, ordered ice XI references, forced-polarization samples, and structures at intermediate stages of proton randomization. The metrics agree for fully randomized cells, yet each responds differently to partial order. The work thus provides a length-scale-resolved protocol for validating disordered ice configurations—a methodological need of direct relevance to the chemical-physics community that simulates ice, residual entropy, and proton disorder.
+
+We believe *The Journal of Chemical Physics* is an appropriate venue because the manuscript addresses statistical and reciprocal-space characterization of molecular orientations in ice, continuing a long JCP tradition in ice physics, hydrogen disorder, and simulation methodology, rather than a narrow materials or software-tools audience alone.
+
+This manuscript is original, has not been published previously, and is not under consideration elsewhere. All coauthors have approved the submission. Software and data supporting the findings are openly available, as stated in the Data Availability section. A Japanese reading copy exists for coauthor convenience only and is not submitted for publication.
+
+Correspondence should be addressed to Masakazu Matsumoto (vitroid@gmail.com).
+
+Thank you for your consideration.
+
+Sincerely,
+
+Masakazu Matsumoto  
+Research Institute for Interdisciplinary Science  
+Okayama University  
+Okayama 700-8530, Japan  
+Email: vitroid@gmail.com  
+
+On behalf of all coauthors  
+Takuma Yagasaki (Osaka University)  
+Hideki Tanaka (Okayama University / Engineering Advancement Association of Japan)
