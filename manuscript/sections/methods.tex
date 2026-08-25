@@ -5,7 +5,7 @@
 
 All structures below are drawn from a common sample set, so that differences among diagnostics reflect the sensitivities of the observables rather than inconsistencies among samples.
 
-\paragraph{Hydrogen-disordered phases (H, C).} Oxygen frameworks and proton arrangements were generated with GenIce~\cite{Matsumoto2018-ia,Matsumoto2026-ai}.
+\paragraph{Hydrogen-disordered phases (H, C).} Oxygen frameworks and proton arrangements were generated with GenIce3~\cite{Matsumoto2026-ai}, the current implementation of the GenIce generator~\cite{Matsumoto2018-ia}, which we use throughout this study.
 All samples underwent GenIce-core network generation and depolarization, yielding hydrogen-disordered phases with zero net polarization~\cite{Matsumoto2024-rd,Hayward1997-kc}.
 For the main comparison (Table~\ref{tab:validation}), crystal sizes are 65,536 water molecules for hexagonal ice Ih (structure~H) and 32,768 for cubic ice Ic (structure~C), each at $16\times16\times16$ unit-cell replication.
 The column $N$ in Table~\ref{tab:validation} is the number of water molecules.
@@ -16,12 +16,12 @@ Results are in Sec.~\ref{sec:size-scaling} (Fig.~\ref{fig:size-trends}, Table~\r
 \paragraph{Hydrogen-ordered phases (F, A).} The oxygen framework of ice~XI (the hydrogen-ordered form of ice Ih) is identical to that of ice Ih~\cite{Kuhs1986-kn,Petrenko1999-il}.
 Experimentally, KOH-doped ice annealed below $\sim$72\,K undergoes a proton-ordering transition to an orthorhombic $Cmc2_{1}$ structure~\cite{Leadbetter1985-vu,Line1996-wi,Jackson1997-sw,Fukazawa2005-lb,Matsuo1986-hu}; the ferroelectric versus antiferroelectric character and domain structure remain under discussion~\cite{Jackson1995-uw,Singer2005-ps,Parkkinen2014-es}.
 As computational references on this framework we use two fully ordered models: F (ferroelectric $\mathrm{XI_f}$; entry~1 of Hirsch and Ojam{\"a}e; $Cmc2_{1}$)~\cite{Hirsch2004-oe} and A (antiferroelectric $\mathrm{XI_a}$; Fan et~al.; $P2_{1}2_{1}2_{1}$)~\cite{Fan2010-xu}.
-Both were generated with GenIce (65,536 water molecules, $16\times16\times16$ replication).
+Both were generated with GenIce3 (65,536 water molecules, $16\times16\times16$ replication).
 These models are not claimed to be unique experimental structures; they serve to show how orientation histograms and multipole scores deviate from disordered baselines when long-range order is present.
 
 \paragraph{Forced polarization sweep.} Under periodic boundary conditions, a net macroscopic polarization in a defect-free ice structure can be modified only by reversing system-spanning homodromic cycles---closed directed loops that wind through the periodic cell (spanning-cycle reversals)~\cite{Matsumoto2021-ay}.
 The polarization index is the minimum number of such reversals required to depolarize the structure completely~\cite{Matsumoto2021-ay}.
-The latest GenIce release allows control of polarization in arbitrary directions~\cite{Matsumoto2026-ai}.
+GenIce3 allows control of polarization in arbitrary directions~\cite{Matsumoto2026-ai}.
 In the present sweep, the imposed polarization is along the crystallographic $c$ axis, normal to the basal plane of ice Ih.
 We generated ice Ih samples (65,536 water molecules) with polarization index 0, 16, 32, 48, 64, and 80 (results in Sec.~\ref{sec:polarization}; Fig.~\ref{fig:metrics} and Table~\ref{tab:validation}).
 Ferroelectric ice $\mathrm{XI_f}$ (structure~F) has a polarization index of 512, the maximum possible value for a $16^{3}$ cell.
@@ -100,7 +100,7 @@ Bit-string encoding, class weights, and VF2 matching~\cite{Cordella2004-ci} with
 
 Net polarization and polarization index probe crystal-wide dipole content, yet a configuration can retain spatial domains (layers, hemispheres, growth fronts) while still driving the vector sum of molecular dipoles toward zero.
 Molecular multipoles of water in ice have long been discussed in induction and first-principles contexts~\cite{Coulson1966-ff,Batista1998-pt,Batista1999-wt}; here we use them as a spatial descriptor of the \emph{placement} of molecular dipoles $\boldsymbol{\mu}_{i}$ about the geometric center of the simulation cell, not as condensed-phase molecular multipole moments.
-Each $\boldsymbol{\mu}_{i}$ is the molecular orientation vector of water $i$ in the laboratory frame (unit vector along the O--H bisector, as supplied by the GenIce orientation convention); only orientational order is probed, not dipole magnitude or a point-charge model.
+Each $\boldsymbol{\mu}_{i}$ is the molecular orientation vector of water $i$ in the laboratory frame (unit vector along the O--H bisector, as supplied by the GenIce3 orientation convention); only orientational order is probed, not dipole magnitude or a point-charge model.
 Fractional coordinates are wrapped into the central image $[-1/2,1/2)$ and converted to Cartesian positions $\mathbf{r}_{i}$ via the cell matrix, so the cell metric enters $Q$ and $O$:
 \begin{align}
 p_{\alpha}&=\sum_{i}\mu_{i\alpha},\\

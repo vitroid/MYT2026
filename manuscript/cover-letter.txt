@@ -12,7 +12,7 @@ We introduce three complementary diagnostics that probe these scales: (i) histog
 
 We believe *The Journal of Chemical Physics* is an appropriate venue because the manuscript addresses statistical and reciprocal-space characterization of molecular orientations in ice, continuing a long JCP tradition in ice physics, hydrogen disorder, and simulation methodology, rather than a narrow materials or software-tools audience alone.
 
-This manuscript is original, has not been published previously, and is not under consideration elsewhere. All coauthors have approved the submission. Software and data supporting the findings are openly available, as stated in the Data Availability section. A Japanese reading copy exists for coauthor convenience only and is not submitted for publication.
+This manuscript is original, has not been published previously, and is not under consideration elsewhere. All coauthors have approved the submission. Software and data supporting the findings are openly available, as stated in the Data Availability section.
 
 Correspondence should be addressed to Masakazu Matsumoto (vitroid@gmail.com).
 
