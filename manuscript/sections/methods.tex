@@ -3,68 +3,101 @@
 \subsection{Generation of sample structures}
 \label{sec:samples}
 
-All structures below are drawn from a common sample set, so that differences among diagnostics reflect the sensitivities of the observables rather than inconsistencies among samples.
+\paragraph{Hydrogen-disordered phases (H, C).} Oxygen frameworks and proton arrangements were generated with GenIce3 (version~3.0b6, using genice-core~1.6.1)~\cite{Matsumoto2026-ai}, the current implementation of the GenIce generator~\cite{Matsumoto2018-ia}, which we used throughout this study.
+The hydrogen-disordered samples (H, C, and S2--S8) underwent GenIce-core network generation and depolarization, so that they have zero topological net polarization (polarization index~0)~\cite{Matsumoto2024-rd,Hayward1997-kc}.
+For the main comparison, we replicated the 16-molecule orthorhombic unit cell of hexagonal ice Ih and the 8-molecule cubic unit cell of cubic ice Ic by $16\times16\times16$, yielding $N=65{,}536$ water molecules for ice Ih (structure~H) and $N=32{,}768$ for ice Ic (structure~C), both with random seed~1.
 
-\paragraph{Hydrogen-disordered phases (H, C).} Oxygen frameworks and proton arrangements were generated with GenIce3~\cite{Matsumoto2026-ai}, the current implementation of the GenIce generator~\cite{Matsumoto2018-ia}, which we use throughout this study.
-All samples underwent GenIce-core network generation and depolarization, yielding hydrogen-disordered phases with zero net polarization~\cite{Matsumoto2024-rd,Hayward1997-kc}.
-For the main comparison (Table~\ref{tab:validation}), crystal sizes are 65,536 water molecules for hexagonal ice Ih (structure~H) and 32,768 for cubic ice Ic (structure~C), each at $16\times16\times16$ unit-cell replication.
-The column $N$ in Table~\ref{tab:validation} is the number of water molecules.
+\paragraph{Finite-size series (S2--S16).} To separate sampling fluctuation from residual order, we also evaluated all three tests on disordered ice Ih at four replications $r=2,4,8,16$ (structures S2, S4, S8, and S16$\equiv$H; $N=128,1024,8192,65536$; random seed~1).
+Results are presented in Sec.~\ref{sec:size-scaling}.
 
-\paragraph{Finite-size series (S2--S16).} To separate sampling fluctuation from residual order, we also evaluate all three diagnostics on disordered ice Ih at four replications $r=2,4,8,16$ (structures S2, S4, S8, and S16$\equiv$H; $N=128,1024,8192,65536$; same seed as~H).
-Results are in Sec.~\ref{sec:size-scaling} (Fig.~\ref{fig:size-trends}, Table~\ref{tab:size-scaling}).
+\paragraph{Hydrogen-ordered phases (F, A).} The oxygen framework of ice~XI, which is the hydrogen-ordered form of ice Ih, is identical to that of ice Ih~\cite{Kuhs1986-kn,Petrenko1999-il}.
+Experimentally, KOH-doped ice annealed below $\sim$72\,K undergoes a proton-ordering transition to an orthorhombic $Cmc2_{1}$ structure~\cite{Leadbetter1985-vu,Line1996-wi,Jackson1997-sw,Fukazawa2005-lb,Matsuo1986-hu}; the ferroelectric versus antiferroelectric character and the domain structure remain under discussion~\cite{Jackson1995-uw,Singer2005-ps,Parkkinen2014-es}.
+As computational references on this framework we used two fully ordered models: F (ferroelectric $\mathrm{XI_f}$; entry~1 of Hirsch and Ojam{\"a}e; $Cmc2_{1}$)~\cite{Hirsch2004-oe} and A (antiferroelectric $\mathrm{XI_a}$; Fan et~al.; $P2_{1}2_{1}2_{1}$)~\cite{Fan2010-xu}.
+Both were generated with GenIce3 with depolarization disabled (\texttt{11i --type 1} for F and \texttt{ice11} for A, with \texttt{--pol\_loop\_1 0 --pol\_loop\_2 0}; 65,536 water molecules, $16\times16\times16$ replication, random seed~1).
+We do not present these models as unique experimental structures.
+They serve to show how the orientation histograms and the multipole scores deviate from the disordered baselines when long-range order is present.
 
-\paragraph{Hydrogen-ordered phases (F, A).} The oxygen framework of ice~XI (the hydrogen-ordered form of ice Ih) is identical to that of ice Ih~\cite{Kuhs1986-kn,Petrenko1999-il}.
-Experimentally, KOH-doped ice annealed below $\sim$72\,K undergoes a proton-ordering transition to an orthorhombic $Cmc2_{1}$ structure~\cite{Leadbetter1985-vu,Line1996-wi,Jackson1997-sw,Fukazawa2005-lb,Matsuo1986-hu}; the ferroelectric versus antiferroelectric character and domain structure remain under discussion~\cite{Jackson1995-uw,Singer2005-ps,Parkkinen2014-es}.
-As computational references on this framework we use two fully ordered models: F (ferroelectric $\mathrm{XI_f}$; entry~1 of Hirsch and Ojam{\"a}e; $Cmc2_{1}$)~\cite{Hirsch2004-oe} and A (antiferroelectric $\mathrm{XI_a}$; Fan et~al.; $P2_{1}2_{1}2_{1}$)~\cite{Fan2010-xu}.
-Both were generated with GenIce3 (65,536 water molecules, $16\times16\times16$ replication).
-These models are not claimed to be unique experimental structures; they serve to show how orientation histograms and multipole scores deviate from disordered baselines when long-range order is present.
+\paragraph{Forced polarization sweep.} Under periodic boundary conditions, the net macroscopic polarization of a defect-free ice structure can be changed only by reversing a homodromic cycle that spans the system, that is, a closed directed loop that winds through the periodic cell~\cite{Matsumoto2021-ay}.
+The polarization index is the minimum number of such reversals that is required to depolarize the structure completely~\cite{Matsumoto2021-ay}.
+GenIce3 allows control of the polarization in an arbitrary direction~\cite{Matsumoto2026-ai}.
+In the present sweep, the imposed polarization is along the crystallographic $c$ axis, which is normal to the basal plane of ice Ih.
+We generated forced-polarization ice Ih samples (P16--P80; 65,536 water molecules, $16\times16\times16$ replication of the 16-molecule \texttt{1h\_unit} cell, random seed~1235, \texttt{--pol\_loop\_2 2000}) with polarization index 16, 32, 48, 64, and 80 (corresponding to GenIce3 target polarization $(0,0,32)$ through $(0,0,160)$), and we place disordered H (from \texttt{1h}, random seed~1) at index~0 (results in Sec.~\ref{sec:polarization}).
+Ferroelectric ice $\mathrm{XI_f}$ (structure~F) has a polarization index of 512, which is the maximum possible value for a $16^{3}$ cell.
 
-\paragraph{Forced polarization sweep.} Under periodic boundary conditions, a net macroscopic polarization in a defect-free ice structure can be modified only by reversing system-spanning homodromic cycles---closed directed loops that wind through the periodic cell (spanning-cycle reversals)~\cite{Matsumoto2021-ay}.
-The polarization index is the minimum number of such reversals required to depolarize the structure completely~\cite{Matsumoto2021-ay}.
-GenIce3 allows control of polarization in arbitrary directions~\cite{Matsumoto2026-ai}.
-In the present sweep, the imposed polarization is along the crystallographic $c$ axis, normal to the basal plane of ice Ih.
-We generated ice Ih samples (65,536 water molecules) with polarization index 0, 16, 32, 48, 64, and 80 (results in Sec.~\ref{sec:polarization}; Fig.~\ref{fig:metrics} and Table~\ref{tab:validation}).
-Ferroelectric ice $\mathrm{XI_f}$ (structure~F) has a polarization index of 512, the maximum possible value for a $16^{3}$ cell.
-
-\paragraph{Rahman--Stillinger randomization.} To probe residual orientational bias at intermediate stages of randomization---between an ordered ice~XI reference and fully disordered ice Ih (H)---we applied the Rahman--Stillinger protocol~\cite{Rahman1972-jd,Rick2005-wa,MacDowell2010-ly}.
-Each step reverses a randomly chosen homodromic cycle, flipping donor/acceptor roles along the loop while preserving the ice rules.
+\paragraph{Rahman--Stillinger randomization.} We applied the Rahman--Stillinger protocol~\cite{Rahman1972-jd,Rick2005-wa,MacDowell2010-ly} in order to obtain structures at intermediate stages of randomization, that is, structures between an ordered ice~XI reference and fully disordered ice Ih (H).
+Each step reverses a randomly chosen homodromic cycle and thereby exchanges the donor and the acceptor roles along the loop, while the ice rules remain satisfied.
 The protocol finds such directed cycles by a random walk on the directed hydrogen-bond network and reverses them repeatedly.
-The run starts from structure~A (antiferroelectric $\mathrm{XI_a}$; 65,536 water molecules, $16\times16\times16$ replication).
-In the tables this starting configuration is labeled R0 when listed with later stages, with $\mathrm{R0}\equiv\mathrm{A}$ throughout.
-An antiferroelectric ice~XI start permits a continuous approach toward ice Ih via many small-loop inversions, avoiding the need for large cell-spanning inversions.
-We track the set of bonds not yet reversed; each accepted flip removes its edges from that set, and the run continues until every bond has been reshuffled at least once.
-Table~\ref{tab:validation} lists selected stages along this trajectory as rows R0, R5k, R10k, R15k, R20k, and R159k, where the suffix denotes the Rahman cycle count (e.g., R5k at 5,000 cycles; R159k at completion of the unreversed-bond set).
-Results are discussed in Sec.~\ref{sec:rahman} (Fig.~\ref{fig:metrics}; Tables~\ref{tab:validation}, \ref{tab:dipole-sq}).
+The run started from structure~A (antiferroelectric $\mathrm{XI_a}$; 65,536 water molecules, $16\times16\times16$ replication, random seed~1).
+This starting configuration is labeled R0 when listed with the other stages, with $\mathrm{R0}\equiv\mathrm{A}$ throughout.
+When the run starts from antiferroelectric ice~XI, many inversions of small loops suffice to approach ice Ih, so inversions of cell-spanning loops are not needed.
+We tracked the set of bonds that had not yet been reversed; each accepted reversal removed its edges from that set, and the run continued until nearly every bond had been reshuffled at least once.
+Selected stages along this trajectory are labeled R0, R5k, R10k, R15k, R20k, and R159k, where the suffix denotes the Rahman cycle count (e.g., R5k at 5,000 cycles; R159k at 159,000 cycles, where $>99.999\%$ of all 131,072 bonds have been reversed).
+Results are discussed in Sec.~\ref{sec:rahman}.
 
-\subsection{Homogeneity diagnostics at complementary length scales}
-\label{sec:diagnostics}
+\subsection{Homogeneity tests at three length scales}
+\label{sec:tests}
 
 Compliance with the ice rules and a vanishing net dipole do not by themselves establish statistical homogeneity.
-We therefore apply three complementary diagnostics to the common sample set of Sec.~\ref{sec:samples}: local hydrogen-bond patterns on connected motifs, multipole scores of molecular-dipole placement, and a reciprocal-space Bragg prominence.
-Each diagnostic compares a single configuration with a well-defined ideal or reference distribution.
-Numerical acceptance cutoffs against that reference are stated in Sec.~\ref{sec:results}, where they are set from the disordered large-cell baselines.
+We therefore use three tests: the local hydrogen-bond patterns of connected fragments, multipole scores for the placement of the molecular dipoles, and the prominence of Bragg peaks in reciprocal space.
+Each test compares a single configuration with a well-defined ideal or reference distribution.
+The numerical threshold of each test is stated in Sec.~\ref{sec:results}, where it is set from the disordered large cells.
 
 \subsubsection{Local hydrogen-bond patterns}
 \label{sec:bernalstat}
 
-Earlier work compared orientation histograms on six-membered rings with an ideal ice-rule distribution~\cite{Matsumoto2024-rd}.
-Proximity to that distribution indicates that ring orientation patterns are consistent with unbiased ice-rule statistics.
-Net polarization alone, and ring-scale comparisons alone, can still leave unresolved medium-range bias in how ice-rule orientations are arranged on larger connected motifs.
-This diagnostic therefore extends the same comparison from the hexagon to larger fragments---wurtzitane, adamantane, and small-barrelan~\cite{Stillinger1980-uq,Sadoc1999-qr,Matsumoto2015-qh}---retaining the hexagon as a cycle-scale reference~\cite{Matsumoto2024-rd}.
-The oxygen-network shapes of these reference fragments are shown in Fig.~\ref{fig:motifs}.
+\paragraph{The six-membered-ring test.}
+Earlier work tested a hydrogen-disordered structure by collecting the orientation statistics of its six-membered rings~\cite{Matsumoto2024-rd}.
+The present work generalizes that test, so we first describe it in full.
 
-The larger fragments are not intended primarily as detectors of long-range crystalline order; hexagons already concentrate onto few orientation classes under ice~XI-like order.
-Instead, they probe whether orientational statistics remain homogeneous at medium range---including algorithmic inhomogeneity or incomplete reshuffling that may leave six-membered rings near ideal while larger connected motifs still deviate.
-We report the hexagon as a cycle-scale check and use crystal-native cages (wurtzitane on ice Ih; adamantane on ice Ic) for the main comparisons.
+A six-membered ring, which we call a hexagon below, is a closed ring of six oxygen atoms joined by six hydrogen bonds.
+Each hydrogen bond carries an arrow that points from the donor oxygen to the acceptor oxygen.
+We fix an order of the six bonds and a conventional forward direction for each of them, and we then record one bit per bond: the bit is $0$ when the arrow of the crystal agrees with the forward direction and $1$ when it opposes that direction.
+A hexagon of the crystal is thus labeled by a string of six bits, and $2^{6}=64$ strings exist.
+Every oxygen of the ring carries exactly two ring bonds, so no assignment can make an oxygen donate more than two protons or accept more than two along the ring.
+All 64 strings are therefore compatible with the ice rules, and all 64 occur in a hydrogen-disordered crystal.
 
-Hexagon and small-barrelan probes reuse the same ice Ih crystal as structure~H; the finite-size series uses wurtzitane at every cell size.
-For the large cells used in the main comparisons, the number of unique motif embeddings per molecule, $N_{\mathrm{match}}/N$, is fixed by the oxygen framework and fragment topology: $2$ for hexagon on ice Ih, $1/2$ for wurtzitane and small-barrelan on ice Ih, and $1$ for adamantane on ice Ic.
-Here an \emph{embedding} is one occurrence of the reference motif in the host hydrogen-bond network (a concrete mapping of motif oxygens onto crystal oxygens).
-The ideal class distribution is an absolute reference, precomputed once on the isolated motif under the ice rules (and boundary weights), independent of any particular crystal sample: deviations of the observed histogram from that distribution then signal motif-scale ordering or residual orientational bias, even when the net dipole vanishes.
+The 64 strings do not label 64 physically distinct situations.
+The hexagon has 12 spatial symmetry operations, which are the six rotations and the six reflections that map the ring onto itself.
+Each operation permutes the bond indices and may exchange the two directions of a bond.
+Two strings that such an operation carries into each other describe the same local arrangement viewed from a different direction, so we merge them into one \emph{orientation class} and label the class by the smallest integer among its strings.
+The 64 strings collapse into nine classes.
+
+The nine classes are not equally probable, for two reasons.
+The first reason is multiplicity: a class that collects twelve of the 64 strings is more probable than a class that collects two of them.
+The second reason lies outside the ring.
+Each oxygen of the ring carries two further hydrogen bonds that leave the fragment, and the ice rules restrict their directions.
+An oxygen with one incoming and one outgoing ring bond is called a \emph{flow} site; such a site donates one proton and accepts one along the ring, so its two external bonds can be completed in two ways, and it contributes a factor of two.
+An oxygen with two incoming or two outgoing ring bonds has both of its external bonds fixed by the ice rules, so it contributes no factor.
+The statistical weight of a class is therefore the number of its bit strings multiplied by $2^{F}$, where $F$ is the number of flow sites of the class.
+This product treats the external bonds of different oxygens as independent, which is the Bethe-tree approximation of Appendix~\ref{app:bernalstat}.
+The nine weights sum to 730, and division by 730 gives the ideal probability $p_{c}$ of each class.
+Table~\ref{tab:hexagon-ideal} lists the nine classes.
+Two of them show how strongly the external bonds matter.
+The class in which all six arrows run the same way around the ring contains two strings and has six flow sites, so its weight is $2\times2^{6}=128$ and $p_{c}=0.175$.
+The class in which the arrows alternate around the ring also contains two strings, but it has no flow site, so its weight is 2 and $p_{c}=0.0027$.
+
+To test a crystal we locate every hexagon of its hydrogen-bond network, read the bit string of each one, reduce that string to its class, and collect the observed frequencies $q_{c}$ of the nine classes.
+A hydrogen-disordered crystal should reproduce the ideal distribution $p_{c}$ within the sampling noise of a finite number of rings.
+
+\input{tables/Table_hexagon_ideal_paper.tex}
+
+\paragraph{Extension to larger fragments.}
+The construction above uses only two properties of the hexagon: it is a connected fragment of the hydrogen-bond network, and it has a symmetry group.
+The same construction therefore applies to any connected fragment, and we apply it to three cages that are larger than the hexagon: wurtzitane, adamantane, and small-barrelan~\cite{Stillinger1980-uq,Sadoc1999-qr,Matsumoto2015-qh}.
+Figure~\ref{fig:motifs} shows the oxygen networks of the four reference fragments.
+Two details differ for a larger fragment.
+Not every bit string satisfies the ice rules inside the fragment, because an oxygen may carry three or four fragment bonds, so the admissible strings must be enumerated.
+An oxygen with a single fragment bond, which we call a \emph{leaf} site, contributes a factor of three instead of two.
+Appendix~\ref{app:bernalstat} gives the enumeration, the symmetry reduction, and the boundary weights in the general case, together with a worked example on small-barrelan.
+
+The reason to look beyond the hexagon is that larger fragments resolve medium-range correlations over more bonds and amplify residual orientational bias on an absolute bit scale.
+Because the disordered baseline of $D_{\mathrm{KL}}$ depends on the number of orientation classes and the match count of each fragment, a threshold calibrated for one fragment does not transfer directly to another, as we illustrate in Sec.~\ref{sec:rahman}.
+The larger fragments are not intended as detectors of long-range crystalline order, because the orientations of the hexagons concentrate onto a few classes when the structure is ordered like ice~XI.
+We therefore report the hexagon as a check at the scale of the shortest cycle, and we use the cage that is native to each crystal, wurtzitane on ice Ih and adamantane on ice Ic, for the main comparisons.
 
 \begin{figure}
 \includegraphics[width=\linewidth]{../docs/figures/Figure_motifs_paper.pdf}
-\caption{Reference fragments used for local hydrogen-bond pattern diagnostics (oxygen graph topology).
+\caption{Reference fragments used for the test on local hydrogen-bond patterns (oxygen graph topology).
 (a)~hexagon (6-cycle);
 (b)~wurtzitane (Ih-native cage);
 (c)~adamantane (Ic-native cage);
@@ -72,88 +105,107 @@ The ideal class distribution is an absolute reference, precomputed once on the i
 \label{fig:motifs}
 \end{figure}
 
-The procedure is as follows.
-(i)~Locate every embedding of a reference motif in the host hydrogen-bond network.
-(ii)~Read the ice-rule bond directions on the motif edges to obtain an orientation pattern.
-(iii)~Map symmetry-equivalent patterns to a single \emph{orientation class}---an equivalence class under the motif's spatial symmetry group.
-(iv)~Compare the histogram of observed classes with the ideal class distribution.
-Ideal weights account for ice-rule-compatible choices of bonds cut by the fragment boundary (Appendix~\ref{app:bernalstat}).
+\paragraph{Embeddings and the reported score.}
+One occurrence of a reference fragment in the host hydrogen-bond network is called an \emph{embedding}, and it is a concrete mapping of the fragment oxygens onto crystal oxygens.
+The hexagon and small-barrelan probes reuse the same ice Ih crystal as structure~H, and the finite-size series uses wurtzitane at every cell size.
+For the large cells of the main comparisons, the number of distinct embeddings per molecule, $N_{\mathrm{match}}/N$, is fixed by the oxygen framework and by the topology of the fragment: it is $2$ for hexagon on ice Ih, $1/2$ for wurtzitane and small-barrelan on ice Ih, and $1$ for adamantane on ice Ic.
+The ideal distribution is an absolute reference, computed once on the isolated fragment under the ice rules and the boundary weights, so it does not depend on any particular crystal sample.
+A deviation of the observed histogram from that distribution therefore signals ordering or residual orientational bias at the scale of the fragment, even when the net dipole vanishes.
 
 We report the Kullback--Leibler divergence~\cite{Kullback1951-ui,Cover1999-dl}
 \begin{equation}
 D_{\mathrm{KL}}(q\|p)=\sum_{c} q_{c}\log_{2}(q_{c}/p_{c})
 \end{equation}
-(in bits; base-2 logarithm, the usual information-theoretic unit) between the observed class histogram $q$ and the ideal $p$.
-$D_{\mathrm{KL}}$ measures how far the observed pattern frequencies depart from the ideal distribution: it vanishes when $q=p$, stays near zero when the motif orientations are consistent with the ideal, and rises to several bits when the distribution concentrates onto few classes (as in ordered ice~XI).
-If embeddings are drawn independently from the ideal $p$, $q$ is a multinomial sample whose match count $N_{\mathrm{match}}$ fixes the expected size of $D_{\mathrm{KL}}(q\|p)$; the divergence vanishes as $N_{\mathrm{match}}\to\infty$ and remains $O(1/N_{\mathrm{match}})$ for unbiased sampling~\cite{Cover1999-dl,Agrawal2020-vf}.
-Along the finite-size ladder for the same fragment, we therefore scale the large-cell acceptance cutoff $D_{\mathrm{th}}^{(16)}$ with match count as
+between the observed class histogram $q$ and the ideal distribution $p$, in bits, since the logarithm is taken to base 2.
+The divergence vanishes when $q=p$, it stays near zero when the fragment orientations are consistent with the ideal distribution, and it rises to several bits when the distribution concentrates onto a few classes, as it does in ordered ice~XI.
+Suppose that the embeddings are drawn independently from the ideal $p$.
+Then $q$ is a multinomial sample, and its match count $N_{\mathrm{match}}$ fixes the expected size of $D_{\mathrm{KL}}(q\|p)$.
+For unbiased sampling the divergence is of order $1/N_{\mathrm{match}}$, so it vanishes as $N_{\mathrm{match}}\to\infty$~\cite{Cover1999-dl,Agrawal2020-vf}.
+Along the finite-size ladder for one fragment we therefore scale the large-cell threshold $D_{\mathrm{th}}^{(16)}$ with the match count as
 \begin{equation}
 D_{\mathrm{th}}(N_{\mathrm{match}})=D_{\mathrm{th}}^{(16)}\,\frac{N_{\mathrm{match}}^{(16)}}{N_{\mathrm{match}}},
 \end{equation}
-where $N_{\mathrm{match}}^{(16)}$ is the wurtzitane match count for the $16\times16\times16$ ice Ih cell (structure H, S16$\equiv$H); equivalently, because $N_{\mathrm{match}}/N=1/2$ is fixed for this ladder, $D_{\mathrm{th}}(N)=D_{\mathrm{th}}^{(16)}\times 65536/N$.
-The numerical value of $D_{\mathrm{th}}^{(16)}$ is set in Sec.~\ref{sec:results} from the disordered large-cell baselines.
+where $N_{\mathrm{match}}^{(16)}$ is the wurtzitane match count for the $16\times16\times16$ ice Ih cell (structure H, S16$\equiv$H).
+Because $N_{\mathrm{match}}/N=1/2$ is fixed along this ladder, the scaling is equivalently $D_{\mathrm{th}}(N)=D_{\mathrm{th}}^{(16)}\times 65536/N$.
+The numerical value of $D_{\mathrm{th}}^{(16)}$ is set in Sec.~\ref{sec:results} from the disordered large cells.
 Bit-string encoding, class weights, and VF2 matching~\cite{Cordella2004-ci} with deduplication are given in Appendix~\ref{app:bernalstat}.
 
 
 \subsubsection{Multipole scores}
 \label{sec:multipole}
 
-Net polarization and polarization index probe crystal-wide dipole content, yet a configuration can retain spatial domains (layers, hemispheres, growth fronts) while still driving the vector sum of molecular dipoles toward zero.
-Molecular multipoles of water in ice have long been discussed in induction and first-principles contexts~\cite{Coulson1966-ff,Batista1998-pt,Batista1999-wt}; here we use them as a spatial descriptor of the \emph{placement} of molecular dipoles $\boldsymbol{\mu}_{i}$ about the geometric center of the simulation cell, not as condensed-phase molecular multipole moments.
-Each $\boldsymbol{\mu}_{i}$ is the molecular orientation vector of water $i$ in the laboratory frame (unit vector along the O--H bisector, as supplied by the GenIce3 orientation convention); only orientational order is probed, not dipole magnitude or a point-charge model.
-Fractional coordinates are wrapped into the central image $[-1/2,1/2)$ and converted to Cartesian positions $\mathbf{r}_{i}$ via the cell matrix, so the cell metric enters $Q$ and $O$:
+The net polarization and the polarization index probe the dipole content of the whole crystal.
+A configuration can nevertheless retain spatial domains, such as layers, hemispheres, or growth fronts, while the vector sum of the molecular dipoles remains close to zero.
+Molecular multipoles of water in ice have long been discussed in induction and first-principles contexts~\cite{Coulson1966-ff,Batista1998-pt,Batista1999-wt}.
+Here we use them differently: they describe how the molecular dipoles $\boldsymbol{\mu}_{i}$ are placed about the geometric center of the simulation cell, and they are not condensed-phase multipole moments of a molecule.
+Each $\boldsymbol{\mu}_{i}$ is the orientation vector of water $i$ in the laboratory frame, a unit vector along the bisector of the two O--H bonds, as supplied by the orientation convention of GenIce3.
+Only the orientational order is probed, and neither the magnitude of the dipole nor a model of point charges enters.
+Fractional coordinates are wrapped into the central image $[-1/2,1/2)$ and converted to Cartesian positions $\mathbf{r}_{i}$ through the cell matrix, so that the metric of the cell enters $Q$ and $O$:
 \begin{align}
-p_{\alpha}&=\sum_{i}\mu_{i\alpha},\\
+P_{\alpha}&=\sum_{i}\mu_{i\alpha},\\
 Q_{\alpha\beta}&=\sum_{i} r_{i\alpha}\mu_{i\beta},\\
 O_{\alpha\beta\gamma}&=\sum_{i} r_{i\alpha}r_{i\beta}\mu_{i\gamma}.
 \end{align}
-Under a rigid origin shift $\mathbf{a}$, $Q_{\alpha\beta}'=Q_{\alpha\beta}+a_{\alpha}p_{\beta}$, so the quadrupole is origin-independent only when the net dipole vanishes; the octupole retains residual origin dependence through $Q$ even when $p=0$, and under periodic boundaries the central-image wrap is part of the definition~\cite{Neumann1983-oq}.
-We write $\lvert p\rvert$ for the Euclidean norm of the net dipole and $\lvert Q\rvert_{F}$, $\lvert O\rvert_{F}$ for the Frobenius norms of the quadrupole and octupole (square root of the sum of squared tensor elements).
-For a reference distribution in which molecular orientations are independent and isotropic at fixed sites, analytic root-mean-square (RMS) scales $p_{\mathrm{rms}}$, $Q_{\mathrm{rms}}$, and $O_{\mathrm{rms}}$ follow for those norms from the cell geometry and $\langle|\boldsymbol{\mu}|^{2}\rangle$ (unity for unit vectors); we report the dimensionless scores
+Under a rigid shift $\mathbf{a}$ of the origin, $Q_{\alpha\beta}'=Q_{\alpha\beta}+a_{\alpha}P_{\beta}$.
+The quadrupole is therefore independent of the origin only when the net dipole vanishes, and the octupole keeps a residual dependence on the origin through $Q$ even when $\mathbf{P}=\mathbf{0}$.
+Under periodic boundaries the wrap into the central image is part of the definition~\cite{Neumann1983-oq}.
+We write $\lvert \mathbf{P}\rvert$ for the Euclidean norm of the net dipole, and $\lvert Q\rvert_{F}$ and $\lvert O\rvert_{F}$ for the Frobenius norms of the quadrupole and the octupole, which are the square roots of the sums of the squared tensor elements.
+We then take a reference distribution in which the molecular orientations are independent of each other and isotropic at fixed sites, so that $\langle\mu_{i\alpha}\mu_{j\beta}\rangle=(\langle|\boldsymbol{\mu}|^{2}\rangle/3)\delta_{ij}\delta_{\alpha\beta}$ with $\langle|\boldsymbol{\mu}|^{2}\rangle=1$ for unit vectors.
+The cell geometry gives the analytic root-mean-square (RMS) scales
+\begin{equation}
+P_{\mathrm{rms}}=\sqrt{N},\quad
+Q_{\mathrm{rms}}=\Bigl(\sum_{i}|\mathbf{r}_{i}|^{2}\Bigr)^{1/2},\quad
+O_{\mathrm{rms}}=\Bigl(\sum_{i}|\mathbf{r}_{i}|^{4}\Bigr)^{1/2},
+\end{equation}
+and we report the dimensionless scores
 \begin{align}
-z_{p}&=\lvert p\rvert/p_{\mathrm{rms}},\\
+z_{P}&=\lvert \mathbf{P}\rvert/P_{\mathrm{rms}},\\
 z_{Q}&=\lvert Q\rvert_{F}/Q_{\mathrm{rms}},\\
 z_{O}&=\lvert O\rvert_{F}/O_{\mathrm{rms}}.
 \end{align}
-Raw $\lvert p\rvert$, $\lvert Q\rvert_{F}$, and $\lvert O\rvert_{F}$ carry different physical dimensions; the $z$-scores are commensurate because each is scaled by its own reference RMS.
-Classification follows the same hierarchy as the origin-shift identities.
-With a shared acceptance cutoff against the independent-orientation reference (stated numerically in Sec.~\ref{sec:results}):
+The raw norms $\lvert \mathbf{P}\rvert$, $\lvert Q\rvert_{F}$, and $\lvert O\rvert_{F}$ carry different physical dimensions, whereas the three $z$-scores are comparable, because each of them is scaled by its own reference RMS.
+Note that topological depolarization guarantees a polarization index of zero, whereas the Cartesian unit-dipole sum $\lvert \mathbf{P}\rvert$ can retain a tiny non-zero value when the oxygen network departs slightly from ideal tetrahedral geometry.
+The classification follows the same hierarchy as the identities for a shift of the origin.
+We use one numerical threshold for all three scores, stated in Sec.~\ref{sec:results}:
 \begin{enumerate}
-\item $z_{p}$ above threshold $\to$ \emph{polar};
-\item else $z_{Q}$ above threshold $\to$ \emph{quadrupolar};
-\item else $z_{O}$ above threshold $\to$ \emph{octupolar};
-\item else \emph{no elevated multipole} (all $z$-scores below threshold).
+\item $z_{P}$ above the threshold $\to$ \emph{polar};
+\item else $z_{Q}$ above the threshold $\to$ \emph{quadrupolar};
+\item else $z_{O}$ above the threshold $\to$ \emph{octupolar};
+\item else \emph{no large multipole}, that is, all three $z$-scores lie at or below the threshold.
 \end{enumerate}
-Thus $Q$ is interpreted only when $p$ is small, and $O$ only when $Q$ is also small---matching the mathematical dependence rather than treating $\max(z_{Q},z_{O})$ as independent, parallel criteria.
-For independent orientations the scores concentrate at order unity; large $z$ at the first elevated rank signals spatially biased dipole placement beyond that reference.
-Physically, a residual net polarization appears as \emph{polar} (structure~F in this set).
-Even when $p\approx 0$, opposing hemispheres or layered domains of molecular dipoles elevate $Q$ and appear as \emph{quadrupolar} (structure~A).
-Finer spatial imbalance that largely cancels both $p$ and $Q$---for example checkerboard-like or corner-concentrated residuals---can still elevate $O$ and appear as \emph{octupolar}.
-These labels describe dipole placement against an independent-orientation reference, not molecular multipole moments of individual water molecules.
-The diagnostic is complementary to Sec.~\ref{sec:bernalstat}: histograms of local hydrogen-bond patterns average over motif embeddings and can remain near ideal under spanning-cycle polarization, whereas multipoles respond to the spatial arrangement of $\boldsymbol{\mu}_{i}$.
+Thus $Q$ is interpreted only when $\mathbf{P}$ is small, and $O$ only when $Q$ is small as well.
+This hierarchy matches the mathematical dependence among the three tensors, whereas $\max(z_{Q},z_{O})$ would treat them as independent, parallel criteria.
+For independent orientations the scores are of order unity, and a large $z$ at the first moment that exceeds the threshold signals that the dipoles are placed with a spatial bias.
+A residual net polarization appears as \emph{polar}.
+Opposing hemispheres or layered domains of molecular dipoles increase $Q$ and appear as \emph{quadrupolar} even when $\mathbf{P}\approx\mathbf{0}$.
+A finer spatial imbalance that largely cancels both $\mathbf{P}$ and $Q$, such as a checkerboard-like or corner-concentrated residual, can increase $O$ and appear as \emph{octupolar}.
+These labels describe how the dipoles are placed relative to a reference of independent orientations, and they are not multipole moments of individual water molecules.
 
 \subsubsection{Dipole structure factor}
 \label{sec:dipole-sq}
 
-Real-space shell averages of dipole correlations mix ordered and disordered directions and therefore dilute ice-XI-like periodicity.
-Reciprocal space does not: coherent scattering at unit-cell Bragg points remains as sharp peaks even in a single snapshot, while diffuse intensity reflects shorter-range hydrogen correlations---a distinction long exploited in neutron studies of ice Ih~\cite{Li1994-zz,Nield1995-ud,Wehinger2014-qc,Morris2019-dg}.
-Concretely, supercell Miller indices $\mathbf{n}=(h,k,l)$ label plane-wave probes of the dipole field; the structure factor $S(\mathbf{q})$ below is the corresponding diffraction intensity for the same unit molecular dipole vectors $\boldsymbol{\mu}_{j}$ used in Sec.~\ref{sec:multipole} (a computational probe of orientational periodicity, not a measured nuclear structure factor and without an orientational form factor).
-Parent-lattice order inherited from ice~XI therefore appears as intense Bragg peaks at unit-cell-commensurate $\mathbf{n}$, while a statistically disordered cell yields only a diffuse background.
-For molecular dipoles $\boldsymbol{\mu}_{j}$ and fractional coordinates $\mathbf{s}_{j}$ we evaluate, on those indices,
+Reciprocal space does not mix ordered and disordered directions: coherent scattering at the Bragg points of the unit cell remains sharp even in a single snapshot, while diffuse intensity reflects hydrogen correlations of shorter range.
+Neutron studies of ice Ih have long exploited this distinction~\cite{Li1994-zz,Nield1995-ud,Wehinger2014-qc,Morris2019-dg}.
+Concretely, the Miller indices $\mathbf{n}=(h,k,l)$ of the supercell label plane-wave probes of the dipole field.
+The structure factor $S(\mathbf{q})$ below is the diffraction intensity of those probes for the same unit dipole vectors $\boldsymbol{\mu}_{i}$ that are used in Sec.~\ref{sec:multipole}.
+It is a computational probe of orientational periodicity, and it is neither a measured nuclear structure factor nor a quantity that carries an orientational form factor.
+Order inherited from an ice~XI parent lattice therefore appears as an intense Bragg peak at an $\mathbf{n}$ that is commensurate with the unit cell, whereas a statistically disordered cell yields only a diffuse background.
+For molecular dipoles $\boldsymbol{\mu}_{i}$ and fractional coordinates $\mathbf{s}_{i}$, each Miller index $\mathbf{n}=(h,k,l)$ corresponds to a reciprocal-lattice wave vector $\mathbf{q}$ of the supercell satisfying $\mathbf{q}\cdot\mathbf{r}_{i}=2\pi\,\mathbf{n}\cdot\mathbf{s}_{i}$, and we evaluate
 \begin{equation}
 \label{eq:dipole-S}
-S(\mathbf{q})=\frac{1}{N}\sum_{\alpha}\Bigl|\sum_{j}\mu_{j}^{\alpha}\,e^{-2\pi i\,\mathbf{n}\cdot\mathbf{s}_{j}}\Bigr|^{2}.
+S(\mathbf{q})=\frac{1}{N}\sum_{\alpha}\Bigl|\sum_{i}\mu_{i\alpha}\,e^{-2\pi i\,\mathbf{n}\cdot\mathbf{s}_{i}}\Bigr|^{2}.
 \end{equation}
-As a reference-free order metric we take the prominence
+As an order metric that needs no reference structure we take the prominence
 \begin{equation}
 \label{eq:dipole-R}
 R=\frac{\max_{\mathbf{q}}S(\mathbf{q})}{\mathrm{median}_{\mathbf{q}}\,S(\mathbf{q})}.
 \end{equation}
-This ratio quantifies the height of the strongest peak in $S(\mathbf{q})$ relative to the median background intensity.
-Under full hydrogen disorder, $S(\mathbf{q})$ lacks coherent Bragg peaks, so $R$ remains finite and is set by extreme-value statistics over the scanned $\mathbf{q}$ set rather than by periodic order at unit-cell reciprocal-lattice points.
-Acceptance cutoffs for $R$ are stated in Sec.~\ref{sec:results} from the disordered baselines.
-Unless noted otherwise, tables and figures use a uniform $hkl_{\max}$ derived from the replication factor so that extremal statistics of $R$ remain comparable across the sample set.
+This ratio measures the height of the strongest peak of $S(\mathbf{q})$ relative to the median background intensity.
+In a fully ordered crystal with unit-cell periodicity, $S(\mathbf{q})$ vanishes at all non-Bragg points, so $\mathrm{median}_{\mathbf{q}}\,S(\mathbf{q})=0$ and $R=\infty$ theoretically.
+Under full hydrogen disorder $S(\mathbf{q})$ has no coherent Bragg peak, so $R$ stays finite and its size is set by the extreme-value statistics of the scanned set of $\mathbf{q}$ points rather than by periodic order.
+The threshold for $R$ is stated in Sec.~\ref{sec:results} and is taken from the disordered baselines.
+We scan the non-negative octant $0\le h,k,l\le hkl_{\max}$ excluding $(0,0,0)$, with $hkl_{\max}=\max(6,\lfloor 3r/2\rfloor)$ derived from the replication factor $r$ (giving $hkl_{\max}=24$ and 15,624 scanned $\mathbf{q}$ points for $r=16$, and $hkl_{\max}=6,6,12$ for $r=2,4,8$, respectively), so that first-order unit-cell Bragg reflections such as $(0,0,r)$ always lie inside the scanned reciprocal-lattice box while the scan size remains moderate.
 
-This reciprocal-space diagnostic targets residual order that local hydrogen-bond pattern and multipole measures may already find consistent with disorder, while the Rahman--Stillinger trajectory still retains Bragg intensity inherited from the ordered starting lattice A ($\mathrm{R0}\equiv\mathrm{A}$ along the trajectory).
-It does not replace those real-space diagnostics: forced polarization can also elevate low-order peaks, and $R$ depends weakly on the number of scanned $\mathbf{q}$ points.
-Used together with Secs.~\ref{sec:bernalstat}--\ref{sec:multipole}, the dipole structure factor distinguishes configurations whose real-space motif and multipole statistics resemble a disordered state from those that still carry coherent Bragg intensity at unit-cell reciprocal-lattice points.
+This test does not replace the two tests in real space.
+Because $\mathbf{q}=(0,0,0)$ is excluded, a spatially uniform net polarization does not by itself create a Bragg peak in the scan; moreover, $R$ depends weakly on the number of scanned $\mathbf{q}$ points.
+What the test adds is a statement about reciprocal space: whether a configuration carries coherent Bragg intensity at the reciprocal-lattice points of the unit cell.

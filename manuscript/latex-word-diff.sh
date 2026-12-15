@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OLD_REV="${1:-HEAD}"
-OUT="${ROOT}/manuscript/paper-diff.pdf"
+OUT="${ROOT}/manuscript/MYT2026-diff.pdf"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/latex-word-diff.XXXXXX")"
 cleanup() { rm -rf "$TMP"; }
 trap cleanup EXIT
@@ -30,16 +30,18 @@ mkdir -p "$TMP/old/docs" "$TMP/new/docs"
 ln -sfn "$ROOT/docs/figures" "$TMP/old/docs/figures"
 ln -sfn "$ROOT/docs/figures" "$TMP/new/docs/figures"
 
-( cd "$TMP/old/manuscript" && latexpand paper.tex > "$TMP/old-flat.tex" )
-( cd "$TMP/new/manuscript" && latexpand paper.tex > "$TMP/new-flat.tex" )
+OLD_TEX="MYT2026.tex"
+[ -f "$TMP/old/manuscript/$OLD_TEX" ] || OLD_TEX="paper.tex"
+( cd "$TMP/old/manuscript" && latexpand "$OLD_TEX" > "$TMP/old-flat.tex" )
+( cd "$TMP/new/manuscript" && latexpand MYT2026.tex > "$TMP/new-flat.tex" )
 
 latexdiff --type=UNDERLINE --subtype=SAFE --floattype=FLOATSAFE \
-  "$TMP/old-flat.tex" "$TMP/new-flat.tex" > "$TMP/new/manuscript/paper-diff.tex"
+  "$TMP/old-flat.tex" "$TMP/new-flat.tex" > "$TMP/new/manuscript/MYT2026-diff.tex"
 
 # Missing figures must not block a text-centric review PDF.
 perl -i -pe 's/\\usepackage\{graphicx\}/\\usepackage[draft]{graphicx}/' \
-  "$TMP/new/manuscript/paper-diff.tex"
+  "$TMP/new/manuscript/MYT2026-diff.tex"
 
-( cd "$TMP/new/manuscript" && latexmk -pdf -interaction=nonstopmode paper-diff.tex )
-cp -f "$TMP/new/manuscript/paper-diff.pdf" "$OUT"
+( cd "$TMP/new/manuscript" && latexmk -pdf -interaction=nonstopmode MYT2026-diff.tex )
+cp -f "$TMP/new/manuscript/MYT2026-diff.pdf" "$OUT"
 echo "Wrote $OUT"

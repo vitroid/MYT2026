@@ -120,9 +120,7 @@ def _dipole_verdict(soft: str) -> str:
     v = soft.strip().lower()
     if v == "pass":
         return "disordered"
-    if v == "borderline":
-        return "borderline"
-    if v == "fail":
+    if v in {"fail", "borderline"}:
         return "ordered-residual"
     return v or "n/a"
 

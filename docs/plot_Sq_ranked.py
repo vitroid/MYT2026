@@ -73,16 +73,22 @@ def main() -> None:
         if median >= ymin:
             ax.hlines(median, 1, len(rows), colors=COLORS[case_id], linestyles=":", lw=1.0)
         if case_id == "R0":
+            offsets = {
+                1: ((6, 2), "left", "bottom"),
+                2: ((4, 5), "left", "bottom"),
+                3: ((6, -1), "left", "center"),
+            }
             for rank, (h, k, l, s) in enumerate(rows[:3], start=1):
                 if s < ymin:
                     continue
+                xytext, ha, va = offsets.get(rank, ((4, 2), "left", "bottom"))
                 ax.annotate(
                     f"({h},{k},{l})",
                     (rank, s),
                     textcoords="offset points",
-                    xytext=(4, 2),
-                    ha="left",
-                    va="bottom",
+                    xytext=xytext,
+                    ha=ha,
+                    va=va,
                     fontsize=7,
                     color=COLORS[case_id],
                 )

@@ -18,7 +18,28 @@ from typing import Any
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FuncFormatter, MaxNLocator
+from matplotlib.ticker import FuncFormatter, MaxNLocator, NullFormatter
+
+_R_INF_CUTOFF = 1.0e20
+
+
+def _clean_narrow_log_yaxis(ax: Any) -> None:
+    """Format narrow (<2 decades) log y-axes cleanly using 1-2-5 labels."""
+    lo, hi = ax.get_ylim()
+    if lo <= 0 or hi <= lo or (hi / lo) >= 100.0:
+        return
+
+    def _fmt_125(v: float, _pos: int) -> str:
+        if v <= 0:
+            return ""
+        exp = np.floor(np.log10(v))
+        mant = round(v / (10.0**exp))
+        if mant in (1, 2, 5):
+            return f"{v:g}"
+        return ""
+
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.yaxis.set_minor_formatter(FuncFormatter(_fmt_125))
 
 DOCS = Path(__file__).resolve().parent
 
@@ -116,12 +137,26 @@ CASE_META: dict[str, dict[str, Any]] = {
         "n_mol": 65536,
         "fragment": "wurtzitane",
     },
+    "R0_hexagon": {
+        "paper_id": "R0",
+        "phase": "XI_a",
+        "role": "Rahman 0 (=A)",
+        "n_mol": 65536,
+        "fragment": "hexagon",
+    },
     "R5k": {
         "paper_id": "R5k",
         "phase": "XI_a",
         "role": "Rahman 5k",
         "n_mol": 65536,
         "fragment": "wurtzitane",
+    },
+    "R5k_hexagon": {
+        "paper_id": "R5k",
+        "phase": "XI_a",
+        "role": "Rahman 5k",
+        "n_mol": 65536,
+        "fragment": "hexagon",
     },
     "R10k": {
         "paper_id": "R10k",
@@ -130,12 +165,26 @@ CASE_META: dict[str, dict[str, Any]] = {
         "n_mol": 65536,
         "fragment": "wurtzitane",
     },
+    "R10k_hexagon": {
+        "paper_id": "R10k",
+        "phase": "XI_a",
+        "role": "Rahman 10k",
+        "n_mol": 65536,
+        "fragment": "hexagon",
+    },
     "R15k": {
         "paper_id": "R15k",
         "phase": "XI_a",
         "role": "Rahman 15k",
         "n_mol": 65536,
         "fragment": "wurtzitane",
+    },
+    "R15k_hexagon": {
+        "paper_id": "R15k",
+        "phase": "XI_a",
+        "role": "Rahman 15k",
+        "n_mol": 65536,
+        "fragment": "hexagon",
     },
     "R20k": {
         "paper_id": "R20k",
@@ -144,12 +193,26 @@ CASE_META: dict[str, dict[str, Any]] = {
         "n_mol": 65536,
         "fragment": "wurtzitane",
     },
+    "R20k_hexagon": {
+        "paper_id": "R20k",
+        "phase": "XI_a",
+        "role": "Rahman 20k",
+        "n_mol": 65536,
+        "fragment": "hexagon",
+    },
     "R159k": {
         "paper_id": "R159k",
         "phase": "XI_a",
         "role": "Rahman 159k",
         "n_mol": 65536,
         "fragment": "wurtzitane",
+    },
+    "R159k_hexagon": {
+        "paper_id": "R159k",
+        "phase": "XI_a",
+        "role": "Rahman 159k",
+        "n_mol": 65536,
+        "fragment": "hexagon",
     },
     "P16": {"paper_id": "P16", "phase": "Ih", "role": "polar 16", "n_mol": 65536},
     "P32": {"paper_id": "P32", "phase": "Ih", "role": "polar 32", "n_mol": 65536},
@@ -269,9 +332,6 @@ def parse_bernalstat(path: Path) -> dict[str, Any]:
     elif dkl <= 0.05:
         row["verdict"] = "pass"
         row["passed"] = True
-    elif dkl <= 0.5:
-        row["verdict"] = "borderline"
-        row["passed"] = False
     else:
         row["verdict"] = "fail"
         row["passed"] = False
@@ -303,9 +363,7 @@ def parse_dipole_Sq(path: Path) -> dict[str, Any]:
     verdict = row.get("verdict")
     if verdict == "disordered":
         row["verdict_soft"] = "pass"
-    elif verdict == "borderline":
-        row["verdict_soft"] = "borderline"
-    elif verdict == "ordered-residual":
+    elif verdict in {"borderline", "ordered-residual"}:
         row["verdict_soft"] = "fail"
     else:
         row["verdict_soft"] = verdict or "n/a"
@@ -328,7 +386,8 @@ METHOD_CASE_ORDER: dict[str, list[str]] = {
     "bernalstat": [
         "A1", "A2", "A3", "A5", "B1",
         "S2", "S4", "S8",
-        "R0", "R5k", "R10k", "R15k", "R20k", "R159k",
+        "R0", "R0_hexagon", "R5k", "R5k_hexagon", "R10k", "R10k_hexagon",
+        "R15k", "R15k_hexagon", "R20k", "R20k_hexagon", "R159k", "R159k_hexagon",
         "P16", "P32", "P48", "P64", "P80",
     ],
     "dipole_Sq": [
@@ -368,7 +427,7 @@ def collect(suite: str) -> dict[str, dict[str, dict[str, Any]]]:
     return table
 
 
-def _fmt(x: Any, digits: int = 4) -> str:
+def _fmt(x: Any, digits: int = 5) -> str:
     if x is None:
         return "—"
     if isinstance(x, bool):
@@ -376,8 +435,6 @@ def _fmt(x: Any, digits: int = 4) -> str:
     if isinstance(x, float):
         if not np.isfinite(x):
             return "inf" if np.isinf(x) else "—"
-        if abs(x) >= 100:
-            return f"{x:.3g}"
         return f"{x:.{digits}g}"
     return str(x)
 
@@ -539,13 +596,13 @@ POLAR_SERIES: list[tuple[str, float]] = [
     ("P80", 80.0),
 ]
 
-# Soft thresholds drawn on series figures (pass / borderline).
+# One threshold per metric, drawn on the series figures.
 SERIES_THRESHOLDS: dict[str, list[tuple[float, str]]] = {
     "z_p": [(4.0, "pass")],
     "z_O": [(4.0, "pass")],
     "z_Q": [(4.0, "pass")],
-    "dkl_bits": [(0.05, "pass"), (0.5, "borderline")],
-    "R": [(20.0, "pass"), (40.0, "borderline")],
+    "dkl_bits": [(0.05, "pass")],
+    "R": [(20.0, "pass")],
 }
 
 
@@ -628,8 +685,8 @@ def _n_mol(case_id: str) -> str:
 
 
 def _draw_threshold_lines(ax: Any, key: str, *, annotate: bool = False) -> None:
-    """Draw soft pass/borderline cutoffs; labels go in a shared figure legend by default."""
-    styles = {"pass": ("#2a9d8f", "--"), "borderline": ("#b85c38", ":")}
+    """Draw the threshold of the metric; the label goes in a shared figure legend."""
+    styles = {"pass": ("#2a9d8f", "--")}
     for value, label in SERIES_THRESHOLDS.get(key, []):
         color, ls = styles.get(label, ("#666", "--"))
         ax.axhline(value, color=color, ls=ls, lw=1.2, alpha=0.85, zorder=1)
@@ -649,8 +706,7 @@ def _draw_threshold_lines(ax: Any, key: str, *, annotate: bool = False) -> None:
 
 def _threshold_legend_handles() -> list[Line2D]:
     return [
-        Line2D([0], [0], color="#2a9d8f", ls="--", lw=1.4, label="acceptance"),
-        Line2D([0], [0], color="#b85c38", ls=":", lw=1.4, label="cautionary"),
+        Line2D([0], [0], color="#2a9d8f", ls="--", lw=1.4, label="threshold"),
     ]
 
 
@@ -685,7 +741,7 @@ def plot_metric_bars(table: dict[str, dict[str, dict[str, Any]]], fig_dir: Path,
     # key None → synthetic max(z_p, z_Q, z_O)
     metrics = [
         ("bernalstat", "dkl_bits", r"local-pattern $D_{\mathrm{KL}}$ (bit)", True),
-        ("multipole", None, r"multipole $\max(z_{p},z_{Q},z_{O})$", True),
+        ("multipole", None, r"multipole $\max(z_{P},z_{Q},z_{O})$", True),
         ("dipole_Sq", "R", r"dipole $S(\mathbf{q})$ $R$", True),
     ]
     fig, ax_list = _stacked_axes(3)
@@ -717,7 +773,31 @@ def plot_metric_bars(table: dict[str, dict[str, dict[str, Any]]], fig_dir: Path,
             else:
                 v = table[c].get(exporter, {}).get(key)
                 vals.append(float(v) if v is not None and np.isfinite(v) else float("nan"))
-        ax.bar(x, vals, color=bar_colors, width=0.7, zorder=2)
+        thr_key = "z_p" if key is None else key
+        inf_mask = [
+            (key == "R") and (not np.isfinite(v) or v >= _R_INF_CUTOFF)
+            for v in vals
+        ]
+        normal_vals = [
+            v for v, is_inf in zip(vals, inf_mask)
+            if not is_inf and np.isfinite(v) and (v > 0 if logy else True)
+        ]
+        finite = list(normal_vals)
+        for thr, _ in SERIES_THRESHOLDS.get(thr_key, []):
+            if thr > 0:
+                finite.append(thr)
+        if logy and finite:
+            ymin = min(finite) * 0.5
+            ymax = max(finite) * (5.0 if any(inf_mask) else 2.0)
+        elif finite:
+            lo, hi = min(finite), max(finite)
+            pad = 0.08 * (hi - lo if hi > lo else max(abs(hi), 1.0))
+            ymin, ymax = max(0.0, lo - pad), hi + pad
+        else:
+            ymin, ymax = 0.0, 1.0
+
+        plot_vals = [ymax if is_inf else v for v, is_inf in zip(vals, inf_mask)]
+        ax.bar(x, plot_vals, color=bar_colors, width=0.7, zorder=2)
         ax.set_xticks(x)
         ax.set_ylabel(title, fontsize=_FS_LABEL)
         ax.tick_params(labelsize=_FS_TICK)
@@ -731,21 +811,35 @@ def plot_metric_bars(table: dict[str, dict[str, dict[str, Any]]], fig_dir: Path,
             fontsize=_FS_PANEL,
             fontweight="bold",
         )
-
-        thr_key = "z_p" if key is None else key
-        finite = [v for v in vals if np.isfinite(v) and (v > 0 if logy else True)]
-        for thr, _ in SERIES_THRESHOLDS.get(thr_key, []):
-            if thr > 0:
-                finite.append(thr)
-        if logy:
-            if finite:
-                ax.set_yscale("log")
-                ax.set_ylim(min(finite) * 0.5, max(finite) * 2.0)
-        else:
-            if finite:
-                lo, hi = min(finite), max(finite)
-                pad = 0.08 * (hi - lo if hi > lo else max(abs(hi), 1.0))
-                ax.set_ylim(max(0.0, lo - pad), hi + pad)
+        if logy and finite:
+            ax.set_yscale("log")
+            ax.set_ylim(ymin, ymax)
+            _clean_narrow_log_yaxis(ax)
+        elif finite:
+            ax.set_ylim(ymin, ymax)
+        for xi, is_inf in zip(x, inf_mask):
+            if is_inf:
+                ax.plot(
+                    [xi],
+                    [ymax],
+                    marker="^",
+                    ms=6,
+                    color="#9b2226",
+                    zorder=4,
+                    clip_on=False,
+                )
+                ax.annotate(
+                    r"$\infty$",
+                    xy=(xi, ymax),
+                    xytext=(0, -10),
+                    textcoords="offset points",
+                    ha="center",
+                    va="top",
+                    fontsize=_FS_ANNOT,
+                    color="white",
+                    fontweight="bold",
+                    zorder=5,
+                )
         _draw_threshold_lines(ax, thr_key, annotate=False)
         ax.grid(True, axis="y", alpha=0.25, zorder=1)
         if i == len(ax_list) - 1:
@@ -884,9 +978,13 @@ def plot_series_trends(
                         clip_on=False,
                     )
                     # Keep the off-scale note inside the axes frame (below the top spine).
-                    mant, exp = f"{plot_ys[i_max]:.1e}".split("e")
+                    if key == "R" and plot_ys[i_max] >= _R_INF_CUTOFF:
+                        note_txt = r"$\infty$ (diverges)"
+                    else:
+                        mant, exp = f"{plot_ys[i_max]:.1e}".split("e")
+                        note_txt = rf"${mant}\times10^{{{int(exp)}}}$ (off scale)"
                     ax.annotate(
-                        rf"${mant}\times10^{{{int(exp)}}}$ (off scale)",
+                        note_txt,
                         xy=(plot_xs[i_max], ymax),
                         xytext=(14, -10),
                         textcoords="offset points",
@@ -898,6 +996,7 @@ def plot_series_trends(
                         zorder=5,
                     )
                 ax.set_ylim(ymin, ymax)
+                _clean_narrow_log_yaxis(ax)
         else:
             finite = [y for y in plot_ys if np.isfinite(y)]
             if np.isfinite(href_val):
@@ -1045,7 +1144,7 @@ def plot_size_trends(
 
     panels = [
         ("bernalstat", "dkl_bits", r"local-pattern $D_{\mathrm{KL}}$ (bit)", True),
-        ("multipole", None, r"multipole $\max(z_{p},z_{Q},z_{O})$", True),
+        ("multipole", None, r"multipole $\max(z_{P},z_{Q},z_{O})$", True),
         ("dipole_Sq", "R", r"dipole $S(\mathbf{q})$ $R$", True),
     ]
     fig, ax_list = _stacked_axes(3)
@@ -1077,24 +1176,30 @@ def plot_size_trends(
             # Keep point labels inside the axes so they do not inflate the
             # figure bbox and shrink the shared panel width.
             if j == 0:
-                xytext, ha = (3, 4), "left"
+                if exporter == "multipole":
+                    xytext, ha, va = (4, -10), "left", "top"
+                else:
+                    xytext, ha, va = (4, 5), "left", "bottom"
             elif j == n_pts - 1:
-                xytext, ha = (-3, 4), "right"
+                if exporter == "bernalstat":
+                    xytext, ha, va = (-2, -8), "right", "top"
+                else:
+                    xytext, ha, va = (-3, 5), "right", "bottom"
             else:
-                xytext, ha = (0, 4), "center"
+                xytext, ha, va = (0, 5), "center", "bottom"
             ax.annotate(
                 lab,
                 (x, y),
                 textcoords="offset points",
                 xytext=xytext,
                 ha=ha,
-                va="bottom",
+                va=va,
                 fontsize=_FS_ANNOT,
                 clip_on=True,
             )
         thr_key = "z_p" if key is None else key
         if exporter == "bernalstat" and key == "dkl_bits":
-            styles = {"pass": ("#2a9d8f", "--"), "borderline": ("#b85c38", ":")}
+            styles = {"pass": ("#2a9d8f", "--")}
             for thr, label in SERIES_THRESHOLDS.get(thr_key, []):
                 color, ls = styles[label]
                 ythr = [thr * (ref_n / float(x)) for x in xs]
@@ -1105,12 +1210,13 @@ def plot_size_trends(
         ax.set_xticks(xs)
         ax.set_ylabel(title, fontsize=_FS_LABEL)
         ax.tick_params(axis="y", labelsize=_FS_TICK)
+        tag_right = exporter == "bernalstat"
         ax.text(
-            0.03,
+            0.97 if tag_right else 0.03,
             0.97,
             tag,
             transform=ax.transAxes,
-            ha="left",
+            ha="right" if tag_right else "left",
             va="top",
             fontsize=_FS_PANEL,
             fontweight="bold",
@@ -1128,7 +1234,9 @@ def plot_size_trends(
                     finite.append(thr)
         if logy and finite:
             ax.set_yscale("log")
-            ax.set_ylim(min(finite) * 0.5, max(finite) * 2.0)
+            ymin_factor = 0.28 if (exporter == "bernalstat" and key == "dkl_bits") else 0.5
+            ax.set_ylim(min(finite) * ymin_factor, max(finite) * 2.0)
+            _clean_narrow_log_yaxis(ax)
         elif finite:
             lo, hi = min(finite), max(finite)
             pad = 0.08 * (hi - lo if hi > lo else max(abs(hi), 1.0))
@@ -1160,7 +1268,7 @@ def plot_polar_trends(
     # z_p leads the multipole cascade under forced polarization.
     panels = [
         ("bernalstat", "dkl_bits", r"local-pattern $D_{\mathrm{KL}}$ (bit)", True),
-        ("multipole", "z_p", r"multipole $z_{p}$", False),
+        ("multipole", "z_p", r"multipole $z_{P}$", False),
         ("dipole_Sq", "R", r"dipole $S(\mathbf{q})$ $R$", True),
     ]
     return plot_series_trends(

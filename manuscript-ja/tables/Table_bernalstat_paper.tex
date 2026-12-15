@@ -1,23 +1,25 @@
 % キャプションは日本語；数値は英文原稿と同一。
 \begin{table}
 \caption{\label{tab:bernalstat}フラグメント別の局所水素結合パターン $D_{\mathrm{KL}}$。
-$D_{\mathrm{KL}}\le 0.05$\,bit なら理想近傍。
+閾値 $D_{\mathrm{KL}}\le 0.05$\,bit は大セル上の wurtzitane（H 基準 $0.0192$\,bit）に対する基準であり，無秩序 H 上の hexagon の基準値はずっと小さい（$3.81\times 10^{-4}$\,bit）。
 H 上の hexagon および small-barrelan はその結晶を再利用；
 R0$\equiv$A は Rahman 軌道の秩序反強誘電出発点。
-R5k では hexagon 分布はすでに理想近傍だが wurtzitane はそうでない。}
+R5k では hexagon（$0.0461$\,bit）は無校正の wurtzitane 閾値 $0.05$\,bit 未満だが H 基準の $121$ 倍にあり，一方 wurtzitane は残余の偏りを $0.943$\,bit まで大きく示す。}
 \begin{ruledtabular}
 \begin{tabular}{lllrl}
-id & fragment & $N$ & $D_{\mathrm{KL}}$ & 理想との比較 \\
-\hline
-H & wurtzitane & 65,536 & 0.01917 & 理想近傍 \\
+\toprule
+id & fragment & $N$ & $D_{\mathrm{KL}}$ (bit) & 理想との比較 \\
+\midrule
+H & wurtzitane & 65,536 & 0.0192 & 理想近傍 \\
 H & hexagon & 65,536 & $3.81\times 10^{-4}$ & 理想近傍 \\
 H & small-barrelan & 65,536 & $2.27\times 10^{-3}$ & 理想近傍 \\
 C & adamantane & 32,768 & $3.51\times 10^{-3}$ & 理想近傍 \\
-F & wurtzitane & 65,536 & 9.446 & 単一クラス \\
-A & wurtzitane & 65,536 & 8.446 & 単一クラス \\
+F & wurtzitane & 65,536 & 9.45 & 単一クラス \\
+A & wurtzitane & 65,536 & 8.45 & 単一クラス \\
 A & hexagon & 65,536 & 0.823 & 理想から遠い \\
 R5k & wurtzitane & 65,536 & 0.943 & 理想から遠い \\
-R5k & hexagon & 65,536 & 0.0461 & 理想近傍 \\
+R5k & hexagon & 65,536 & 0.0461 & H 基準超過 \\
+\bottomrule
 \end{tabular}
 \end{ruledtabular}
 \end{table}

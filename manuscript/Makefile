@@ -1,11 +1,11 @@
 # LaTeX manuscript (REVTeX / JCP).
 # Prefer pdflatex already on PATH; else fall back to TeX Live on this machine.
-# Default `make pdf` builds both reprint (paper.pdf) and preprint (paper-preprint.pdf).
+# Default `make pdf` builds both reprint (MYT2026.pdf) and preprint (MYT2026-preprint.pdf).
 
 PYTHON ?= python3
 POETRY ?= poetry -C ..
-TEX_REPRINT := paper.tex
-TEX_PREPRINT := paper-preprint.tex
+TEX_REPRINT := MYT2026.tex
+TEX_PREPRINT := MYT2026-preprint.tex
 MOTIF_FIG := ../docs/figures/Figure_motifs_paper.pdf
 PAPER_FIGS := \
 	../docs/figures/Figure_metrics_paper.pdf \
@@ -40,9 +40,9 @@ LATEXMK_CMD = PATH="$(TEXBIN):$$PATH" "$(LATEXMK)" -pdf -interaction=nonstopmode
 	-pdflatex="$(PDFLATEX) -interaction=nonstopmode -halt-on-error %O %S"
 
 # Word-like (token-level) diff vs Git revision DIFF_OLD (default: HEAD).
-# Deletes: red strikeout; inserts: blue underline. Output: paper-diff.pdf
+# Deletes: red strikeout; inserts: blue underline. Output: MYT2026-diff.pdf
 DIFF_OLD ?= HEAD
-DIFF_PDF := paper-diff.pdf
+DIFF_PDF := MYT2026-diff.pdf
 
 .PHONY: all pdf reprint preprint tables figures clean check-tex diff
 
@@ -82,7 +82,7 @@ diff: check-tex
 clean:
 	-PATH="$(TEXBIN):$$PATH" "$(LATEXMK)" -C $(TEX_REPRINT)
 	-PATH="$(TEXBIN):$$PATH" "$(LATEXMK)" -C $(TEX_PREPRINT)
-	rm -f paper.bbl paper.blg paper.synctex.gz paperNotes.bib
-	rm -f paper-preprint.bbl paper-preprint.blg paper-preprint.synctex.gz paper-preprintNotes.bib
-	rm -f $(DIFF_PDF) paper-diff.tex paper-diff.aux paper-diff.log paper-diff.out
-	rm -f paper-diff.fls paper-diff.fdb_latexmk paper-diff.bbl paper-diff.blg paper-diffNotes.bib
+	rm -f MYT2026.bbl MYT2026.blg MYT2026.synctex.gz MYT2026Notes.bib
+	rm -f MYT2026-preprint.bbl MYT2026-preprint.blg MYT2026-preprint.synctex.gz MYT2026-preprintNotes.bib
+	rm -f $(DIFF_PDF) MYT2026-diff.tex MYT2026-diff.aux MYT2026-diff.log MYT2026-diff.out
+	rm -f MYT2026-diff.fls MYT2026-diff.fdb_latexmk MYT2026-diff.bbl MYT2026-diff.blg MYT2026-diffNotes.bib

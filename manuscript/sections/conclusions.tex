@@ -1,10 +1,19 @@
 \section{Conclusions}
 
-We proposed complementary homogeneity diagnostics for hydrogen-disordered ice: histograms of local hydrogen-bond patterns against ideal motif distributions---extending earlier hexagon-scale tests to larger fragments---multipole $z$-scores against an independent-orientation reference, and dipole structure-factor prominence against a disordered Bragg baseline.
-On a shared set of configurations they agree for well-disordered references (H, C).
-Long-range order appears most clearly as concentration of local-pattern distributions onto few classes; imposed polarization is detected most clearly by multipoles, where local hydrogen-bond patterns show negligible deviation from the ideal; and residual order along a Rahman--Stillinger trajectory persists most clearly in the dipole structure factor, which continues to resolve unit-cell Bragg peaks even after real-space diagnostics have become indistinguishable from a fully disordered state (Sec.~\ref{sec:rahman}).
-Different forms of partial order therefore elevate different diagnostics.
-The hydrogen-disordered references (H, C) satisfy all three criteria within the stated cutoffs across the finite-size series and can serve as a shared disordered baseline against which ordered, polarized, and incompletely randomized configurations are clearly distinguished.
-Homogeneity assessment should combine these length-scale-resolved probes with global polarization (or protocol-specific) measures rather than relying on a single scalar indicator of disorder.
+We proposed three homogeneity tests for hydrogen-disordered ice.
+The first compares the histogram of local hydrogen-bond patterns with the ideal distribution of a reference fragment, and it extends the earlier test on six-membered rings to larger fragments.
+The second compares multipole $z$-scores with a reference in which the molecular orientations are independent of each other.
+The third compares the prominence of the dipole structure factor with the Bragg baseline of a disordered cell.
+The three tests agree for the well-disordered references (H, C).
 
-Extension to networks that admit topological defects (e.g.\ Bjerrum defects~\cite{Bjerrum1952-lm,Grishina2004-fy}), where local ice-rule violations become additional signatures of incompleteness, is left for future work.
+Long-range order appears most clearly as a concentration of the local-pattern distribution onto a few classes.
+An imposed polarization is detected most clearly by the multipoles, whereas the local hydrogen-bond patterns deviate only negligibly from the ideal distribution.
+Residual order along a Rahman--Stillinger trajectory persists most clearly in the dipole structure factor, which detects Bragg peaks at the reciprocal-lattice points of the unit cell after the two tests in real space have become indistinguishable from those of a fully disordered state (Sec.~\ref{sec:rahman}).
+The hydrogen-disordered references (H, C) satisfy all three criteria within the stated thresholds and across the finite-size series, so they can serve as a shared disordered baseline against which ordered, polarized, and incompletely randomized configurations are clearly distinguished.
+An assessment of homogeneity should combine these three tests with a global measure of the polarization, or with a measure specific to the protocol, rather than rely on a single scalar indicator of disorder.
+
+Two methodological boundaries should be noted.
+First, each structure in this study is a single realization: for local hydrogen-bond patterns, one $16^{3}$ cell ($N=65{,}536$) is large enough relative to the fragment volume to self-average over tens of thousands of local environments, whereas the cell-global multipole scores and the extreme-value ratio $R$ fluctuate from one realization to another.
+Accordingly, while one large cell suffices to test a candidate configuration against practical empirical cutoffs ($z\le 4$, $R\le 20$), calibrating formal false-positive rates would require multi-seed ensembles.
+Second, the ideal fragment distribution rests on the Bethe-tree approximation of independent boundary completions and neglects three-dimensional loop correlations outside the fragment, which can leave a small systematic baseline offset even in a well-disordered crystal.
+Extension to networks that admit topological defects, such as Bjerrum defects~\cite{Bjerrum1952-lm,Grishina2004-fy}, where a local violation of the ice rules becomes an additional signature of incompleteness, is left for future work.

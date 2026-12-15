@@ -1,16 +1,18 @@
 \section{Results and Discussion}
 \label{sec:results}
 
-We apply the three diagnostics to the common sample set (Sec.~\ref{sec:samples}), grouped below by physical situation.
-Acceptance cutoffs are empirical: we set them so that the large-cell disordered references (H, C) fall inside them, and we check consistency on the finite-size series in Sec.~\ref{sec:size-scaling}.
-Unless noted otherwise we adopt $D_{\mathrm{KL}}\le 0.05$\,bit for the wurtzitane large-cell reference (cautionary range up to $0.5$\,bit), multipole $z$-scores below $4$, and dipole prominence $R\le 20$ (cautionary range up to $40$).
+The results below are grouped by physical situation.
+Each test uses a single threshold, and the thresholds are empirical: we set them so that the large disordered cells (H, C) fall inside them, and we check them against the finite-size series in Sec.~\ref{sec:size-scaling}.
+Unless noted otherwise we adopt $D_{\mathrm{KL}}\le 0.05$\,bit for the wurtzitane reference in a large cell, multipole $z$-scores at or below $4$ ($z\le 4$), and dipole prominence $R\le 20$, and we refer to these passing ranges as the disordered windows of the three tests.
 
 \begin{figure}
 \tallfig{../docs/figures/Figure_metrics_paper.pdf}
-\caption{Overview of the three diagnostics on reference structures (H, C, F, and A): (a)~local hydrogen-bond pattern $D_{\mathrm{KL}}$, (b)~multipole, and (c)~dipole prominence $R$.
-Dashed and dotted horizontals are the shared acceptance and cautionary cutoffs (legend); bars contrast disordered (H, C) with ordered (F, A) structures.
-Local-pattern $D_{\mathrm{KL}}$ uses a structure-native motif: wurtzitane on H, F, and A; adamantane on C (Table~\ref{tab:bernalstat}).
-Panel~(b) shows $\max(z_{p},z_{Q},z_{O})$ as a compact visualization; the classification rule itself is the hierarchical sequence in Sec.~\ref{sec:multipole} (no elevated multipole when all three $z$-scores lie below threshold). F is \emph{polar} via $z_{p}$, while A is \emph{quadrupolar} via $z_{Q}$.}
+\caption{The three tests on the reference structures (H, C, F, and A): (a)~$D_{\mathrm{KL}}$ of the local hydrogen-bond patterns, (b)~multipole scores, and (c)~dipole prominence $R$.
+The dashed horizontal line is the threshold of each test (legend); the bars contrast the disordered structures (H, C) with the ordered ones (F, A).
+$D_{\mathrm{KL}}$ uses the fragment that is native to each structure: wurtzitane on H, F, and A, and adamantane on C (Table~\ref{tab:bernalstat}).
+Panel~(b) shows $\max(z_{P},z_{Q},z_{O})$ as a compact visualization, whereas the classification rule itself is the hierarchical sequence of Sec.~\ref{sec:multipole}, which returns no large multipole when all three $z$-scores lie at or below the threshold.
+F is \emph{polar} through $z_{P}$, while A is \emph{quadrupolar} through $z_{Q}$.
+In panel~(c), the bars for F and A diverge ($R=\infty$ because the non-Bragg intensity vanishes) and are clipped at the top of the panel.}
 \label{fig:metrics}
 \end{figure}
 
@@ -20,53 +22,59 @@ Panel~(b) shows $\max(z_{p},z_{Q},z_{O})$ as a compact visualization; the classi
 
 \subsection{Hydrogen-disordered references (H / C)}
 
-For large-cell disordered ice Ih and Ic (H, C), multipole scores and local hydrogen-bond patterns are consistent with the disordered baselines within sampling noise: $z_{p}$, $z_{Q}$, and $z_{O}$ all remain of order unity (no elevated multipole), and local-pattern $D_{\mathrm{KL}}$ is $\sim10^{-4}$--$10^{-2}$\,bit depending on motif (Fig.~\ref{fig:metrics}; Tables~\ref{tab:validation}, \ref{tab:bernalstat}).
-These values fix the acceptance cutoffs quoted above: H and C lie well inside $D_{\mathrm{KL}}\le 0.05$\,bit, $z<4$, and $R\le 20$.
-Taken together, the diagnostics show no evidence of residual partial order in H and C.
-On the same ice Ih crystal as~H, hexagon and small-barrelan probes likewise remain near ideal, confirming that the disordered reference is not an artifact of a single motif choice and that the cycle-scale hexagon comparison remains consistent with the larger-fragment distribution (Table~\ref{tab:bernalstat}).
-The dipole structure-factor prominence $R=\max S/\mathrm{median}\,S$ likewise lies in the disordered window on the same structures (Fig.~\ref{fig:metrics} and Table~\ref{tab:validation}), confirming that Bragg peaks stay near the diffuse baseline when no ordered parent lattice is present.
+For the large disordered cells of ice Ih and Ic (H, C), the multipole scores match the independent-orientation reference and the local hydrogen-bond patterns match the ideal fragment distribution, both within the sampling noise.
+For the depolarized structures H and C, $z_{P}\ll 1$ (zero in ideal cubic C and $7.17\times 10^{-3}$ in H) while $z_{Q}$ and $z_{O}$ are of order unity, so neither structure has a large multipole, and $D_{\mathrm{KL}}$ ranges from $3.8\times10^{-4}$ to $1.9\times10^{-2}$\,bit depending on the fragment (Fig.~\ref{fig:metrics}; Tables~\ref{tab:validation}, \ref{tab:bernalstat}).
+These values fix the thresholds quoted above, since H and C lie well inside $D_{\mathrm{KL}}\le0.05$\,bit, $z\le 4$, and $R\le20$.
+The three tests therefore show no evidence of residual partial order in H and C.
+On the same ice Ih crystal as~H, the hexagon and small-barrelan probes also remain near the ideal distribution, which indicates that the disordered reference is not an artifact of one particular fragment and that the hexagon agrees with the larger fragments (Table~\ref{tab:bernalstat}).
+The prominence $R=\max S/\mathrm{median}\,S$ of the dipole structure factor also lies inside the threshold $R\le 20$ on the same structures (Fig.~\ref{fig:metrics} and Table~\ref{tab:validation}), so the Bragg peaks stay near the diffuse baseline when no ordered parent lattice is present.
 
 \subsection{Hydrogen-ordered references (F / A)}
 
-Ordered F (ferroelectric $\mathrm{XI_f}$) is unambiguously detected by local hydrogen-bond patterns: in Table~\ref{tab:bernalstat}, wurtzitane gives $D_{\mathrm{KL}}\sim9$\,bit as all matches concentrate onto a single orientation class.
-The same structure is classified as \emph{polar} by the multipole panel of Fig.~\ref{fig:metrics} and by Table~\ref{tab:validation}, where $z_{p}$ lies far above threshold; higher moments are not interpreted once the dipole rank is elevated.
-The ordered antiferroelectric reference A behaves similarly for local hydrogen-bond patterns (Table~\ref{tab:bernalstat}); however, the multipole panel of Fig.~\ref{fig:metrics} and Table~\ref{tab:validation} classify A as \emph{quadrupolar} ($z_{p}$ negligible, $z_{Q}$ elevated)---illustrating that the hierarchical ranks are not redundant.
-The dipole structure factor at A, read from Fig.~\ref{fig:metrics} and detailed in Table~\ref{tab:dipole-sq}, shows extreme Bragg prominence ($R$ many orders of magnitude above the disordered baseline; characteristic peaks at unit-cell Miller multiples such as $(0,0,16)$ for the $16^{3}$ supercell), matching the known ordered parent.
+The local hydrogen-bond patterns detect ordered F (ferroelectric $\mathrm{XI_f}$) unambiguously: in Table~\ref{tab:bernalstat}, wurtzitane gives $D_{\mathrm{KL}}\sim9$\,bit, because all matches concentrate onto a single orientation class.
+The multipole panel of Fig.~\ref{fig:metrics} and Table~\ref{tab:validation} classify the same structure as \emph{polar}, since $z_{P}$ lies far above the threshold; once $z_{P}$ exceeds the threshold, we do not interpret the higher moments.
+The ordered antiferroelectric reference A behaves in the same way for wurtzitane (Table~\ref{tab:bernalstat}), whereas its hexagon distribution spans four of the nine classes ($D_{\mathrm{KL}}=0.823$\,bit).
+The multipole panel of Fig.~\ref{fig:metrics} and Table~\ref{tab:validation} classify A as \emph{quadrupolar} instead, with $z_{P}=0$ and a large $z_{Q}$, which shows that the hierarchical ranks are not redundant.
+The dipole structure factors of both F and A, which Fig.~\ref{fig:metrics} shows and Table~\ref{tab:dipole-sq} details, exhibit a diverging Bragg prominence ($R=\infty$), because the intensity vanishes at all non-Bragg points of a perfectly periodic crystal.
+Their dominant peak sits at $(0,0,16)$ for the $16^{3}$ supercell, a multiple of the unit-cell Miller indices; for ferroelectric F, $(0,0,16)$ leads because $\mathbf{q}=(0,0,0)$ is excluded from the scan.
+This matches the known ordered parent lattices.
 
 \subsection{Forced polarization sweep}
 \label{sec:polarization}
 
 \begin{figure}
 \tallfig{../docs/figures/Figure_polar_trends_paper.pdf}
-\caption{Forced-polarization sweep on ice Ih (structures P16--P80; polarization index on the horizontal axis, with disordered H at index~0): (a)~wurtzitane $D_{\mathrm{KL}}$, (b)~multipole $z_{p}$, and (c)~dipole prominence $R$.
-Dashed and dotted horizontals are the shared acceptance and cautionary cutoffs; the dash-dotted line is the disordered ice Ih reference~H (legend).}
+\caption{Forced-polarization sweep on ice Ih (structures P16--P80; polarization index on the horizontal axis, with disordered H at index~0): (a)~wurtzitane $D_{\mathrm{KL}}$, (b)~multipole $z_{P}$, and (c)~dipole prominence $R$.
+The dashed horizontal line is the threshold of each test, and the dash-dotted line is the disordered ice Ih reference~H (legend).}
 \label{fig:polar-trends}
 \end{figure}
 
-This case illustrates the complementarity of the two real-space diagnostics.
-As Fig.~\ref{fig:polar-trends} shows, spanning-cycle reversals raise the polarization index while preserving the ice rules, yet local-pattern $D_{\mathrm{KL}}$ on wurtzitane stays near the disordered reference through P16--P80: the local class histograms change little.
-The multipole diagnostic, by contrast, shows a clear rise in $z_{p}$ with polarization index; from P16 onward configurations are labeled \emph{polar}.
-Agreement with the ideal local-pattern distribution therefore does not by itself constrain macroscopic polarity; when polarization matters, local-pattern metrics should be reported together with multipoles (or an explicit polarization index).
-The dipole structure factor can also respond to strong polarization via low-order peaks; it is reported on the same P-series but is not the primary indicator for this contrast---multipole responds most clearly among the three diagnostics.
+The two tests in real space respond differently to this series.
+As Fig.~\ref{fig:polar-trends} shows, reversals of spanning cycles raise the polarization index while the ice rules remain satisfied, yet $D_{\mathrm{KL}}$ on wurtzitane stays near the disordered reference from P16 to P80, because the local class histograms change very little.
+The multipole test behaves differently: $z_{P}$ rises with the polarization index, and every configuration from P16 onward is labeled \emph{polar}.
+Agreement with the ideal distribution of local patterns therefore does not constrain the macroscopic polarity.
+When the polarity matters, the local-pattern score should be reported together with the multipole scores or with an explicit polarization index.
+Across P16--P80, the dipole prominence $R$ remains between $11.9$ and $16.6$, below the threshold of $20$ and without a monotonic increase [Fig.~\ref{fig:polar-trends}(c)], because a spatially uniform polarization along $c$ contributes to the excluded $\mathbf{q}=(0,0,0)$ mode rather than to non-zero reciprocal-lattice peaks.
+This contrast reinforces why the multipole test is needed alongside $S(\mathbf{q})$ to detect moderate forced polarization.
 
 \subsection{Finite-size scaling (disordered Ih)}
 \label{sec:size-scaling}
 
 \begin{figure}
 \tallfig{../docs/figures/Figure_size_trends_paper.pdf}
-\caption{Finite-size scaling on disordered ice Ih (S2--S16$\equiv$H): (a)~wurtzitane $D_{\mathrm{KL}}$, (b)~multipole $\max(z_{p},z_{Q},z_{O})$, and (c)~dipole prominence $R$ versus $N$.
-Dashed and dotted horizontals are the shared acceptance and cautionary cutoffs for (b) and (c); in (a) they become the $N_{\mathrm{match}}$-scaled acceptance and cautionary curves defined in Sec.~\ref{sec:bernalstat}, with $D_{\mathrm{th}}^{(16)}=0.05$\,bit.}
+\caption{Finite-size scaling on disordered ice Ih (S2--S16$\equiv$H): (a)~wurtzitane $D_{\mathrm{KL}}$, (b)~multipole $\max(z_{P},z_{Q},z_{O})$, and (c)~dipole prominence $R$ versus $N$.
+The dashed horizontal line in (b) and (c) is the threshold; in (a) it becomes the curve that scales with $N_{\mathrm{match}}$ as defined in Sec.~\ref{sec:bernalstat}, with $D_{\mathrm{th}}^{(16)}=0.05$\,bit.}
 \label{fig:size-trends}
 \end{figure}
 
 \input{tables/Table_size_scaling_paper.tex}
 
-To confirm that the acceptance cutoffs are not an artifact of a single cell size, we repeat all three diagnostics on disordered ice Ih at $r=2,4,8,16$ (Fig.~\ref{fig:size-trends}, Table~\ref{tab:size-scaling}).
-Multipole $z$-scores and dipole $R$ remain inside the disordered windows at every cell size; along this series $R$ stays in a narrow range ($\sim7$--$11$) that we refer to as the disordered window.
-Local-pattern $D_{\mathrm{KL}}$ on wurtzitane falls toward zero as $N$ (and thus the match count) grows, as expected for multinomial sampling from the ideal distribution.
-With $D_{\mathrm{th}}^{(16)}=0.05$\,bit, the corresponding acceptance cutoff is $25.6$\,bit at $N=128$, $3.2$\,bit at $N=1024$, $0.4$\,bit at $N=8192$, and $0.05$\,bit at $N=65536$.
-With that scaling, the smallest cells are recognized as sampling-limited rather than intrinsically biased, while the large-cell reference still sits at $D_{\mathrm{KL}}\sim0.02$\,bit.
-Compact cage motifs therefore scale to the $16^{3}$ cells used for the main comparisons.
+To check that the thresholds are not an artifact of one cell size, we repeated all three tests on disordered ice Ih at $r=2,4,8,16$ (Fig.~\ref{fig:size-trends}, Table~\ref{tab:size-scaling}).
+The multipole $z$-scores and the dipole prominence $R$ lie inside their disordered windows at every cell size, and $R$ stays in the narrow observed range from $6.9$ to $11.1$, well inside the disordered window ($R\le 20$).
+The local-pattern $D_{\mathrm{KL}}$ on wurtzitane decreases toward zero as $N$ grows, and therefore as the match count grows, which is the behavior expected for a multinomial sample drawn from the ideal distribution.
+With $D_{\mathrm{th}}^{(16)}=0.05$\,bit, the scaled threshold is $25.6$\,bit at $N=128$, $3.2$\,bit at $N=1024$, $0.4$\,bit at $N=8192$, and $0.05$\,bit at $N=65536$.
+Under that scaling the smallest cells are recognized as limited by sampling rather than as intrinsically biased, while the largest cell gives $D_{\mathrm{KL}}=0.019$\,bit.
+Compact cage fragments therefore scale to the $16^{3}$ cells that are used for the main comparisons.
 
 \subsection{Rahman--Stillinger randomization from A}
 \label{sec:rahman}
@@ -74,31 +82,38 @@ Compact cage motifs therefore scale to the $16^{3}$ cells used for the main comp
 \begin{figure}
 \tallfig{../docs/figures/Figure_rahman_trends_paper.pdf}
 \caption{Rahman--Stillinger trajectory from A ($\mathrm{R0}\equiv\mathrm{A}$): (a)~wurtzitane $D_{\mathrm{KL}}$, (b)~multipole $z_{Q}$, and (c)~dipole prominence $R$ versus cycle count.
-Cutoff and disordered-H reference lines as in Fig.~\ref{fig:polar-trends}.
-Multipole scores enter the disordered window early, local patterns later, while $R$ remains above the cautionary cutoff ($R>40$) until late reshuffling.
-In panel~(c), the R0 value lies above the plotted $y$ range (annotated) so that the mid-trajectory decay remains readable.}
+Threshold and disordered-H reference lines as in Fig.~\ref{fig:polar-trends}.
+The multipole scores decrease below their threshold at a cycle count of about $5\times10^{3}$ and the local patterns between $1.0\times10^{4}$ and $1.5\times10^{4}$, whereas $R$ remains above its threshold at R20k and lies inside the disordered window at the next sampled stage, R159k.
+In panel~(c), the R0 value diverges ($R=\infty$) and is clipped at the top of the panel, so that the decay in the middle of the trajectory remains readable.}
 \label{fig:rahman-trends}
 \end{figure}
 
 \begin{figure}
 \includegraphics[width=0.85\linewidth]{../docs/figures/Figure_Sq_ranked_paper.pdf}
-\caption{Ranked dipole structure factor $S(\mathbf{q})$ [Eq.~\eqref{eq:dipole-S}] on the paper $hkl$ scan (strongest ten $\mathbf{q}$ points) along the Rahman--Stillinger trajectory and for disordered H.
-$(h,k,l)$ labels mark the strongest peaks of R0~(A); dotted horizontals mark each scan's median when it falls in range (the R0 median lies far below the plotted range).
+\caption{Ranked dipole structure factor $S(\mathbf{q})$ [Eq.~\eqref{eq:dipole-S}] on the $hkl$ scan of this paper (ten strongest $\mathbf{q}$ points) for representative stages along the Rahman--Stillinger trajectory (R0, R5k, R20k, and R159k; R10k and R15k omitted for clarity) and for disordered H.
+The $(h,k,l)$ labels mark the strongest peaks of R0~(A); only ranks~1--3 of R0 appear in the plotted range because its non-Bragg intensities vanish.
+The dotted horizontal lines mark the median of each scan when it lies in range, whereas the median of R0 is zero.
 The ratio $R=\max S/\mathrm{median}\,S$ [Eq.~\eqref{eq:dipole-R}] is the vertical gap between the first rank and the median.}
 \label{fig:Sq-ranked}
 \end{figure}
 
-Along R0$\to$R159k (starting from $\mathrm{R0}\equiv\mathrm{A}$), local-pattern $D_{\mathrm{KL}}$ falls monotonically from the ordered endpoint toward the ice Ih reference (H), as the class histogram spreads from a single ordered peak toward the ideal distribution (Fig.~\ref{fig:rahman-trends}).
-Multipole starts \emph{quadrupolar} at R0 and $z_{Q}$ drops quickly into the disordered window.
-By R5k the multipole scores already show no elevated multipole, while local hydrogen-bond patterns on wurtzitane remain far from ideal and the dipole structure factor remains well above the cautionary cutoff.
-On the same configurations the hexagon probe recovers sooner: at R5k, hexagon $D_{\mathrm{KL}}$ already lies near the disordered cutoff ($\sim0.046$\,bit) while wurtzitane remains elevated ($\sim0.94$\,bit; Table~\ref{tab:bernalstat}), illustrating that six-membered rings can look nearly ideal before larger connected motifs do.
-Wurtzitane $D_{\mathrm{KL}}$ can later become small while some bonds have still never been reversed: near-ideal local-pattern statistics indicate medium-range agreement with the ideal distribution, not that every bond has been reshuffled.
+Along the trajectory the local-pattern $D_{\mathrm{KL}}$ decreases monotonically from the ordered endpoint toward the ice Ih reference (H), because the class histogram spreads from a single ordered peak toward the ideal distribution (Fig.~\ref{fig:rahman-trends}).
+The multipole classification starts as \emph{quadrupolar} at R0, and $z_{Q}$ drops below its threshold within the first few thousand cycles.
+At 5,000 cycles (R5k) the multipole test therefore reports no large multipole, while the local hydrogen-bond patterns on wurtzitane are far from ideal and the dipole structure factor is far above its threshold.
 
-The dipole structure factor detects residual order missed by the real-space diagnostics.
+The same configuration highlights both the higher absolute sensitivity of a cage fragment and the need to calibrate $D_{\mathrm{KL}}$ thresholds per fragment.
+At R5k, hexagon gives $D_{\mathrm{KL}}=0.046$\,bit whereas wurtzitane on the same configuration gives $0.94$\,bit, roughly 20 times larger on an absolute bit scale (Table~\ref{tab:bernalstat}).
+Crucially, the hexagon value at R5k still stands $121\times$ above its own disordered H baseline ($3.81\times 10^{-4}$\,bit, with total variation distance $0.098$ vs.\ $0.007$ on H), so it would be misclassified as near ideal only if the wurtzitane cutoff of $0.05$\,bit (set for 498 classes and $32{,}768$ matches) were applied uncalibrated to the 9-class, $131{,}072$-match hexagon.
+Thus $D_{\mathrm{KL}}$ cutoffs are fragment-specific, while larger cages such as wurtzitane probe medium-range bond correlations directly and amplify residual orientational bias to the $\sim 1$\,bit scale.
+At larger cycle counts the wurtzitane $D_{\mathrm{KL}}$ also becomes small even though some bonds have never been reversed: a local-pattern score near the ideal means agreement with the ideal distribution over the medium range, and it does not mean that every bond has been reshuffled.
+
+The dipole structure factor detects residual order that the two tests in real space miss.
 Figure~\ref{fig:Sq-ranked} shows the underlying $S(\mathbf{q})$ ranked by intensity: ordered A retains a few Bragg peaks far above the median background, whereas disordered H yields a flat ranked spectrum whose maximum is only about an order of magnitude above the median.
-Along the trajectory, those Bragg peaks decay slowly while the median rises toward the disordered level; multipole scores already lie in the disordered window by R5k, and local hydrogen-bond patterns approach that window only around R15k--R20k, yet at those mid-trajectory stages $R$ remains well above the cautionary cutoff, with the same peak Miller indices inherited from A (R0) still dominant (Table~\ref{tab:dipole-sq}).
-Only after much more extensive reshuffling (R159k) does prominence fall back into the disordered window.
-Thus a Rahman trajectory whose multipole and local-pattern statistics already resemble a disordered state can still carry coherent Bragg residual order---precisely the form of incomplete randomization that the dipole structure factor is meant to resolve.
-Multipole scores and polarization (or unreversed-bond) measures remain useful companions; the dipole structure factor is the diagnostic that establishes reciprocal-space absence of unit-cell Bragg residuals along the trajectory.
+Along the trajectory those Bragg peaks decay slowly while the median rises toward the disordered level.
+The multipole scores lie inside the disordered window from 5,000 cycles onward, and the local hydrogen-bond patterns reach that window between 10,000 and 15,000 cycles ($D_{\mathrm{KL}}=0.035$\,bit at R15k), yet $R$ is $493$ at R15k and $102$ at R20k, which exceed the threshold of $20$ by factors of 25 and 5.
+The dominant Miller indices at those stages are the ones inherited from A (R0) (Table~\ref{tab:dipole-sq}).
+Among the sampled stages, the prominence lies inside the disordered window at the next checkpoint, R159k ($R=12.9$); the exact crossover between R20k and R159k was not resolved.
+A Rahman trajectory whose multipole and local-pattern statistics resemble those of a disordered state can therefore carry residual Bragg order, which is precisely the form of incomplete randomization that the dipole structure factor is meant to detect.
+The multipole scores and the polarization measures, or the count of unreversed bonds, remain useful additional checks, but the dipole structure factor is the test that establishes the absence of residual Bragg order in reciprocal space.
 
 \input{tables/Table_dipole_Sq_paper.tex}

@@ -1,0 +1,25 @@
+% キャプションは日本語；数値は英文原稿と同一。
+\begin{table}
+\caption{\label{tab:hexagon-ideal}hexagon の理想クラス分布。
+64 通りのビット列は，環の 12 個の対称操作の下で九つのクラスにまとまる。
+各クラスについて，最小のビット列，そのクラスに属する列の本数，flow サイト数 $F$，
+重み（列の本数 $\times\,2^{F}$），および重みを 730 で割った理想確率 $p_{c}$ を示す。
+ビット $k$ は，結合 $k$ の矢印が環を巡る慣用の順方向と一致するとき $0$ である。}
+\begin{ruledtabular}
+\begin{tabular}{lcrrrr}
+\toprule
+class & bit string & strings & $F$ & weight & $p_{c}$ \\
+\midrule
+0 & $\mathtt{000000}$ & 2 & 6 & 128 & 0.1753 \\
+1 & $\mathtt{000001}$ & 12 & 4 & 192 & 0.2630 \\
+3 & $\mathtt{000011}$ & 12 & 4 & 192 & 0.2630 \\
+5 & $\mathtt{000101}$ & 12 & 2 & 48 & 0.0658 \\
+7 & $\mathtt{000111}$ & 6 & 4 & 96 & 0.1315 \\
+9 & $\mathtt{001001}$ & 6 & 2 & 24 & 0.0329 \\
+11 & $\mathtt{001011}$ & 6 & 2 & 24 & 0.0329 \\
+13 & $\mathtt{001101}$ & 6 & 2 & 24 & 0.0329 \\
+21 & $\mathtt{010101}$ & 2 & 0 & 2 & 0.0027 \\
+\bottomrule
+\end{tabular}
+\end{ruledtabular}
+\end{table}

@@ -2,7 +2,7 @@
 % Body text lives in sections/*.tex and is \input below (use \input, not \include, to avoid forced page breaks).
 % Figures: ../docs/figures/  Tables: tables/*.tex from docs/tables/*_paper.csv via gen_tables.py
 % Bibliography: ../refs.bib (Paperpile sync at repo root) + ../refs-extra.bib (manual)
-% Format: default reprint (two-column); paper-preprint.tex sets \PaperFormat{preprint}.
+% Format: default reprint (two-column); MYT2026-preprint.tex sets \PaperFormat{preprint}.
 \providecommand{\PaperFormat}{reprint}
 \edef\next{\noexpand\documentclass[aip,jcp,\PaperFormat,amsmath,amssymb,floatfix]{revtex4-1}}
 \next
@@ -15,7 +15,7 @@
 % width-only scaling fits; preprint \linewidth is full text width and overflows.
 % Cap height only in preprint — reprint path unchanged.
 \makeatletter
-\def\@paperfmt@preprint{preprint}
+\providecommand{\@paperfmt@preprint}{preprint}
 \ifx\PaperFormat\@paperfmt@preprint
   \newcommand{\tallfig}[1]{%
     \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{#1}}
@@ -29,13 +29,13 @@
 % bst's \providecommand cannot override it; neutralize without loading babel.
 \renewcommand{\selectlanguage}[1]{}
 
-% Number \subsubsection so the three diagnostics appear as II.B.1--3 under Sec.~\ref{sec:diagnostics}.
+% Number \subsubsection so the three tests appear as II.B.1--3 under Sec.~\ref{sec:tests}.
 \setcounter{secnumdepth}{3}
 
 \begin{document}
 
-% \title{Homogeneity Diagnostics for Hydrogen-Disordered Ice: Local Hydrogen-Bond Patterns, Multipole Fingerprints, and Dipole Structure-Factor Residuals}
-\title{Homogeneity Diagnostics for Hydrogen-Disordered Ice}
+% \title{Homogeneity Tests for Hydrogen-Disordered Ice: Local Hydrogen-Bond Patterns, Multipole Scores, and the Dipole Structure Factor}
+\title{Homogeneity Tests for Hydrogen-Disordered Ice}
 
 \author{Masakazu Matsumoto}
 \email{vitroid@gmail.com}
@@ -49,12 +49,17 @@
 \date{\today}
 
 \begin{abstract}
-Reliable molecular simulation of hydrogen-disordered ice requires not only compliance with the Bernal--Fowler ice rules but also statistical homogeneity of proton arrangements across several length scales.
-Existing checks---typically the net polarization, or orientation statistics on six-membered rings compared with an ideal ice-rule distribution---do not adequately detect medium-range orientational bias, residual spatial domains, or sharp Bragg peaks at unit-cell reciprocal-lattice points.
-We introduce three complementary diagnostics that probe these scales: (i)~histograms of local hydrogen-bond patterns on connected motifs, compared with an ideal ice-rule distribution and extended from hexagons to larger fragments; (ii)~scores that quantify how molecular dipoles are arranged in space, beyond the net polarization; and (iii)~a dipole structure factor that reveals residual periodic order hidden by real-space averages.
-We apply the three metrics to a common set of GenIce-generated structures, including hydrogen-disordered ice Ih and Ic, ordered ice~XI references, forced-polarization samples, and structures at intermediate stages of proton randomization.
-The metrics agree for fully randomized cells, yet each responds differently to partial order.
-Structures that satisfy all three criteria provide a well-validated disordered reference against which ordered, polarized, and incompletely randomized configurations can be compared.
+Reliable molecular simulation of hydrogen-disordered ice requires more than compliance with the Bernal--Fowler ice rules.
+The proton arrangement must also be statistically homogeneous over several length scales.
+A structure is usually checked by its net polarization, or by the orientation statistics of its six-membered rings, which are compared with the ideal distribution for randomly oriented rings.
+Such checks miss an orientational bias at medium range, residual spatial domains, and sharp Bragg peaks at the reciprocal-lattice points of the unit cell.
+We introduce three tests that cover these length scales.
+The first test compares the histogram of local hydrogen-bond patterns on a connected fragment with the ideal distribution for that fragment, and it extends the established six-membered-ring test to larger fragments.
+The second test uses multipole scores, which measure how the molecular dipoles are placed in space, not only their net sum.
+The third test uses a dipole structure factor, which detects periodic order that real-space averages can hide.
+We applied the three tests to structures generated with GenIce: hydrogen-disordered ice Ih and Ic, ordered ice~XI references, samples with forced polarization, and configurations taken at intermediate stages of proton randomization.
+The three tests agree for fully randomized cells, but each of them responds to a different kind of partial order.
+A structure that passes all three tests provides a well-validated disordered reference, against which ordered, polarized, and incompletely randomized configurations can be compared.
 \end{abstract}
 
 \keywords{ice; hydrogen disorder; homogeneity; structure factor; GenIce}

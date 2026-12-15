@@ -1,9 +1,9 @@
 # Japanese reading copy (LuaLaTeX / luatexja).
-# Not for journal submission — nuance check against manuscript/paper.tex.
-# Page geometry mirrors AIP/JCP REVTeX preprint (see paper_ja.tex).
+# Not for journal submission — nuance check against manuscript/MYT2026.tex.
+# Page geometry mirrors AIP/JCP REVTeX preprint (see MYT2026_ja.tex).
 
-TEX := paper_ja.tex
-PDF := paper_ja.pdf
+TEX := MYT2026_ja.tex
+PDF := MYT2026_ja.pdf
 POETRY ?= poetry -C ..
 MOTIF_FIG := ../docs/figures/Figure_motifs_paper.pdf
 PAPER_FIGS := \
@@ -61,4 +61,4 @@ pdf: check-tex figures
 
 clean:
 	-PATH="$(TEXBIN):$$PATH" "$(LATEXMK)" -C $(TEX)
-	rm -f paper_ja.bbl paper_ja.blg paper_ja.synctex.gz
+	rm -f MYT2026_ja.bbl MYT2026_ja.blg MYT2026_ja.synctex.gz

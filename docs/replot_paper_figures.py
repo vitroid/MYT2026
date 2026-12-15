@@ -72,13 +72,17 @@ def build_table(tables_dir: Path) -> dict[str, dict[str, dict[str, Any]]]:
             "verdict": row["verdict"],
         }
 
+    # Several fragments share one case id (hexagon and wurtzitane on H and on the
+    # R* stages). The figures report the cage native to the crystal, so wurtzitane
+    # wins wherever it is present and later rows never overwrite it.
     for row in _rows(tables_dir / "Table_bernalstat_paper.csv"):
         paper_id = row["id"]
         fragment = row["fragment"]
-        if paper_id == "H" and fragment != "wurtzitane":
-            continue
         case_id = PAPER_TO_CASE.get(paper_id)
         if case_id is None:
+            continue
+        stored = ensure(case_id).get("bernalstat")
+        if stored is not None and stored["fragment"] == "wurtzitane":
             continue
         ensure(case_id)["bernalstat"] = {
             "fragment": fragment,

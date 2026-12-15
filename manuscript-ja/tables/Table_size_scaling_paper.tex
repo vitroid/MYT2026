@@ -1,15 +1,17 @@
 % キャプションは日本語；数値は英文原稿と同一。
 \begin{table}
 \caption{\label{tab:size-scaling}無秩序 Ih の有限サイズスケーリング。
-S16$\equiv$H；局所パターン $D_{\mathrm{KL}}$ は wurtzitane；$D_{\mathrm{th}}$ は $N_{\mathrm{match}}$ スケーリングの採択カットオフ；$z_{\max}=\max(z_{p},z_{Q},z_{O})$；マルチポールの「なし」は上昇マルチポールなしを意味する。}
+S16$\equiv$H；局所パターン $D_{\mathrm{KL}}$ は wurtzitane；$D_{\mathrm{th}}$ は $N_{\mathrm{match}}$ に応じてスケールした閾値；$z_{\max}=\max(z_{P},z_{Q},z_{O})$；マルチポールの「なし」は大きなマルチポールがないことを意味する。}
 \begin{ruledtabular}
 \begin{tabular}{lrrrrlr}
-id & $N$ & $D_{\mathrm{KL}}$ & $D_{\mathrm{th}}$ & $z_{\max}$ & multipole & $R$ \\
-\hline
-S2 & 128 & 2.711 & 25.6 & 1.13 & なし & 6.921 \\
-S4 & 1,024 & 0.7066 & 3.2 & 2.129 & なし & 8.885 \\
-S8 & 8,192 & 0.1005 & 0.4 & 1.347 & なし & 9.277 \\
-S16 & 65,536 & 0.01917 & 0.05 & 1.268 & なし & 11.12 \\
+\toprule
+id & $N$ & $D_{\mathrm{KL}}$ (bit) & $D_{\mathrm{th}}$ (bit) & $z_{\max}$ & multipole & $R$ \\
+\midrule
+S2 & 128 & 2.71 & 25.6 & 1.13 & なし & 6.92 \\
+S4 & 1,024 & 0.707 & 3.2 & 2.13 & なし & 8.88 \\
+S8 & 8,192 & 0.101 & 0.4 & 1.35 & なし & 9.28 \\
+S16 & 65,536 & 0.0192 & 0.05 & 1.27 & なし & 11.1 \\
+\bottomrule
 \end{tabular}
 \end{ruledtabular}
 \end{table}

@@ -1,81 +1,97 @@
 \section{Local hydrogen-bond patterns: definitions and algorithms}
 \label{app:bernalstat}
 
-This appendix records the reference-fragment conventions, the construction of the ideal pattern distribution, and the matching procedure used in Sec.~\ref{sec:bernalstat}.
+This appendix records the conventions for a reference fragment, the construction of the ideal distribution, and the matching procedure used in Sec.~\ref{sec:bernalstat}.
+It first completes the hexagon, which Sec.~\ref{sec:bernalstat} describes in the main text, and then treats a fragment of general shape.
 
 \subsection{Reference fragment and orientation bits}
 
-A reference fragment is a connected piece of the hydrogen-bond network---a small cage or ring of oxygens and the bonds among them---with a fixed indexing of those bonds and a conventional ``forward'' arrow on each.
+A reference fragment is a connected piece of the hydrogen-bond network, that is, a small ring or cage of oxygens together with the bonds among them.
+Its bonds are indexed in a fixed order, and each of them carries a conventional forward arrow.
 The analyzer searches the host crystal for every undirected copy of that shape (Sec.~\ref{app:matching}).
-For each copy it reads, in the same bond order, whether the crystal's hydrogen-bond arrow agrees with the conventional forward direction or points the opposite way.
-Those yes/no answers form a binary pattern that labels the local orientation state; different patterns remain distinct until symmetry reduction (below) merges equivalents.
-The conventional arrows are a bookkeeping device only: the all-forward pattern need not itself obey the ice rules on the isolated fragment.
-Ice-rule constraints enter when the ideal distribution enumerates admissible orientations, and again when matches are taken from globally ice-rule-compliant crystals.
+For each copy it reads, in the same bond order, whether the hydrogen-bond arrow of the crystal agrees with the conventional forward direction or points the opposite way.
+Those yes/no answers form a binary pattern that labels the local orientation state, and different patterns remain distinct until the symmetry reduction below merges the equivalent ones.
+The conventional arrows are a labeling convention only, so the all-forward pattern need not itself obey the ice rules on the isolated fragment.
+Ice-rule constraints enter in two places: when the ideal distribution enumerates the admissible orientations, and when the matches are taken from crystals that obey the ice rules globally.
 
-As a concrete example, small-barrelan has nine bonds and therefore $2^{9}=512$ raw yes/no assignments before screening (Fig.~\ref{fig:bernalstat-barrelan}).
-Panel~(a) shows the all-forward reference labeling ($b_{k}=0$ on every edge, integer code $s=0=000000000_{2}$); those conventional arrows need not themselves obey the ice rules on the isolated fragment (vertices A and D are unbalanced).
-Panel~(b) shows one observed crystal match with bit pattern $(0,1,1,1,1,0,1,1,0)$, recorded as integer code $s=222=011011110_{2}$, whose arrows satisfy the ice rules as part of the full hydrogen-bond network; gold nodes (C, E, G) are the three \emph{flow} sites used later in the boundary weight, and blue nodes are the remaining fragment oxygens.
-The comparisons in this study use hexagon, wurtzitane, adamantane, and small-barrelan (Tables~\ref{tab:validation}, \ref{tab:bernalstat}), following the motif conventions of the BernalAtlas / local-pattern analysis~\cite{Matsumoto2024-rd}.
-Larger motifs improve medium-range resolution but increase both the number of distinct pattern classes and the cost of finding every embedding.
+\subsection{Ideal distribution}
+
+The ideal distribution of a fragment is built once, before any crystal is analyzed, in three steps:
+
+\begin{enumerate}
+\item \emph{Ice-rule enumeration.} List every local orientation of the isolated fragment that is compatible with the ice rules.
+\item \emph{Symmetry reduction.} Merge the orientations that are related by a spatial symmetry of the fragment into orientation classes.
+\item \emph{Boundary weighting.} Weight each class by the number of ways in which the cut bonds to the surrounding crystal can complete the ice rules.
+\end{enumerate}
+
+\paragraph{Ice-rule enumeration.}
+A candidate pattern is kept only when every oxygen of the fragment has at most two incoming and at most two outgoing bonds along the fragment edges, which is the ice-rule constraint on the bonds that lie inside the fragment.
+A depth-first search over all $2^{m}$ bit assignments of an $m$-bond fragment retains every pattern that satisfies this criterion; the search is exhaustive and involves no sampling.
+Distinct bit strings remain distinct raw states until the next step.
+
+\paragraph{Orientation class.}
+A spatial symmetry of the fragment is a relabeling of its oxygens that preserves which oxygens are bonded.
+Such a relabeling permutes the bond indices and may flip which direction counts as forward.
+Two raw patterns that one of these symmetries carries into each other belong to the same orientation class, and the label of the class is the smallest integer code among its symmetry images.
+By convention the all-forward bit string has integer code $s=0$; when it violates the ice rules on the isolated fragment, it is discarded in step~1 and does not appear as an orientation class in the ideal distribution.
+
+\paragraph{Statistical weighting.}
+Two contributions set the weight of a class.
+The first is the number of raw patterns that fall into it.
+The second comes from the bonds that the fragment boundary cuts, because those bonds may admit more than one orientation that is compatible with the ice rules.
+In a class representative, a \emph{flow} oxygen, which has exactly one incoming and one outgoing bond along the fragment edges, contributes a factor of two from the two external bonds that complete the ice rules at that cut vertex.
+A \emph{leaf} oxygen, which has only one fragment bond, contributes a factor of three, because three external tetrahedral slots remain once the direction of the internal bond is fixed.
+Multiplying these factors treats the boundary choices at different cut oxygens as independent, which is a Bethe-tree or cavity approximation~\cite{Bethe1935-co}.
+The remaining oxygens of the fragment have their external directions fixed by the ice rules and contribute no extra factor.
+The ideal probability of a class is therefore proportional to (number of raw patterns in the class)$\times 2^{F}\times 3^{L}$, where $F$ and $L$ are the flow and leaf counts of a representative, and normalization over the classes gives $p_{c}$.
+The fragments used in this study, that is, hexagon, wurtzitane, adamantane, and small-barrelan, have no leaf site, but the same weighting applies without change to a fragment that has one.
+
+\paragraph{The hexagon.}
+For the hexagon the three steps give the distribution that Sec.~\ref{sec:bernalstat} summarizes, and Table~\ref{tab:hexagon-ideal} lists it class by class.
+The enumeration keeps all $2^{6}=64$ bit strings, because each oxygen of the ring carries only two ring bonds.
+The 12 symmetry operations of the ring, which are six rotations and six reflections, reduce those strings to nine classes.
+Every oxygen of the ring carries two external bonds, so each class has $F$ flow sites and no leaf site, and its weight is (number of strings)$\times2^{F}$.
+The nine weights sum to 730.
+
+\subsection{A larger fragment: small-barrelan}
+
+Small-barrelan illustrates the general case, in which the enumeration and the symmetry reduction do real work.
+It has nine bonds and therefore $2^{9}=512$ raw yes/no assignments before screening (Fig.~\ref{fig:bernalstat-barrelan}).
+Panel~(a) shows the all-forward reference labeling, with $b_{k}=0$ on every edge and integer code $s=0=000000000_{2}$; these conventional arrows do not obey the ice rules on the isolated fragment, since vertices A and D are unbalanced.
+Panel~(b) shows one observed crystal match with bit pattern $(0,1,1,1,1,0,1,1,0)$, recorded as the integer code $s=222=011011110_{2}$, whose arrows satisfy the ice rules as part of the full hydrogen-bond network.
+The gold nodes (C, E, G) are the three flow sites that enter the boundary weight, and the blue nodes are the remaining fragment oxygens.
+The enumeration retains 288 admissible strings, symmetry reduction under the 12 spatial automorphisms yields 28 classes, and the total weight is 3294.
+The example pattern coded $222$ belongs to class $76$ ($\mathtt{001001100}_{2}$), which has three flow sites, no leaf, six symmetry images, and weight $48$ ($p_{c}=48/3294\approx 0.0146$).
+A larger fragment improves the resolution at medium range, but it increases both the number of distinct classes and the cost of finding every embedding.
+The fragment conventions follow those of the local-pattern analysis of Ref.~\onlinecite{Matsumoto2024-rd}.
 
 \begin{figure}
 \includegraphics[width=\linewidth]{../docs/figures/Figure_bernalstat_barrelan_paper.pdf}
 \caption{Small-barrelan fragment.
-(a)~Reference labeling only ($b_{k}=0$ on every edge, $s=0=000000000_{2}$): arrows follow the fixed edge-list order and direction and need not satisfy the ice rules on the isolated fragment (vertices A and D are 3-in/1-out and 1-in/3-out, respectively).
-(b)~Observed match in a crystal ($b=(0,1,1,1,1,0,1,1,0)$, $s=222=011011110_{2}$): arrow colors mark $b_{k}=0$ (aligned) and $b_{k}=1$ (reversed); node colors mark \emph{flow} oxygens (gold: C, E, G; exactly one in and one out along fragment edges) versus the other fragment oxygens (blue).
-Flow sites contribute a factor of two to the ideal class weight because two external bonds complete the ice rules at that cut vertex.
+(a)~Reference labeling only ($b_{k}=0$ on every edge, $s=0=000000000_{2}$): the arrows follow the fixed edge-list order and direction and need not satisfy the ice rules on the isolated fragment, since vertex~A has three outgoing fragment bonds (0-in/3-out) and vertex~D has three incoming fragment bonds (3-in/0-out).
+(b)~Observed match in a crystal ($b=(0,1,1,1,1,0,1,1,0)$, $s=222=011011110_{2}$): the arrow colors mark $b_{k}=0$ (aligned) and $b_{k}=1$ (reversed), and the node colors mark the flow oxygens (gold: C, E, G; exactly one in and one out along the fragment edges) and the other fragment oxygens (blue).
+A flow site contributes a factor of two to the ideal class weight, because two external bonds complete the ice rules at that cut vertex.
 This embedding satisfies the ice rules as part of the full hydrogen-bond network.
-Vertices are labeled A--H; edge indices are $k=0,\ldots,8$; binary numerals use nine bits with bit~$k$ in the $2^{k}$ place (MSB left).}
+Vertices are labeled A--H; edge indices are $k=0,\ldots,8$; binary numerals use nine bits with bit~$k$ in the $2^{k}$ place (most significant bit on the left).}
 \label{fig:bernalstat-barrelan}
 \end{figure}
-
-\subsection{Ideal distribution}
-
-The ideal distribution for a fragment is built once, before any crystal is analyzed, in three steps:
-
-\begin{enumerate}
-\item \emph{Ice-rule enumeration.} List every ice-rule-compatible local orientation on the isolated fragment.
-\item \emph{Symmetry reduction.} Merge orientations related by the fragment's spatial symmetry into orientation classes.
-\item \emph{Boundary weighting.} Weight each class by how many ways the cut bonds to the surrounding crystal can finish the ice rules.
-\end{enumerate}
-
-\paragraph{Ice-rule enumeration.}
-A candidate pattern is kept only when every oxygen in the fragment has at most two incoming and at most two outgoing bonds along fragment edges---the local half of the ice rules on the cut piece.
-Depth-first search over all $2^{m}$ bit assignments retains every pattern that satisfies this local ice-rule criterion (exhaustive; no sampling).
-Distinct bit strings remain distinct raw states until the next step.
-
-\paragraph{Orientation class.}
-Spatial symmetries of the fragment---oxygen relabelings that preserve which oxygens are bonded---permute the bond indices (and may flip which way is ``forward'').
-Two raw patterns that can be turned into each other by such a symmetry belong to the same orientation class; the class label is the smallest integer code among the symmetry images.
-By convention the all-forward pattern is assigned class $0$ even if it is not ice-rule compatible on the isolated fragment.
-For small-barrelan this reduction yields $19$ classes.
-
-\paragraph{Statistical weighting.}
-Besides the number of raw patterns that fall into a class, bonds cut by the fragment boundary may still admit more than one ice-rule-compatible orientation.
-In a class representative, \emph{flow} oxygens (exactly one incoming and one outgoing bond along fragment edges) each contribute a factor of two from the two external bonds that complete the ice rules at that cut vertex; these are the gold sites in Fig.~\ref{fig:bernalstat-barrelan}(b).
-\emph{Leaf} oxygens (only one fragment bond) each contribute a factor of three for ice-rule-compatible choices among the three external tetrahedral slots once the internal bond direction is fixed.
-Multiplying these factors treats boundary choices as independent beyond the ice rules at each cut oxygen (a Bethe-tree / cavity-style approximation~\cite{Bethe1935-co}; see also the boundary-weight discussion in Sec.~\ref{sec:bernalstat}).
-Other fragment oxygens have their external directions fixed by the ice rules and contribute no extra weight.
-The ideal probability of a class is then proportional to (number of raw patterns in the class)$\times 2^{F}\times 3^{L}$, with $F$ and $L$ the flow and leaf counts for a representative; normalizing over classes gives $p_{c}$.
-For small-barrelan the total weight is $3294$.
-The example pattern coded $222$ belongs to class $73$ with three flow sites (C, E, G in Fig.~\ref{fig:bernalstat-barrelan}(b)), no leaves, twelve symmetry images, and weight $96$.
-Motifs used in this study (hexagon, wurtzitane, adamantane, small-barrelan) have no leaf sites, but the same weighting applies without change to motifs that do include them.
 
 \subsection{Fragment matching and observed distribution}
 \label{app:matching}
 
-For each crystal we build an undirected host graph for topology and a directed host graph for bond orientations; both include periodic images.
+For each crystal we build an undirected host graph for the topology and a directed host graph for the bond orientations, and both include the periodic images.
 
 \paragraph{Matching and deduplication.}
 Undirected copies of the fragment in the host are found with the VF2 subgraph isomorphism algorithm~\cite{Cordella2004-ci}.
-Each match maps fragment oxygens injectively onto host oxygens and induces a correspondence of bonds.
-Crystal symmetry can return several mappings for the same physical occurrence (same set of host oxygens); we keep one mapping per distinct host oxygen set.
+Each match maps the fragment oxygens injectively onto host oxygens and induces a correspondence of the bonds.
+Crystal symmetry can return several mappings for the same physical occurrence, that is, for the same set of host oxygens, so we keep one mapping per distinct host oxygen set.
 
 \paragraph{Observed distribution.}
-For each deduplicated match we read bond directions in reference order, form the integer pattern code, and map it to its symmetry class with the same group used for the ideal distribution.
-With $N$ unique matches and $O_{c}$ occurrences of class $c$, the observed frequencies are $q_{c}=O_{c}/N$.
+For each deduplicated match we read the bond directions in reference order, form the integer pattern code, and map it to its symmetry class with the same group that was used for the ideal distribution.
+With $N_{\mathrm{match}}$ unique matches and $n_{c}$ occurrences of class $c$, the observed frequencies are $q_{c}=n_{c}/N_{\mathrm{match}}$.
 
-These $q_{c}$ are the empirical counterpart of the ideal class probabilities $p_{c}$ constructed above: both are normalized histograms over the same symmetry classes, so $\sum_{c}q_{c}=\sum_{c}p_{c}=1$.
+These $q_{c}$ are the empirical counterpart of the ideal class probabilities $p_{c}$ constructed above, since both are normalized histograms over the same symmetry classes, so that $\sum_{c}q_{c}=\sum_{c}p_{c}=1$.
 The scalar reported in Sec.~\ref{sec:bernalstat} is the Kullback--Leibler divergence $D_{\mathrm{KL}}(q\|p)=\sum_{c} q_{c}\log_{2}(q_{c}/p_{c})$ between that observed histogram and the ideal distribution.
-When the crystal's orientation patterns on embedded motifs are statistically consistent with the ice-rule distribution, $q$ tracks $p$ (up to multinomial sampling of the $N$ matches) and $D_{\mathrm{KL}}$ stays near zero; systematic enrichment or depletion of particular classes---as under long-range hydrogen order---drives $q$ away from $p$ and raises $D_{\mathrm{KL}}$.
-Thus the matching pipeline above supplies $q$, the ideal distribution supplies $p$, and their divergence is the local-pattern diagnostic used in the main text.
+When the orientation patterns of the crystal on the embedded fragments are statistically consistent with the ice-rule distribution, $q$ tracks $p$ up to the multinomial sampling of the $N_{\mathrm{match}}$ matches, and $D_{\mathrm{KL}}$ stays near zero.
+A systematic enrichment or depletion of particular classes, as long-range hydrogen order produces, drives $q$ away from $p$ and raises $D_{\mathrm{KL}}$.
+The matching pipeline above therefore supplies $q$, the ideal distribution supplies $p$, and their divergence is the local-pattern score used in the main text.

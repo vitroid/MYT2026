@@ -1,32 +1,35 @@
 \section{Introduction}
 
 Proton arrangements in ice obey the Bernal--Fowler ice rules~\cite{Bernal1933-hx,Petrenko1999-il}.
-Pauling's estimate of residual entropy assumes that allowed configurations are energetically equivalent and statistically homogeneous~\cite{Pauling1935-bc}.
+Pauling's estimate of the residual entropy assumes that the allowed configurations are energetically equivalent and that they occur with equal probability~\cite{Pauling1935-bc}.
 Distinguishing genuine hydrogen disorder from partial or residual order remains central to unresolved questions in ice polymorphism~\cite{Salzmann2011-ma}.
-The same statistical homogeneity is critical for molecular simulation: initial structures should satisfy the ice rules and avoid hidden orientational bias.
-Reorientational relaxation in ice is remarkably slow, as seen in the dielectric response~\cite{Petrenko1999-il,Johari2001-bh} and in the need for nonlocal proton moves in molecular simulation~\cite{Rick2005-wa,MacDowell2010-ly}.
-Medium-range biases can therefore persist through standard MD or MC timescales.
+Statistical homogeneity of the proton arrangement is also critical for molecular simulation, because an initial structure should satisfy the ice rules and should carry no hidden orientational bias.
+Molecular reorientation in ice is slow, as the dielectric response shows~\cite{Petrenko1999-il,Johari2001-bh} and as the need for nonlocal proton moves in simulation indicates~\cite{Rick2005-wa,MacDowell2010-ly}.
+A bias that extends over medium range can therefore survive a standard molecular-dynamics or Monte Carlo run.
 
-Generators such as GenIce~\cite{Matsumoto2018-ia} produce ice-rule-compliant proton arrangements efficiently.
-Assessment of the resulting configurations is often limited to global indicators such as the net polarization or Kirkwood $g$,\cite{Rahman1972-jd} or to orientation statistics on six-membered rings compared with an ideal ice-rule distribution~\cite{Matsumoto2024-rd}.
+Generators such as GenIce~\cite{Matsumoto2018-ia} produce proton arrangements that obey the ice rules.
+The resulting configuration is usually assessed with a global indicator, such as the net polarization or the Kirkwood $g$ factor~\cite{Rahman1972-jd}, or with the orientation statistics of six-membered rings, which are compared with the ideal distribution for randomly oriented rings~\cite{Matsumoto2024-rd}.
 Neither indicator is sufficient by itself.
-A vanishing net polarization does not guarantee the absence of layered or domain-like organization.
-Ring-scale comparisons test consistency with unbiased ice-rule statistics on the shortest ice cycles, but they do not by themselves constrain larger connected motifs, crystal-scale dipole placement, or residual order in reciprocal space.
-Real-space radial averages of dipole correlations likewise dilute direction-specific periodicity by mixing ordered Bragg directions with uncorrelated ones.
+A net polarization of zero does not exclude an arrangement in layers or in domains.
+The ring statistics probe the shortest cycles of the network, so they constrain neither the larger fragments of the network nor the placement of the dipoles over the whole crystal.
+Radial averages of dipole correlations in real space dilute a periodicity that exists along one direction, because such averages mix the ordered directions with the uncorrelated ones.
 
-In this study we propose complementary homogeneity diagnostics for hydrogen-disordered ice that probe distinct physical length scales:
+Here we propose three complementary homogeneity tests for hydrogen-disordered ice, each of which probes a different length scale:
 \begin{enumerate}
-\item Histograms of local hydrogen-bond patterns on connected motifs, compared with an ideal ice-rule distribution and extended from earlier hexagon (6-cycle) tests to medium-range fragments;
-\item Quadrupole and octupole scores that quantify how molecular dipoles are arranged relative to an independent-orientation root-mean-square baseline, as a probe beyond the net polarization;
-\item The dipole structure factor on the supercell reciprocal lattice---a computational probe of orientational periodicity that reports residual order inherited from the parent lattice.
+\item the histogram of local hydrogen-bond patterns on a connected fragment of the network, compared with the ideal distribution for that fragment, which extends the earlier six-membered-ring test to fragments of medium size;
+\item multipole scores for the dipole, quadrupole, and octupole moments, which measure how the molecular dipoles are placed in space relative to a reference in which the orientations are independent of each other;
+\item the dipole structure factor on the reciprocal lattice of the supercell, which detects periodic order that remains when a fully ordered crystal is only partly randomized.
 \end{enumerate}
 
-A classical route to hydrogen-disordered ice is the Rahman--Stillinger randomization~\cite{Rahman1972-jd,Rick2005-wa}: starting from an ordered ice-rule configuration, one repeatedly reverses randomly chosen \emph{homodromic cycles}---closed loops of hydrogen bonds whose arrows all point the same way around the loop---thereby flipping donor/acceptor roles along the loop while preserving the ice rules at every site.
-Unlike the related Grishina--Buch defect-migration scheme~\cite{Bjerrum1952-lm,Grishina2004-fy}, whose completion is marked by annihilation of all Bjerrum defects, Rahman--Stillinger offers no equally sharp intrinsic stopping criterion: the ice rules remain satisfied at every step, so the extent of orientational randomization remains ambiguous without explicit statistical verification.
-Incomplete randomization can therefore leave reciprocal-space signatures that real-space indicators miss; the third diagnostic targets that residual order.
-We apply all three diagnostics to a common set of hydrogen-disordered ice Ih and Ic, hydrogen-ordered ice~XI controls, a forced-polarization series, and a Rahman--Stillinger randomization trajectory.
+A classical route to hydrogen-disordered ice is the randomization of Rahman and Stillinger~\cite{Rahman1972-jd,Rick2005-wa}.
+The procedure starts from an ordered configuration that obeys the ice rules and repeatedly reverses a randomly chosen homodromic cycle, which is a closed loop of hydrogen bonds whose arrows all point the same way around the loop.
+Each reversal exchanges the donor and the acceptor roles along the loop, so the ice rules hold at every site after every step.
+The related defect-migration scheme of Grishina and Buch is complete when all Bjerrum defects have annihilated~\cite{Bjerrum1952-lm,Grishina2004-fy}.
+The Rahman--Stillinger procedure has no equally sharp criterion for completion, because the ice rules are satisfied throughout the run.
+How far the orientations have been randomized therefore remains unknown unless it is verified statistically.
+We applied the three tests to hydrogen-disordered ice Ih and Ic, to hydrogen-ordered ice~XI controls, to a series of samples with forced polarization, and to a Rahman--Stillinger trajectory.
 
 The remainder of this paper is organized as follows.
-Section~\ref{sec:samples} introduces the shared sample set.
-Section~\ref{sec:diagnostics} defines the three diagnostics.
+Section~\ref{sec:samples} introduces the sample structures.
+Section~\ref{sec:tests} defines the three tests.
 Section~\ref{sec:results} compares their responses across disordered, ordered, polarized, and incompletely randomized structures.

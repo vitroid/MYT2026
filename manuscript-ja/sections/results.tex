@@ -1,17 +1,19 @@
 \section{結果と議論}
 \label{sec:results}
 
-三診断を共通サンプル集合（Sec.~\ref{sec:samples}）に適用し，以下では物理状況別に整理する。
-採択カットオフは経験的である：大セルの無秩序参照（H, C）がその内側に入るよう設定し，Sec.~\ref{sec:size-scaling} の有限サイズ系列で整合を確認する。
-特記なき限り，wurtzitane の大セル参照に対して $D_{\mathrm{KL}}\le 0.05$\,bit（注意範囲は最大 $0.5$\,bit），マルチポール $z$-スコアは $4$ 未満，双極子突出度は $R\le 20$（注意範囲は最大 $40$）を採用する。
+以下では結果を物理状況別に整理する。
+各検定は一つの閾値だけを用い，閾値は経験的に定める：大セルの無秩序構造（H, C）がその内側に入るように設定し，Sec.~\ref{sec:size-scaling} の有限サイズ系列で確認する。
+特記のない限り，大セルの wurtzitane 参照に対して $D_{\mathrm{KL}}\le 0.05$\,bit，マルチポール $z$-スコアは $4$ 以下（$z\le 4$），双極子突出度は $R\le 20$ を採用し，これら三検定の合格領域を無秩序窓と呼ぶ。
 
 \begin{figure}
 \centering
-\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{../docs/figures/Figure_metrics_paper.pdf}
-\caption{参照構造（H, C, F, A）における三診断の概観：(a)~局所水素結合パターン $D_{\mathrm{KL}}$，(b)~マルチポール，(c)~双極子突出度 $R$。
-破線・点線の水平線は共有の採択および注意カットオフ（凡例）；棒は無秩序（H, C）と秩序（F, A）構造を対比する。
-局所パターン $D_{\mathrm{KL}}$ は構造固有モチーフを用いる：H, F, A では wurtzitane；C では adamantane（Table~\ref{tab:bernalstat}）。
-パネル~(b) は $\max(z_{p},z_{Q},z_{O})$ をコンパクトな可視化として示す；分類規則自体は Sec.~\ref{sec:multipole} の階層列である（三つの $z$-スコアがすべて閾値未満のとき上昇マルチポールなし）。F は $z_{p}$ 経由で \emph{polar}，A は $z_{Q}$ 経由で \emph{quadrupolar}。}
+\tallfig{../docs/figures/Figure_metrics_paper.pdf}
+\caption{参照構造（H, C, F, A）における三つの検定：(a)~局所水素結合パターンの $D_{\mathrm{KL}}$，(b)~マルチポール・スコア，(c)~双極子突出度 $R$。
+破線の水平線は各検定の閾値（凡例）。棒は無秩序構造（H, C）と秩序構造（F, A）を対比する。
+$D_{\mathrm{KL}}$ には各構造に固有のフラグメントを用いる：H, F, A では wurtzitane，C では adamantane（Table~\ref{tab:bernalstat}）。
+パネル~(b) は $\max(z_{P},z_{Q},z_{O})$ をコンパクトな可視化として示すが，分類規則そのものは Sec.~\ref{sec:multipole} の階層列であり，三つの $z$-スコアがすべて閾値以下のときは「大きなマルチポールなし」を返す。
+F は $z_{P}$ により \emph{polar}，A は $z_{Q}$ により \emph{quadrupolar} である。
+パネル~(c) では F と A は非 Bragg 強度が消えるため $R=\infty$ に発散し，パネル上端で切り取って示している。}
 \label{fig:metrics}
 \end{figure}
 
@@ -21,89 +23,101 @@
 
 \subsection{水素無秩序参照（H / C）}
 
-大セルの無秩序氷 Ih・Ic（H, C）では，マルチポール・スコアと局所水素結合パターンはサンプリング雑音の範囲で無秩序基準と整合する：$z_{p}$，$z_{Q}$，$z_{O}$ はすべてオーダー 1 に留まり（上昇マルチポールなし），局所パターン $D_{\mathrm{KL}}$ はモチーフに応じ $\sim10^{-4}$--$10^{-2}$\,bit である（Fig.~\ref{fig:metrics}；Tables~\ref{tab:validation}, \ref{tab:bernalstat}）。
-これらの値が上記の採択カットオフを固定する：H と C は $D_{\mathrm{KL}}\le 0.05$\,bit，$z<4$，$R\le 20$ の十分内側にある。
-合わせてみると，これらの診断は H と C に残余の部分秩序の証拠を示さない。
-H と同じ氷 Ih 結晶上で，hexagon および small-barrelan プローブも同様に理想近傍にあり，無秩序参照が単一モチーフ選択のアーティファクトでなく，環スケールの hexagon 比較がより大きなフラグメント分布とも整合することを確認する（Table~\ref{tab:bernalstat}）。
-双極子構造因子の突出度 $R=\max S/\mathrm{median}\,S$ も同じ構造で無秩序窓にあり（Fig.~\ref{fig:metrics} および Table~\ref{tab:validation}），秩序親格子がないとき Bragg ピークが散漫基準近傍に留まることを確認する。
+大セルの無秩序氷 Ih・Ic（H, C）では，マルチポール・スコアは独立配向の参照と，局所水素結合パターンはフラグメントの理想分布と，いずれもサンプリング雑音の範囲で一致する。
+脱分極された H と C では $z_{P}\ll 1$（理想立方晶の C で 0，H で $7.17\times 10^{-3}$）である一方，$z_{Q}$ と $z_{O}$ はオーダー 1 なので，どちらの構造にも大きなマルチポールはなく，$D_{\mathrm{KL}}$ はフラグメントに応じて $3.8\times10^{-4}$ から $1.9\times10^{-2}$\,bit の範囲にある（Fig.~\ref{fig:metrics}；Tables~\ref{tab:validation}, \ref{tab:bernalstat}）。
+これらの値が上記の閾値を固定する。H と C は $D_{\mathrm{KL}}\le0.05$\,bit，$z\le 4$，$R\le20$ の十分内側にあるからである。
+したがって三つの検定は，H と C に残余の部分秩序があるという証拠を示さない。
+H と同じ氷 Ih 結晶上では hexagon と small-barrelan のプローブも理想分布の近傍にある。これは，無秩序参照が特定のフラグメントに由来するアーティファクトでないこと，および hexagon がより大きなフラグメントと整合することを示す（Table~\ref{tab:bernalstat}）。
+双極子構造因子の突出度 $R=\max S/\mathrm{median}\,S$ も同じ構造で閾値 $R\le 20$ の内側にあり（Fig.~\ref{fig:metrics} および Table~\ref{tab:validation}），秩序をもつ親格子がないときには Bragg ピークが散漫な基準の近傍に留まる。
 
 \subsection{水素秩序参照（F / A）}
 
-秩序 F（強誘電 $\mathrm{XI_f}$）は局所水素結合パターンにより疑いなく検出される：Table~\ref{tab:bernalstat} で wurtzitane の $D_{\mathrm{KL}}\sim9$\,bit を示し，すべてのマッチが単一の配向クラスに集中する。
-同じ構造は，Fig.~\ref{fig:metrics} のマルチポール・パネルおよび Table~\ref{tab:validation} で \emph{polar} と分類される（$z_{p}$ が閾値を大きく超える）；双極子階位が上昇した後は高次モーメントは解釈しない。
-秩序反強誘電参照 A も局所水素結合パターンについて同様に振る舞う（Table~\ref{tab:bernalstat}）；しかし Fig.~\ref{fig:metrics} のマルチポール・パネルおよび Table~\ref{tab:validation} では A は \emph{quadrupolar} と分類される（$z_{p}$ は無視できるほど小さく，$z_{Q}$ が上昇）---階層階位が冗長でないことを示す。
-A での双極子構造因子は，Fig.~\ref{fig:metrics} での概観と Table~\ref{tab:dipole-sq} の詳細の両方において極端な Bragg 突出を示し（$R$ が無秩序基準を何桁も上回る；$16^{3}$ スーパーセルでは $(0,0,16)$ のような単位胞 Miller 倍数での特徴ピーク），既知の秩序親と一致する。
+局所水素結合パターンは秩序構造 F（強誘電 $\mathrm{XI_f}$）を疑いなく検出する：Table~\ref{tab:bernalstat} では wurtzitane が $D_{\mathrm{KL}}\sim9$\,bit を与える。すべてのマッチが単一の配向クラスに集中するからである。
+Fig.~\ref{fig:metrics} のマルチポール・パネルと Table~\ref{tab:validation} は同じ構造を \emph{polar} と分類する。$z_{P}$ が閾値を大きく超えるからであり，$z_{P}$ が閾値を超えた後は高次モーメントを解釈しない。
+秩序反強誘電参照 A も，wurtzitane の局所水素結合パターンについては同じように振る舞う（Table~\ref{tab:bernalstat}）一方，hexagon では九つのうち四つのクラスに分布する（$D_{\mathrm{KL}}=0.823$\,bit）。
+一方 Fig.~\ref{fig:metrics} のマルチポール・パネルと Table~\ref{tab:validation} は A を \emph{quadrupolar} と分類する。$z_{P}=0$ で $z_{Q}$ が大きいからであり，この階層が冗長でないことを示している。
+F と A の双極子構造因子は，Fig.~\ref{fig:metrics} が示し Table~\ref{tab:dipole-sq} が詳述するとおり，完全周期結晶では非 Bragg 点の強度がすべてゼロになるため，いずれも発散する Bragg 突出度（$R=\infty$）を示す。
+両者の支配的なピークは，$16^{3}$ スーパーセルの $(0,0,16)$ という単位胞の Miller 指数の倍数に立つ。強誘電 F で $(0,0,16)$ が最大となるのは，走査から $\mathbf{q}=(0,0,0)$ を除外しているためである。
+これは既知の秩序親格子と一致する。
 
 \subsection{強制分極スイープ}
 \label{sec:polarization}
 
 \begin{figure}
 \centering
-\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{../docs/figures/Figure_polar_trends_paper.pdf}
-\caption{氷 Ih 上の強制分極スイープ（構造 P16--P80；横軸は分極指数，指数 0 に無秩序 H）：(a)~wurtzitane $D_{\mathrm{KL}}$，(b)~マルチポール $z_{p}$，(c)~双極子突出度 $R$。
-破線・点線の水平線は共有の採択および注意カットオフ；一点鎖線は無秩序氷 Ih 参照 H（凡例）。}
+\tallfig{../docs/figures/Figure_polar_trends_paper.pdf}
+\caption{氷 Ih 上の強制分極スイープ（構造 P16--P80；横軸は分極指数，指数 0 に無秩序 H）：(a)~wurtzitane $D_{\mathrm{KL}}$，(b)~マルチポール $z_{P}$，(c)~双極子突出度 $R$。
+破線の水平線は各検定の閾値，一点鎖線は無秩序氷 Ih 参照 H（凡例）。}
 \label{fig:polar-trends}
 \end{figure}
 
-この場合は二つの実空間診断の相補性をよく示す。
-Fig.~\ref{fig:polar-trends} が示すように，spanning-cycle 反転はアイスルールを保ちつつ分極指数を上げるが，wurtzitane 上の局所パターン $D_{\mathrm{KL}}$ は P16--P80 を通じて無秩序参照近傍に留まり，局所クラス・ヒストグラムはほとんど変化しない。
-対照的にマルチポール診断は分極指数とともに $z_{p}$ の明瞭な上昇を示し，P16 以降配置は \emph{polar} とラベルされる。
-したがって理想的局所パターン分布との一致だけでは巨視的極性は拘束できず，分極が問題になるときは局所パターン指標をマルチポール（または明示的分極指数）とともに報告すべきである。
-双極子構造因子も低次ピーク経由で強い分極に応答しうる；同じ P 系列で報告するが，この対比の主指標ではない---三診断のなかで最も明瞭に応答するのはマルチポールである。
+実空間の二つの検定は，この系列に対して異なる応答を示す。
+Fig.~\ref{fig:polar-trends} が示すように，系を横断するサイクルの反転はアイスルールを保ったまま分極指数を上げるが，wurtzitane 上の $D_{\mathrm{KL}}$ は P16 から P80 まで無秩序参照の近傍に留まる。局所クラス・ヒストグラムがほとんど変化しないからである。
+マルチポール検定の振る舞いは異なる：$z_{P}$ は分極指数とともに大きくなり，P16 以降の配置はすべて \emph{polar} とラベルされる。
+したがって理想的な局所パターン分布との一致は，巨視的な極性を拘束しない。
+極性が問題になるときには，局所パターンのスコアをマルチポール・スコアまたは明示的な分極指数とともに報告すべきである。
+P16--P80 にわたって双極子突出度 $R$ は $11.9$ から $16.6$ の範囲にあり，閾値 $20$ を下回ったままで単調増加も示さない［Fig.~\ref{fig:polar-trends}(c)］。$c$ 軸方向の空間的に一様な分極は，走査から除外した $\mathbf{q}=(0,0,0)$ モードに寄与し，非ゼロの逆格子ピークには現れにくいためである。
+この対比は，中程度の強制分極の検出に $S(\mathbf{q})$ と併せてマルチポール検定が必要であることを裏付けている。
 
 \subsection{有限サイズスケーリング（無秩序 Ih）}
 \label{sec:size-scaling}
 
 \begin{figure}
 \centering
-\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{../docs/figures/Figure_size_trends_paper.pdf}
-\caption{無秩序氷 Ih（S2--S16$\equiv$H）の有限サイズスケーリング：(a)~$N$ に対する wurtzitane $D_{\mathrm{KL}}$，(b)~マルチポール $\max(z_{p},z_{Q},z_{O})$，(c)~双極子突出度 $R$。
-破線・点線の水平線は (b) と (c) に対する共有の採択／注意カットオフであり，(a) では Sec.~\ref{sec:bernalstat} で定義した $N_{\mathrm{match}}$ スケーリングの採択／注意曲線になる（$D_{\mathrm{th}}^{(16)}=0.05$\,bit）。}
+\tallfig{../docs/figures/Figure_size_trends_paper.pdf}
+\caption{無秩序氷 Ih（S2--S16$\equiv$H）の有限サイズスケーリング：$N$ に対する (a)~wurtzitane $D_{\mathrm{KL}}$，(b)~マルチポール $\max(z_{P},z_{Q},z_{O})$，(c)~双極子突出度 $R$。
+(b) と (c) の破線の水平線は閾値であり，(a) では Sec.~\ref{sec:bernalstat} で定義した $N_{\mathrm{match}}$ に応じてスケールする曲線になる（$D_{\mathrm{th}}^{(16)}=0.05$\,bit）。}
 \label{fig:size-trends}
 \end{figure}
 
 \input{tables/Table_size_scaling_paper.tex}
 
-採択カットオフが単一セルサイズのアーティファクトでないことを確認するため，無秩序氷 Ih の $r=2,4,8,16$ で三診断すべてを繰り返す（Fig.~\ref{fig:size-trends}，Table~\ref{tab:size-scaling}）。
-マルチポール $z$-スコアと双極子 $R$ は各セルサイズで無秩序窓内に留まる；この系列に沿い $R$ は狭い範囲（$\sim7$--$11$）に留まり，これを無秩序窓と呼ぶ。
-wurtzitane 上の局所パターン $D_{\mathrm{KL}}$ は $N$（したがってマッチ数）の増大とともにゼロへ向かう。理想分布からの多項標本化として期待どおりである。
-$D_{\mathrm{th}}^{(16)}=0.05$\,bit のもとで，対応する採択カットオフは $N=128$ で $25.6$\,bit，$N=1024$ で $3.2$\,bit，$N=8192$ で $0.4$\,bit，$N=65536$ で $0.05$\,bit である。
-このスケーリングのもとでは，最小セルは本質的な偏りというよりサンプリング制限として理解され，大セル参照はなお $D_{\mathrm{KL}}\sim0.02$\,bit にある。
-したがってコンパクトなケージ・モチーフは主比較に用いる $16^{3}$ セルまでスケールする。
+閾値が単一のセルサイズに由来するアーティファクトでないことを検査するため，無秩序氷 Ih の $r=2,4,8,16$ について三つの検定すべてを繰り返す（Fig.~\ref{fig:size-trends}，Table~\ref{tab:size-scaling}）。
+マルチポール $z$-スコアと双極子突出度 $R$ はどのセルサイズでも無秩序窓の内側にあり，$R$ は $6.9$ から $11.1$ の狭い観測範囲に留まり，無秩序窓（$R\le 20$）の十分内側にある。
+wurtzitane 上の $D_{\mathrm{KL}}$ は $N$ の増大とともに，したがってマッチ数の増大とともにゼロへ向かう。これは理想分布からの多項標本に期待される振る舞いである。
+$D_{\mathrm{th}}^{(16)}=0.05$\,bit のもとで，スケールした閾値は $N=128$ で $25.6$\,bit，$N=1024$ で $3.2$\,bit，$N=8192$ で $0.4$\,bit，$N=65536$ で $0.05$\,bit である。
+このスケーリングのもとでは，最小のセルは本質的な偏りではなくサンプリングによる制限として理解され，最大のセルは $D_{\mathrm{KL}}=0.019$\,bit を与える。
+したがってコンパクトなケージ・フラグメントは，主比較に用いる $16^{3}$ セルまでスケールする。
 
 \subsection{A からの Rahman--Stillinger ランダム化}
 \label{sec:rahman}
 
 \begin{figure}
 \centering
-\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{../docs/figures/Figure_rahman_trends_paper.pdf}
+\tallfig{../docs/figures/Figure_rahman_trends_paper.pdf}
 \caption{A（$\mathrm{R0}\equiv\mathrm{A}$）からの Rahman--Stillinger 軌道：サイクル数に対する (a)~wurtzitane $D_{\mathrm{KL}}$，(b)~マルチポール $z_{Q}$，(c)~双極子突出度 $R$。
-カットオフおよび無秩序 H 参照線は Fig.~\ref{fig:polar-trends} と同様。
-マルチポール・スコアは早期に無秩序窓へ入り，局所パターンは後；$R$ は遅い組み替えまで注意カットオフ（$R>40$）を超えたままである。
-パネル~(c) では R0 値がプロットした $y$ 範囲を超える（注記）ので，軌道中盤の減衰が読める。}
+閾値と無秩序 H の参照線は Fig.~\ref{fig:polar-trends} と同様。
+マルチポール・スコアはサイクル数 $5\times10^{3}$ 程度で，局所パターンは $1.0\times10^{4}$ から $1.5\times10^{4}$ のあいだで閾値を下回る一方，$R$ は R20k でもなお閾値を大きく上回り，次の評価点である R159k で無秩序窓の内側に入る。
+パネル~(c) では R0 の値が発散する（$R=\infty$）ためパネル上端で切り取って示してあり，軌道中盤の減衰が読み取れる。}
 \label{fig:rahman-trends}
 \end{figure}
 
 \begin{figure}
 \centering
 \includegraphics[width=0.85\linewidth]{../docs/figures/Figure_Sq_ranked_paper.pdf}
-\caption{論文の $hkl$ 走査上でのランク付けした双極子構造因子 $S(\mathbf{q})$［式~\eqref{eq:dipole-S}］（最強の 10 個の $\mathbf{q}$）。Rahman--Stillinger 軌道および無秩序 H。
-$(h,k,l)$ ラベルは R0~(A) の最強ピークを示す；点線の水平線は範囲内に入る各走査の中央値を示す（R0 の中央値は図示範囲のはるか下にある）。
+\caption{本稿の $hkl$ 走査上でランク付けした双極子構造因子 $S(\mathbf{q})$［式~\eqref{eq:dipole-S}］（最強の 10 個の $\mathbf{q}$ 点）。Rahman--Stillinger 軌道の代表段階（R0, R5k, R20k, R159k；見やすさのため R10k と R15k は省略）および無秩序 H。
+$(h,k,l)$ ラベルは R0~(A) の最強ピークを示す。R0 は非 Bragg 強度が消えるため第 1--3 ランクのみが図示範囲内に現れる。点線の水平線は範囲内に入る各走査の中央値であり，R0 の中央値はゼロである。
 比 $R=\max S/\mathrm{median}\,S$［式~\eqref{eq:dipole-R}］は，第 1 ランクと中央値のあいだの縦方向の隔たりである。}
 \label{fig:Sq-ranked}
 \end{figure}
 
-R0$\to$R159k（$\mathrm{R0}\equiv\mathrm{A}$ から出発）に沿い，局所パターン $D_{\mathrm{KL}}$ は秩序端点から氷 Ih 参照（H）へ単調に下がる。クラス・ヒストグラムが単一の秩序ピークから理想分布へ広がるからである（Fig.~\ref{fig:rahman-trends}）。
-マルチポールは R0 で \emph{quadrupolar} から始まり，$z_{Q}$ は速やかに無秩序窓へ落ちる。
-R5k までにマルチポール・スコアはすでに上昇マルチポールなしを示す一方，wurtzitane 上の局所水素結合パターンは理想から遠く，双極子構造因子は注意カットオフを十分に上回ったままである。
-同じ配置では hexagon プローブの方が先に回復する：R5k で hexagon の $D_{\mathrm{KL}}$ はすでに無秩序カットオフ近傍（$\sim0.046$\,bit）にある一方，wurtzitane はなお高い（$\sim0.94$\,bit；Table~\ref{tab:bernalstat}）。六員環がほぼ理想に見えても，より大きな連結モチーフはまだそうでない場合があることを示す。
-wurtzitane の $D_{\mathrm{KL}}$ は後に小さくなりうる一方で，まだ一度も反転されていない結合が残りうる：理想近傍の局所パターン統計は理想分布との中距離の一致を示し，すべての結合が組み替えられたことの証明ではない。
+軌道に沿って局所パターンの $D_{\mathrm{KL}}$ は秩序端点から氷 Ih 参照（H）へ単調に下がる。クラス・ヒストグラムが単一の秩序ピークから理想分布へ広がるからである（Fig.~\ref{fig:rahman-trends}）。
+マルチポール分類は R0 で \emph{quadrupolar} から始まり，$z_{Q}$ は最初の数千サイクルのうちに閾値を下回る。
+したがって 5{,}000 サイクル（R5k）ではマルチポール検定は「大きなマルチポールなし」と報告するが，wurtzitane 上の局所水素結合パターンは理想から遠く，双極子構造因子は閾値を大きく上回っている。
 
-双極子構造因子は，実空間診断が見逃す残余秩序を検出する。
-Figure~\ref{fig:Sq-ranked} は強度でランク付けした基礎となる $S(\mathbf{q})$ を示す：秩序 A は中央値背景を大きく上回る少数の Bragg ピークを保持するのに対し，無秩序 H は平坦なランク・スペクトルを与え，その最大値は中央値よりおよそ一桁大きいだけである。
-軌道に沿い，それらの Bragg ピークはゆっくり減衰する一方で中央値は無秩序水準へ上がる；マルチポール・スコアは R5k までにすでに無秩序窓にあり，局所水素結合パターンはその窓に R15k--R20k 付近でのみ近づくが，それらの軌道中盤段階で $R$ はなお注意カットオフを十分に上回り，A（R0）から継承された同じピーク Miller 指数がなお支配的である（Table~\ref{tab:dipole-sq}）。
-はるかに広範な組み替え（R159k）の後になって初めて，突出度は無秩序窓へ戻る。
-したがってマルチポール・局所パターン統計がすでに無秩序状態に似る Rahman 軌道でも，なおコヒーレントな Bragg 残余秩序を運びうる---まさに双極子構造因子が分解することを意図した不完全ランダム化の形態である。
-マルチポール・スコアおよび分極（または未反転結合）測度はなお有用な同伴者である；軌道に沿い単位胞 Bragg 残差が逆空間で不在であることを示す診断は双極子構造因子である。
+同じ配置は，ケージ・フラグメントの絶対的な感度が高いことと同時に，$D_{\mathrm{KL}}$ の閾値をフラグメントごとに校正する必要があることを示している。
+R5k では hexagon が $D_{\mathrm{KL}}=0.046$\,bit を与えるのに対し，同じ配置上の wurtzitane は $0.94$\,bit を与え，絶対的なビット尺度でおよそ 20 倍大きい（Table~\ref{tab:bernalstat}）。
+重要な点として，R5k の hexagon 値自体はなお無秩序 H 上の hexagon 基準（$3.81\times 10^{-4}$\,bit）の $121$ 倍に達しており（全変動距離 $0.098$，H では $0.007$），理想分布を再現しているわけではない。これが「理想近傍」に見えるのは，498 クラス・32{,}768 マッチの wurtzitane 用に設定した $0.05$\,bit の閾値を 9 クラス・131{,}072 マッチの hexagon へ無校正に当てた場合に限られる。
+したがって $D_{\mathrm{KL}}$ の閾値はフラグメント固有に設定すべきであり，wurtzitane のような大きなケージは中距離の結合相関を直接調べて残余の配向の偏りを $\sim 1$\,bit の尺度へ増幅する役割を担う。
+さらにサイクル数を増やすと wurtzitane の $D_{\mathrm{KL}}$ も小さくなるが，そのときにも一度も反転されていない結合が残っている：理想近傍の局所パターン統計は中距離で理想分布と一致していることを意味するのであって，すべての結合が組み替えられたことを意味しない。
+
+双極子構造因子は，実空間の二つの検定が見逃す残余秩序を検出する。
+Figure~\ref{fig:Sq-ranked} は，強度でランク付けした $S(\mathbf{q})$ を示す：秩序構造 A は中央値の背景を大きく上回る少数の Bragg ピークを保つのに対し，無秩序 H は平坦なランク・スペクトルを与え，その最大値は中央値よりおよそ一桁大きいだけである。
+軌道に沿って，これらの Bragg ピークはゆっくり減衰し，中央値は無秩序の水準へ上がる。
+マルチポール・スコアは 5{,}000 サイクル以降は無秩序窓の内側にあり，局所水素結合パターンは 10{,}000 から 15{,}000 サイクルのあいだにその窓に達する（R15k で $D_{\mathrm{KL}}=0.035$\,bit）が，$R$ は R15k で $493$，R20k で $102$ であり，閾値 $20$ をそれぞれ 25 倍，5 倍超えている。
+これらの段階で支配的な Miller 指数は，A（R0）から継承されたものである（Table~\ref{tab:dipole-sq}）。
+今回評価した段階のうち，突出度が無秩序窓の内側に入るのは R20k の次の評価点である R159k（$R=12.9$）である（20k から 159k のあいだの正確な交差点は未評価）。
+したがって，マルチポールと局所パターンの統計が無秩序状態のそれに似ている Rahman 軌道でも，残余の Bragg 秩序を残しうる。これはまさに双極子構造因子が検出することを意図した不完全ランダム化の形態である。
+マルチポール・スコアと分極の測度，あるいは未反転結合の数は，引き続き有用な追加の検査である。しかし逆空間に残余の Bragg 秩序がないことを示すのは双極子構造因子である。
 
 \input{tables/Table_dipole_Sq_paper.tex}

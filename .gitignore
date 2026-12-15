@@ -88,13 +88,13 @@ manuscript/*.fdb_latexmk
 manuscript/*.synctex.gz
 manuscript/*.bbl
 manuscript/*.blg
-manuscript/paper.pdf
-manuscript/paper-preprint.pdf
-manuscript/paper-diff.pdf
-manuscript/paper-diff.*
-manuscript/paperNotes.bib
-manuscript/paper-preprintNotes.bib
-manuscript/paper-diffNotes.bib
+manuscript/MYT2026.pdf
+manuscript/MYT2026-preprint.pdf
+manuscript/MYT2026-diff.pdf
+manuscript/MYT2026-diff.*
+manuscript/MYT2026Notes.bib
+manuscript/MYT2026-preprintNotes.bib
+manuscript/MYT2026-diffNotes.bib
 reflect.md
 Evaluation of Homogeneity of Hydrogen-Disordered Ice via Exhaustive Counting of Patterns of Molecular Orientation in Local Structural Motifs - Google ドキュメント.pdf
 references/Salzmann et al. 2011 - The polymorphism of ice - five unresolved questions.pdf
