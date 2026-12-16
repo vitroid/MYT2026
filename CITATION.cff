@@ -20,6 +20,13 @@ authors:
     affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan; Engineering Advancement Association of Japan, Tokyo 105-0001, Japan"
 repository-code: "https://github.com/vitroid/MYT2026"
 url: "https://github.com/vitroid/MYT2026"
+identifiers:
+  - type: swh
+    value: "swh:1:rel:cbea3487162c42d44e53171c11922039b9bf20c7"
+    description: "Software Heritage permanent archive of MYT2026 v1.0 (release; ISO/IEC 18670 SWHID)"
+  - type: swh
+    value: "swh:1:rev:3f1bc7c237d2046483bb7f6ff9319fb82954026d"
+    description: "Software Heritage permanent archive of MYT2026 v1.0 commit"
 abstract: >-
   Manuscript sources (English and Japanese), tracked benchmark tables, analysis
   and plotting workflows, machine-readable claims, and automated verification

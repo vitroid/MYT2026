@@ -227,6 +227,20 @@ class TestMYT2026Claims(unittest.TestCase):
             for token in ("288", "28", "3294", "76", "48"):
                 self.assertIn(token, app_txt, f"Missing {token} in {app_path}")
 
+        # Sync verified Software Heritage v1.0 release SWHID across metadata and manuscripts
+        swhid = "swh:1:rel:cbea3487162c42d44e53171c11922039b9bf20c7"
+        for swh_path in (
+            REPO_ROOT / "CITATION.cff",
+            REPO_ROOT / "README.md",
+            EN_DIR / "sections" / "data_availability.tex",
+            JA_DIR / "sections" / "data_availability.tex",
+        ):
+            self.assertIn(
+                swhid,
+                swh_path.read_text(encoding="utf-8"),
+                f"Missing verified SWHID {swhid} in {swh_path.relative_to(REPO_ROOT)}",
+            )
+
     def test_C1_disordered_references(self) -> None:
         """Claim C1: H (Ih) and C (Ic) pass all three tests across fragments."""
         val = {r["id"]: r for r in _load_csv_rows("Table_validation_paper.csv")}

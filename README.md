@@ -1,5 +1,7 @@
 # Homogeneity Tests for Hydrogen-Disordered Ice (MYT2026)
 
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:cbea3487162c42d44e53171c11922039b9bf20c7/)](https://archive.softwareheritage.org/swh:1:rel:cbea3487162c42d44e53171c11922039b9bf20c7;origin=https://github.com/vitroid/MYT2026;visit=swh:1:snp:d69c3bd248ee00950c9c85b8a3da51234e750052)
+
 This repository is packaged as an **Agent-Native Research Artifact** accompanying:
 
 > **Masakazu Matsumoto, Takuma Yagasaki, and Hideki Tanaka**,
@@ -71,6 +73,15 @@ separate from this paper artifact:
 All tracked paper numbers reside in `docs/tables/*_paper.csv` so tables,
 figures, and automated claim verification (`tests/test_claims.py`) run cleanly
 without re-executing GenIce3.
+
+## Permanent Archival (Software Heritage)
+
+Release `v1.0` of this repository is permanently archived on **Software Heritage**
+under ISO/IEC 18670 persistent identifiers (SWHIDs):
+
+- **Release (`v1.0`)**: [`swh:1:rel:cbea3487162c42d44e53171c11922039b9bf20c7`](https://archive.softwareheritage.org/swh:1:rel:cbea3487162c42d44e53171c11922039b9bf20c7;origin=https://github.com/vitroid/MYT2026;visit=swh:1:snp:d69c3bd248ee00950c9c85b8a3da51234e750052)
+- **Commit (`3f1bc7c`)**: [`swh:1:rev:3f1bc7c237d2046483bb7f6ff9319fb82954026d`](https://archive.softwareheritage.org/swh:1:rev:3f1bc7c237d2046483bb7f6ff9319fb82954026d;origin=https://github.com/vitroid/MYT2026;visit=swh:1:snp:d69c3bd248ee00950c9c85b8a3da51234e750052)
+- **Snapshot**: [`swh:1:snp:d69c3bd248ee00950c9c85b8a3da51234e750052`](https://archive.softwareheritage.org/swh:1:snp:d69c3bd248ee00950c9c85b8a3da51234e750052)
 
 ## License
 
