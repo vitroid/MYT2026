@@ -1,0 +1,394 @@
+# Machine-Readable Scientific Claims & Provenance Specification
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "MYT2026"
+  title: "Homogeneity Tests for Hydrogen-Disordered Ice"
+  version: "1.0.0"
+  authors:
+    - "Masakazu Matsumoto"
+    - "Takuma Yagasaki"
+    - "Hideki Tanaka"
+  preprint_url: "https://github.com/vitroid/MYT2026"
+  repository_url: "https://github.com/vitroid/MYT2026"
+  dependencies:
+    - name: "GenIce3"
+      repository: "https://github.com/genice-dev/GenIce3"
+      pinned_tag: "3.0b6"
+      pinned_commit: "acce24310dcef9b4c56ab2b59a6c89d4c59965e4"
+      notes: "with genice-core 1.6.1"
+    - name: "genice3-validate"
+      repository: "https://github.com/vitroid/genice3-validate"
+      pinned_tag: "main"
+      pinned_commit: "d1859f00762aa1036a9f281db5e4f09cbb828811"
+    - name: "genice3-bernalstat"
+      repository: "https://github.com/vitroid/genice3-bernalstat"
+      pinned_tag: "main"
+      pinned_commit: "0fa6a447c2d70ab168b0b6686ccaaddc226cb68e"
+    - name: "BernalAtlas"
+      repository: "https://github.com/vitroid/BernalAtlas"
+      pinned_tag: "main"
+      pinned_commit: "4627f033c21ed9f258908587f12a81be8ac4dcee"
+
+assumptions:
+  - id: A1
+    statement: >-
+      Every evaluated ice hydrogen-bond network strictly obeys the defect-free
+      Bernal--Fowler ice rules (two donated and two accepted hydrogen bonds per
+      oxygen site under periodic boundary conditions).
+    scope: "Applies to all structures (H, C, F, A, S2--S8, P16--P80, R0--R159k); Bjerrum and ionic defects are excluded."
+  - id: A2
+    statement: >-
+      Ideal orientation class probabilities p_c for an isolated connected
+      fragment are computed from exhaustive ice-rule enumeration, spatial
+      automorphism reduction (without arrow-reversal symmetry), and independent
+      boundary-completion weights (factor 2 per flow site, factor 3 per leaf
+      site; Bethe-tree / cavity approximation).
+    scope: "Applies to local hydrogen-bond pattern distributions (hexagon, wurtzitane, adamantane, small-barrelan)."
+  - id: A3
+    statement: >-
+      Multipole reference scales P_rms, Q_rms, and O_rms assume mutually
+      independent, isotropic unit molecular dipole vectors
+      <mu_{i,alpha} mu_{j,beta}> = (1/3) delta_{ij} delta_{alpha,beta} placed at
+      fixed lattice sites wrapped into the central fractional image [-1/2, 1/2).
+    scope: "Applies to hierarchical multipole scores z_P, z_Q, z_O."
+  - id: A4
+    statement: >-
+      The dipole structure factor S(q) is evaluated on the non-negative octant
+      0 <= h, k, l <= hkl_max excluding (0, 0, 0), with
+      hkl_max = max(6, floor(3r/2)) so first-order unit-cell Bragg reflections
+      such as (0, 0, r) lie inside the scanned box.
+    scope: "Applies to Bragg prominence R = max_q S(q) / median_q S(q)."
+  - id: A5
+    statement: >-
+      Practical pass thresholds (D_KL <= 0.05 bit for large-cell wurtzitane,
+      z <= 4 for multipole scores, and R <= 20 for dipole prominence) are
+      empirical cutoffs calibrated from the large disordered references H and C
+      (single realization per condition) and checked across S2--S16.
+    scope: "Empirical screening cutoffs; not formal multi-seed p-value quantiles."
+
+models:
+  - id: M1_local_hb_patterns
+    description: >-
+      Kullback--Leibler divergence D_KL(q||p) in bits between the deduplicated
+      VF2 fragment-embedding class histogram q and the Bethe-tree ideal
+      distribution p, with finite-size threshold scaling
+      D_th(N_match) = D_th^(16) * N_match^(16) / N_match.
+    provenance: "hybrid"
+    caveat: >-
+      Bethe-tree boundary weights neglect 3D loop correlations outside the
+      fragment, leaving a small systematic baseline offset even on disordered H;
+      cutoffs are fragment-specific because sampling noise scales with
+      (K - 1) / N_match.
+    parameters:
+      dkl_threshold_wurtzitane_16_bits: 0.05
+      reference_n_mol: 65536
+      reference_n_match_wurtzitane: 32768
+      hexagon_classes: 9
+      hexagon_total_weight: 730
+      small_barrelan_classes: 28
+      small_barrelan_total_weight: 3294
+      wurtzitane_classes: 498
+      adamantane_classes: 66
+
+  - id: M2_multipole_scores
+    description: >-
+      Hierarchical dimensionless multipole norms z_P = |P|/P_rms,
+      z_Q = |Q|_F/Q_rms, z_O = |O|_F/O_rms evaluated in cascade
+      (polar -> quadrupolar -> octupolar -> no large multipole) matching origin
+      shift dependencies.
+    provenance: "chosen_in_regime"
+    caveat: >-
+      Topological depolarization guarantees polarization index 0, whereas the
+      Cartesian unit-dipole vector sum |P| can retain a tiny non-zero residual
+      (z_P = 7.17e-3 on H) when O--O bonds depart slightly from ideal
+      tetrahedral geometry.
+    parameters:
+      pass_z: 4.0
+
+  - id: M3_dipole_structure_factor
+    description: >-
+      Dipole structure factor S(q) = (1/N) sum_alpha |sum_i mu_{i,alpha}
+      exp(-2*pi*i * n . s_i)|^2 and reference-free prominence
+      R = max_q S(q) / median_q S(q) over 0 <= h,k,l <= max(6, floor(3r/2))
+      excluding (0, 0, 0).
+    provenance: "chosen_in_regime"
+    caveat: >-
+      Excluding q = (0, 0, 0) makes R insensitive to spatially uniform
+      macroscopic polarization; for perfectly periodic ordered crystals,
+      non-Bragg S(q) vanishes theoretically (R = inf; double-precision round-off
+      yields ~1e32).
+    parameters:
+      pass_R: 20.0
+      r_inf_cutoff: 1.0e20
+      hkl_max_r16: 24
+      n_q_r16: 15624
+
+claims:
+  - id: C1
+    title: "Disordered references H (Ih) and C (Ic) pass all three tests"
+    statement: >-
+      Large hydrogen-disordered cells H (ice Ih, N=65,536) and C (ice Ic,
+      N=32,768) generated with GenIce3 fall well inside all three disordered
+      windows: D_KL <= 0.05 bit across all tested fragments (3.81e-4 to
+      1.92e-2 bit), z_P << 1 with z_Q and z_O of order unity (all <= 4), and
+      dipole prominence R <= 20 (11.1 and 10.9).
+    verification_test: "tests/test_claims.py::TestMYT2026Claims::test_C1_disordered_references"
+    manuscript_ref: "Sec. III.A; Fig. 2; Tables II and III"
+    expected_invariants:
+      - metric: "H_wurtzitane_dKL"
+        value: 0.019168
+        tolerance: 1.0e-4
+        units: "bit"
+      - metric: "H_hexagon_dKL"
+        value: 0.00038112
+        tolerance: 1.0e-5
+        units: "bit"
+      - metric: "H_small_barrelan_dKL"
+        value: 0.0022718
+        tolerance: 1.0e-5
+        units: "bit"
+      - metric: "C_adamantane_dKL"
+        value: 0.003513
+        tolerance: 1.0e-5
+        units: "bit"
+      - metric: "H_z_P"
+        value: 0.0071739
+        tolerance: 1.0e-4
+        units: "dimensionless"
+      - metric: "H_R"
+        value: 11.119
+        tolerance: 0.05
+        units: "dimensionless"
+      - metric: "C_R"
+        value: 10.866
+        tolerance: 0.05
+        units: "dimensionless"
+
+  - id: C2
+    title: "Ordered ice XI references F and A fail all tests with distinct multipole ranks"
+    statement: >-
+      Fully ordered ferroelectric F (XI_f) and antiferroelectric A (XI_a) both
+      concentrate all 32,768 wurtzitane matches onto a single orientation class
+      (D_KL = 9.45 and 8.45 bit) and diverge in Bragg prominence (R = inf) with
+      dominant supercell peak at (0, 0, 16), while the multipole hierarchy
+      distinguishes F as polar (z_P = 148) and A as quadrupolar (z_P = 0,
+      z_Q = 7.28).
+    verification_test: "tests/test_claims.py::TestMYT2026Claims::test_C2_ordered_references"
+    manuscript_ref: "Sec. III.B; Fig. 2; Tables II, III, and V"
+    expected_invariants:
+      - metric: "F_wurtzitane_dKL"
+        value: 9.4458
+        tolerance: 0.01
+        units: "bit"
+      - metric: "A_wurtzitane_dKL"
+        value: 8.4458
+        tolerance: 0.01
+        units: "bit"
+      - metric: "F_z_P"
+        value: 147.82
+        tolerance: 0.5
+        units: "dimensionless"
+      - metric: "A_z_Q"
+        value: 7.2758
+        tolerance: 0.01
+        units: "dimensionless"
+
+  - id: C3
+    title: "Forced polarization sweep (P16--P80) is flagged by z_P while D_KL and R remain inside disordered windows"
+    statement: >-
+      Along the c-axis forced-polarization sweep P16--P80 (polarization index
+      16--80), z_P grows linearly from 4.62 to 23.08 (all labeled polar),
+      whereas wurtzitane D_KL stays near disordered H (0.0184--0.0203 bit) and
+      dipole prominence R stays non-monotonically below 20 (11.9--16.6) because
+      uniform polarization contributes to the excluded q = (0, 0, 0) mode.
+    verification_test: "tests/test_claims.py::TestMYT2026Claims::test_C3_forced_polarization_sweep"
+    manuscript_ref: "Sec. III.C; Fig. 3"
+    expected_invariants:
+      - metric: "P16_z_P"
+        value: 4.6175
+        tolerance: 0.01
+        units: "dimensionless"
+      - metric: "P80_z_P"
+        value: 23.080
+        tolerance: 0.02
+        units: "dimensionless"
+      - metric: "P_series_max_dKL"
+        value: 0.020312
+        tolerance: 1.0e-4
+        units: "bit"
+      - metric: "P_series_max_R"
+        value: 16.576
+        tolerance: 0.05
+        units: "dimensionless"
+
+  - id: C4
+    title: "Finite-size scaling on disordered Ih (S2--S16) validates N_match-scaled D_th and stable z, R"
+    statement: >-
+      Across replications r = 2, 4, 8, 16 (N = 128, 1024, 8192, 65536),
+      wurtzitane D_KL decreases monotonically (2.71 -> 0.707 -> 0.101 -> 0.0192
+      bit) and always lies well below D_th(N) = 0.05 * 65536 / N
+      (25.6, 3.2, 0.4, 0.05 bit), while z_max <= 2.13 <= 4 and
+      R stays in [6.92, 11.12] <= 20.
+    verification_test: "tests/test_claims.py::TestMYT2026Claims::test_C4_finite_size_scaling"
+    manuscript_ref: "Sec. III.D; Fig. 4; Table IV"
+    expected_invariants:
+      - metric: "S2_dKL"
+        value: 2.7115
+        tolerance: 0.01
+        units: "bit"
+      - metric: "S4_dKL"
+        value: 0.70659
+        tolerance: 0.005
+        units: "bit"
+      - metric: "S8_dKL"
+        value: 0.10050
+        tolerance: 0.001
+        units: "bit"
+      - metric: "S16_R"
+        value: 11.119
+        tolerance: 0.05
+        units: "dimensionless"
+
+  - id: C5
+    title: "Rahman--Stillinger randomization from A separates the three length scales"
+    statement: >-
+      Along the Rahman--Stillinger trajectory starting from A (R0), multipole
+      z_Q falls below 4 by R5k (3.64), wurtzitane D_KL falls below 0.05 bit
+      between R10k (0.130) and R15k (0.0355), while dipole prominence R retains
+      inherited parent peak (0, 0, 16) far above threshold at R15k (493) and
+      R20k (102) before lying inside the disordered window at the next sampled
+      stage R159k (R = 12.9, >99.999% bonds reversed).
+    verification_test: "tests/test_claims.py::TestMYT2026Claims::test_C5_rahman_trajectory_decoupling"
+    manuscript_ref: "Sec. III.E; Figs. 5 and 6; Table V"
+    expected_invariants:
+      - metric: "R5k_z_Q"
+        value: 3.6388
+        tolerance: 0.01
+        units: "dimensionless"
+      - metric: "R10k_wurtzitane_dKL"
+        value: 0.12995
+        tolerance: 0.001
+        units: "bit"
+      - metric: "R15k_wurtzitane_dKL"
+        value: 0.035458
+        tolerance: 0.001
+        units: "bit"
+      - metric: "R15k_R"
+        value: 493.04
+        tolerance: 1.0
+        units: "dimensionless"
+      - metric: "R20k_R"
+        value: 101.96
+        tolerance: 0.5
+        units: "dimensionless"
+      - metric: "R159k_R"
+        value: 12.894
+        tolerance: 0.05
+        units: "dimensionless"
+
+  - id: C6
+    title: "Exact fragment combinatorics and fragment-specific D_KL calibration"
+    statement: >-
+      Under pure spatial automorphism reduction (no arrow reversal), hexagon
+      yields 9 classes (64 strings, total weight 730) and small-barrelan yields
+      28 classes (288 admissible strings, total weight 3294; code 222 maps to
+      class 76 with multiplicity 6, F = 3, weight 48). At R5k, wurtzitane
+      (0.943 bit) amplifies residual bias ~20x over hexagon (0.0461 bit) on an
+      absolute scale, while hexagon itself stands 121x above its disordered H
+      baseline (3.81e-4 bit), demonstrating that D_KL cutoffs are
+      fragment-specific.
+    verification_test: "tests/test_claims.py::TestMYT2026Claims::test_C6_fragment_combinatorics_and_r5k_calibration"
+    manuscript_ref: "Sec. II.B.1; Sec. III.E; Table I; Table III; Appendix A; Fig. 7"
+    expected_invariants:
+      - metric: "hexagon_total_weight"
+        value: 730
+        tolerance: 0
+        units: "count"
+      - metric: "small_barrelan_n_classes"
+        value: 28
+        tolerance: 0
+        units: "count"
+      - metric: "small_barrelan_total_weight"
+        value: 3294
+        tolerance: 0
+        units: "count"
+      - metric: "small_barrelan_code222_class"
+        value: 76
+        tolerance: 0
+        units: "canonical_id"
+      - metric: "small_barrelan_code222_weight"
+        value: 48
+        tolerance: 0
+        units: "count"
+      - metric: "R5k_hexagon_over_H_ratio"
+        value: 120.95
+        tolerance: 0.5
+        units: "ratio"
+
+  - id: C7
+    title: "Exact fragment embedding densities N_match / N"
+    statement: >-
+      Distinct deduplicated VF2 embeddings per water molecule N_match / N are
+      fixed topologically: 2 for hexagon on Ih, 1/2 for wurtzitane and
+      small-barrelan on Ih, and 1 for adamantane on Ic.
+    verification_test: "tests/test_claims.py::TestMYT2026Claims::test_C7_embedding_ratios_and_raw_consistency"
+    manuscript_ref: "Sec. II.B.1"
+    expected_invariants:
+      - metric: "hexagon_on_Ih_ratio"
+        value: 2.0
+        tolerance: 0.0
+        units: "embeddings/molecule"
+      - metric: "wurtzitane_on_Ih_ratio"
+        value: 0.5
+        tolerance: 0.0
+        units: "embeddings/molecule"
+      - metric: "small_barrelan_on_Ih_ratio"
+        value: 0.5
+        tolerance: 0.0
+        units: "embeddings/molecule"
+      - metric: "adamantane_on_Ic_ratio"
+        value: 1.0
+        tolerance: 0.0
+        units: "embeddings/molecule"
+
+non_claims:
+  - id: NC1
+    statement: >-
+      Single-realization thresholds (z <= 4, R <= 20) are practical empirical
+      screening windows, not exact multi-seed significance levels or calibrated
+      false-positive rates.
+    rationale: >-
+      While D_KL self-averages over tens of thousands of embeddings inside a
+      single 16^3 cell, cell-global multipole norms and extreme-value ratios R
+      fluctuate from one random realization to another.
+  - id: NC2
+    statement: >-
+      R5k hexagon (D_KL = 0.0461 bit) does NOT reproduce the ideal six-membered
+      ring distribution.
+    rationale: >-
+      Relative to disordered H's hexagon baseline (3.81e-4 bit), R5k hexagon is
+      121x higher (TV = 0.098 vs 0.007); it only falls below 0.05 bit if the
+      498-class wurtzitane cutoff is misapplied uncalibrated to the 9-class
+      hexagon.
+  - id: NC3
+    statement: >-
+      The data do not resolve the exact cycle count at which R crosses 20
+      between R20k and R159k, nor do they claim 100% bond reversal at R159k.
+    rationale: >-
+      No checkpoints were sampled between 20,000 and 159,000 cycles, and R159k
+      has progress = 131,071 / 131,072 = 0.99999237 (one bond unreversed).
+  - id: NC4
+    statement: >-
+      The ideal fragment distribution is not an exact 3D lattice partition
+      function.
+    rationale: >-
+      Boundary weighting uses the Bethe-tree approximation (independent cut
+      oxygens) and neglects external 3D loop correlations.
+  - id: NC5
+    statement: >-
+      Ordered models F (Cmc2_1) and A (P2_12_12_1) are computational controls,
+      not claims about the unique experimental ground state or domain structure
+      of ice XI, and defect-containing ice networks (Bjerrum defects) are not
+      evaluated.
+    rationale: "Scoped strictly to defect-free Bernal--Fowler ice networks."

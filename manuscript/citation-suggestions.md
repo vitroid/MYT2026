@@ -1,6 +1,6 @@
 # 引用追加の提案メモ
 
-原稿『Homogeneity Diagnostics for Hydrogen-Disordered Ice』向け。  
+原稿『Homogeneity Tests for Hydrogen-Disordered Ice』向け。  
 文献キーは未登録のため **提案のみ**（Paperpile で追加後に `refs.bib` を再同期）。既存キーは括弧内に示した。
 
 優先度: **必須** → **推奨** → **任意**。

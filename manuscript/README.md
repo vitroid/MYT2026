@@ -1,6 +1,6 @@
 # Manuscript (LaTeX / REVTeX)
 
-Build driver: **[`paper.tex`](paper.tex)** (AIP `revtex4-1`, JCP options).
+Build driver: **[`MYT2026.tex`](MYT2026.tex)** (AIP `revtex4-1`, JCP options).
 Body text is split by section under **[`sections/`](sections/)** and pulled in with `\input` (not `\include`, so no forced page breaks).
 
 LaTeX manuscript in this directory is the source of truth for the paper text.
@@ -9,8 +9,8 @@ LaTeX manuscript in this directory is the source of truth for the paper text.
 
 | Path | Role |
 |------|------|
-| `paper.tex` | Preamble, front matter (title/abstract), `\input` of sections, bibliography (default: reprint) |
-| `paper-preprint.tex` | Thin driver that sets `\PaperFormat{preprint}` and `\input`s `paper.tex` |
+| `MYT2026.tex` | Preamble, front matter (title/abstract), `\input` of sections, bibliography (default: reprint) |
+| `MYT2026-preprint.tex` | Thin driver that sets `\PaperFormat{preprint}` and `\input`s `MYT2026.tex` |
 | `sections/introduction.tex` | Introduction |
 | `sections/methods.tex` | Computational Methods |
 | `sections/results.tex` | Results and Discussion |
@@ -18,7 +18,6 @@ LaTeX manuscript in this directory is the source of truth for the paper text.
 | `sections/acknowledgments.tex` | Acknowledgments |
 | `sections/data_availability.tex` | Data Availability |
 | `sections/appendix_bernalstat.tex` | Appendix (local HB patterns) |
-| `sections/appendix_frt.tex` | Retired (FRT removed from suite; not `\input`) |
 | `../refs.bib` | Paperpile BibTeX sync target at repo root (**do not hand-edit**) |
 | `../refs-extra.bib` | Manual / one-off entries safe from Paperpile overwrite |
 | `gen_tables.py` | Builds `tables/*.tex` from `../docs/tables/*_paper.csv` |
@@ -34,9 +33,9 @@ cd ../docs && make tables-paper
 
 ```bash
 cd manuscript
-make pdf          # reprint + preprint (paper.pdf, paper-preprint.pdf)
-make reprint      # two-column journal-like → paper.pdf
-make preprint     # single-column AIP preprint → paper-preprint.pdf
+make pdf          # reprint + preprint (MYT2026.pdf, MYT2026-preprint.pdf)
+make reprint      # two-column journal-like → MYT2026.pdf
+make preprint     # single-column AIP preprint → MYT2026-preprint.pdf
 make tables       # CSV → tables/*.tex only
 make clean
 ```
@@ -52,7 +51,7 @@ Needs a TeX Live / MacTeX with `revtex4-1`, `natbib`, `graphicx`. If `pdflatex` 
 
 ## Coauthor workflow
 
-1. Edit the relevant file under `sections/` in Cursor / PR (use `paper.tex` only for front matter / wiring).
+1. Edit the relevant file under `sections/` in Cursor / PR (use `MYT2026.tex` only for front matter / wiring).
 2. `make pdf` for review.
 3. Merge comments back into the section files.
 4. Final journal upload is this PDF / source zip—not a second live Word Doc.

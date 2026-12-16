@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+title: "MYT2026: Homogeneity Tests for Hydrogen-Disordered Ice"
+message: "If you use this code, data, or analysis workflow, please cite the article/preprint and this repository."
+type: software
+version: "1.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: "Matsumoto"
+    given-names: "Masakazu"
+    email: "vitroid@gmail.com"
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+  - family-names: "Yagasaki"
+    given-names: "Takuma"
+    affiliation: "Division of Chemical Engineering, Graduate School of Engineering Science, Osaka University, Osaka 560-8531, Japan"
+  - family-names: "Tanaka"
+    given-names: "Hideki"
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan; Engineering Advancement Association of Japan, Tokyo 105-0001, Japan"
+repository-code: "https://github.com/vitroid/MYT2026"
+url: "https://github.com/vitroid/MYT2026"
+abstract: >-
+  Manuscript sources (English and Japanese), tracked benchmark tables, analysis
+  and plotting workflows, machine-readable claims, and automated verification
+  tests for three complementary homogeneity tests of hydrogen-disordered ice:
+  local hydrogen-bond pattern histograms on connected fragments, hierarchical
+  multipole z-scores of molecular dipole placement, and the reciprocal-space
+  dipole structure factor prominence.
+keywords:
+  - ice
+  - hydrogen disorder
+  - homogeneity
+  - structure factor
+  - GenIce
+  - Bernal-Fowler ice rules
+  - agent-native research artifact
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Matsumoto"
+      given-names: "Masakazu"
+      affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+    - family-names: "Yagasaki"
+      given-names: "Takuma"
+      affiliation: "Division of Chemical Engineering, Graduate School of Engineering Science, Osaka University, Osaka 560-8531, Japan"
+    - family-names: "Tanaka"
+      given-names: "Hideki"
+      affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan; Engineering Advancement Association of Japan, Tokyo 105-0001, Japan"
+  title: "Homogeneity Tests for Hydrogen-Disordered Ice"
+  year: 2026
+  journal: "ChemRxiv"
+  url: "https://github.com/vitroid/MYT2026"

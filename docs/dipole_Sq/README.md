@@ -55,6 +55,8 @@ genice3 ice11 -r 16 16 16 --pol_loop_1 0 --pol_loop_2 0 -e dipole_Sq :hkl_max 24
 | `ordered-residual` | \(R>2\,\texttt{pass\_R}\) |
 | `insufficient` | \(R\) 非有限 |
 
+論文の集計（[`../summarize_results.py`](../summarize_results.py)）では閾値を \(R\le 20\) の一本に統一しており、`borderline` は `ordered-residual` と同じ扱いにする。
+
 ## 出力
 
 コメント付き TSV（要約 + 上位ピーク）。
