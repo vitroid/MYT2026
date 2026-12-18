@@ -1,0 +1,101 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "MYT2026: Homogeneity Tests for Hydrogen-Disordered Ice",
+  "description": "Manuscript sources (English and Japanese), tracked benchmark tables, analysis and plotting workflows, machine-readable claims, and automated verification tests for three complementary homogeneity tests of hydrogen-disordered ice: local hydrogen-bond pattern histograms on connected fragments, hierarchical multipole z-scores of molecular dipole placement, and the reciprocal-space dipole structure factor prominence.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "codeRepository": "https://github.com/vitroid/MYT2026",
+  "url": "https://github.com/vitroid/MYT2026",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Masakazu",
+      "familyName": "Matsumoto",
+      "email": "vitroid@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Takuma",
+      "familyName": "Yagasaki",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Division of Chemical Engineering, Graduate School of Engineering Science, Osaka University, Osaka 560-8531, Japan"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Hideki",
+      "familyName": "Tanaka",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan; Engineering Advancement Association of Japan, Tokyo 105-0001, Japan"
+      }
+    }
+  ],
+  "programmingLanguage": [
+    "Python",
+    "LaTeX"
+  ],
+  "keywords": [
+    "ice",
+    "hydrogen disorder",
+    "homogeneity",
+    "structure factor",
+    "GenIce",
+    "Bernal-Fowler ice rules",
+    "agent-native research artifact",
+    "agent-native-paper"
+  ],
+  "identifier": [
+    "swh:1:rel:cbea3487162c42d44e53171c11922039b9bf20c7",
+    "swh:1:rev:3f1bc7c237d2046483bb7f6ff9319fb82954026d"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Homogeneity Tests for Hydrogen-Disordered Ice",
+    "author": [
+      {
+        "@type": "Person",
+        "givenName": "Masakazu",
+        "familyName": "Matsumoto",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+        }
+      },
+      {
+        "@type": "Person",
+        "givenName": "Takuma",
+        "familyName": "Yagasaki",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Division of Chemical Engineering, Graduate School of Engineering Science, Osaka University, Osaka 560-8531, Japan"
+        }
+      },
+      {
+        "@type": "Person",
+        "givenName": "Hideki",
+        "familyName": "Tanaka",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan; Engineering Advancement Association of Japan, Tokyo 105-0001, Japan"
+        }
+      }
+    ],
+    "datePublished": "2026",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "ChemRxiv"
+    },
+    "url": "https://github.com/vitroid/MYT2026"
+  }
+}
